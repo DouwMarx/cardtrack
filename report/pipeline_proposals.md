@@ -428,3 +428,60 @@ the day at the same request count; in the reverse order it mints furniture faste
   an access-policy page by detection date) and records the rows in `out/standing_figs.json`; the corrections
   list gained A117. `out/scratch/rawcheck_1122.py` is this run's raw-capture check; `out/scratch/assemble.py`
   concatenates `report_body.md` and `out/tables/appendix_changes.md` into `report.md`.
+
+## 15. Additions from 2026-11-29 (standing report, snapshot 2026-11-29T02:00Z)
+
+- **A 4,545-line PDF diff hid a three-place content change.** google-deepmind-gemini-4-hydrogen-system-card v1218 to
+  v1304: the v1218 extraction carries a zero-width space (U+200B) between every pair of words and different line
+  wrapping; v1304 has neither, so the pair_builder diff replaces every line. Stripping all whitespace and comparing
+  token streams leaves eight differences, three of which narrow the alignment-faking audit from "all post-training
+  trajectories ... 100% census, no sampling error" to "sampled post-training trajectories" (no revision note in the
+  PDF; now A123 in the report). Proposals: (a) normalise U+200B and soft hyphens in `extract` before fingerprinting
+  and before diffing, so a renderer change does not look like a rewrite; (b) when a diff replaces more than, say, 80%
+  of lines, also emit a whitespace-insensitive word diff next to it in `pairs/diffs/`, which is what the classifier
+  sub-agent ended up computing by hand; (c) record whether the PDF bytes changed (they did here: 6,351,039 to
+  6,960,977 bytes, new content hash) so a reader can tell a publisher re-render from an extractor change.
+- **Drift annotation wrong on one of the 25 pairs that carried it this week.** nvidia-nemotron-labs-audio-visual-
+  flamingo-model-card v1201 to v1289 was annotated "Extractor drift: 3 line(s) missing ... not a publisher deletion";
+  the diff rewrites the usage section for a new Transformers API (A122). Eleventh substantive pair with the note. The
+  other 24 notes sat on non-substantive pairs, 20 of them the alignment.openai.com pages (below). Same proposal as
+  sections 7 to 14.
+- **alignment.openai.com pages after the move.** The 24 pages marked `moved` on 2026-11-21 still carry the old
+  canonical_url; the content re-check follows the redirect, so new versions are captured from openai.com/safety-
+  alignment and diffed against alignment.openai.com captures. analyze.py already treats a status_change to `moved`
+  inside the interval as a tracker migration (64 migration pairs now, 24 from this move), so the change statistics are
+  clean, but the per-document pages show a large "edit" that is a host change. Two observations from the diffs:
+  the new template replaced "Report updated" with "First posted / Last updated" lines (publisher-side, trivial), and on
+  "How we detect frontier model misalignment" (v1043 to v1273) the two monitor-recall tables (79.6% real-incident
+  recall for Security L2 immediate escalation, the Luna/Terra/Sol comparison) disappear from the extracted text while
+  the raw HTML still holds them as `<table>` rows whose cells are `<span class="g8Zp9q_metric" style="--metric-value:
+  79.6%...">79.6%</span>` bars (eight occurrences of "79.6" in v1273). rawcheck_1129.py missed this because it searches
+  for whole extracted lines, which the new markup splits. Proposals: update canonical_url for the 24 pages so the next
+  pair is like-for-like; add v1043/v1273 to the table-extraction regression fixture (sections 9 to 11), since this is
+  the third site whose tables the extractor drops after a markup change.
+- **Docs-template redesigns read as licence changes.** docs.mistral.ai redesigned its model-card template on
+  2026-11-28 (mistral-small-4 v1363, leanstral-1-5 v1355, leanstral v1356); the old extractions are 250 to 310
+  characters (the page is JavaScript-rendered) and the new ones show an "Apache 2.0" label. Two sub-agents set
+  license_change; overrides clear it because no licence text existed before to compare against. Proposal: the
+  docs.mistral.ai fetch should render JavaScript or use the site's JSON, as the 300-character captures carry almost
+  none of the card.
+- **A "coming soon" safety report took a citation lead to find.** google-deepmind-gemini-4-neon-model-card (added
+  2026-11-19) said the Safety & Security Report "will be available in the coming days"; the report was added on
+  2026-11-26 from a `citation` lead, the same day the card's placeholders became links (A128). Proposal: when an
+  extraction contains "coming soon" / "will be available" next to "report" or "model card", register a watch
+  candidate for the sibling document so it is found by the daily run rather than by a citation weeks later (citation
+  leads have a median discovery lag of 19.7 days).
+- **Hugging Face 429 share fell again**: 10 of 121 content re-checks since 22 November (8%), against 108 of 440
+  since 1 November (25%). 8 of 108 Hugging Face cards had no successful content fetch in the 14 days before the
+  snapshot (baidu ERNIE and inclusionAI LingSante cards took most of the 429s this week). The Retry-After proposal
+  (sections 12 and 13) stands.
+- **openai.com answered every probe for eight runs (21 to 28 November)**: 574 of 574 link probes and 79 of 79
+  content re-checks. Still no record of client or exit address per fetch (sections 7 and 12), so the 50-day block
+  cannot be attributed.
+- **Batch packing.** `pairs/batches/` held 96 pairs in 9 batches sized 1, 8, 13, 13, 13, 12, 12, 13, 11; one
+  sub-agent classified a single record (the Hydrogen PDF, which was the hardest one, so the split was lucky rather
+  than designed). Packing by diff size would be better than packing by count.
+- **Report-runner note.** `standing_figs.py` corrections list gained A127 (Inkling 2 Small DAYJOB Healthcare 6.4 to
+  11.2, no note) and A129 (Gemini 4 Neon overreach lower bound 15 to 13, date stamp only). `out/scratch/rawcheck_1129.py`
+  is this run's raw-capture check. The edition title no longer lists the GPT-5.5 protein-binding correction (it is
+  lead item 4); the word cap forced the cut.

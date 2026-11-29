@@ -94,13 +94,15 @@ CORR = [
     ("A84", "Meta Muse Wonder card", "ExploitGym flags (table value)", 92, 20, True),
     ("A12", "xAI Grok 4.6 card", "HackerBench dual-use compliance (%)", 7.8, 6.9, True),
     ("A81", "Epoch AI CVE post", "pre-Mythos monthly CVE record", 440, 490, True),
-    ("A42", "Anthropic incident assessment", "PyPI removal window (minutes)", 90, 60, True),
+    ("A42", "Anthropic incident assessment", "PyPI removal window (minutes; 'under an hour' as 60)", 90, 60, True),
     ("A71", "Mistral Large 4 announcement", "active parameters (B)", 49, 52, False),
     ("A2", "inclusionAI Ling-3.0-tiny card", "activated parameters (B), 19 Aug", 1.3, 1.4, False),
     ("A18", "inclusionAI Ling-3.0-tiny card", "activated parameters (B), 25 Aug", 1.4, 1.3, False),
     ("A56", "inclusionAI Ling-3.0-flash-VL card", "context window (K tokens)", 1000, 256, False),
     ("A6", "NVIDIA VoiceChat 11B card", "tool-calling argument accuracy (%)", 44.2, 42.2, False),
-    ("A117", "Thinking Machines Inkling 2 Small card", "Tax Agent Bench, Inkling 2 Small (%)", 65.8, 38.9, False),
+    ("A117", "Thinking Machines Inkling 2 Small card", "Tax Agent Bench, Inkling 2 Small (%; whole 13-model row re-run)", 65.8, 38.9, False),
+    ("A127", "Thinking Machines Inkling 2 Small card", "DAYJOB Healthcare, Inkling 2 Small (%)", 6.4, 11.2, False),
+    ("A129", "Google Gemini 4 Neon announcement", "overreach reduction, lower bound (%)", 15, 13, False),
 ]
 CORR.sort(key=lambda t: abs(100 * (t[4] - t[3]) / t[3]), reverse=True)
 fig, ax = plt.subplots(figsize=(6.8, 3.0))

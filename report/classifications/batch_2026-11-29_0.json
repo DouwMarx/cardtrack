@@ -1,0 +1,17 @@
+[
+ {
+  "slug": "google-deepmind-gemini-4-hydrogen-system-card",
+  "version": 1304,
+  "category": "content_minor",
+  "score_change": false,
+  "license_change": false,
+  "safety_related": true,
+  "model_scope_change": false,
+  "correction": true,
+  "growth_direction": "same",
+  "summary": "PDF re-extracted (zero-width spaces removed); post-training rollout alignment audit silently narrowed from 'all trajectories, 100% census, no sampling error' to 'sampled rollouts'.",
+  "safety_implication": "The alignment-faking/sabotage audit of Hydrogen's post-training rollouts (Sec 3.4) now covers only a sample, not every trajectory; the 'no alignment faking' finding is weaker than first stated.",
+  "notable": "Google DeepMind quietly downgraded a loss-of-control audit claim from a full census to a sample, in both the Table 3.x scope note and Section 3.4 text, with no erratum or change note.",
+  "confidence": "high"
+ }
+]

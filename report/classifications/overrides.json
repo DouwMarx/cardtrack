@@ -240,5 +240,19 @@
    "correction": true
   },
   "reason": "Sub-agent label kept (medium confidence), verified against data/raw by the unattended run 2026-11-22: 'bash only' is absent from the raw HTML of v1163 and present in v1239, and the Tax Agent Bench values changed in the raw table. No note or change log in the document; the whole 13-model row fell (Inkling 2 Small 65.8 to 38.9, best in row 74.9 to 44.4), which reads as a re-run or harness change rather than a transcription fix, so 'correction' is kept at medium confidence."
+ },
+ {
+  "slug": "mistral-leanstral-1-5-model-card",
+  "version": 1355,
+  "category": "content_major",
+  "flags": {},
+  "reason": "Flag correction only (license_change cleared), checked by the unattended run 2026-11-29: the old capture v811 (312 characters of extracted text) holds no licence text at all, so the 'Apache 2.0' label in the redesigned docs template (v1355) is a newly displayed label, not evidence that the licence changed; the sub-agent's own note says the same. Category kept."
+ },
+ {
+  "slug": "mistral-mistral-small-4-model-card",
+  "version": 1363,
+  "category": "content_minor",
+  "flags": {},
+  "reason": "Flag correction only (license_change cleared), checked by the unattended run 2026-11-29: the old capture v830 (253 characters) holds no licence text; the 'Apache 2.0' label arrives with the same docs-template redesign as v1355. Category kept."
  }
 ]
