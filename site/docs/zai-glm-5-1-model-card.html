@@ -52,12 +52,12 @@
     <dt>First seen</dt>
     <dd>2026-09-22T11:44:55Z</dd>
     <dt>Versions</dt>
-    <dd>4</dd>
+    <dd>5</dd>
     <dt>Notes</dt>
     <dd>docs.z.ai/guides/llm/glm-5.1 is API usage documentation with a benchmark summary; the HF card is the fuller primary document so it is the canonical row. GLM-5.1-FP8 is a quantised re-upload. Z.ai blog (z.ai/blog/glm-5.1) unreachable from the curation sandbox.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20zai-glm-5-1-model-card&amp;body=Document%3A%20zai-glm-5-1-model-card%0AURL%3A%20https%3A//huggingface.co/zai-org/GLM-5.1%0AFingerprint%3A%201759ad8a93da8aa630f5f00c6b7e5f54ffb7e8b5b6cc3897d886918d2daf7311%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20zai-glm-5-1-model-card&amp;body=Document%3A%20zai-glm-5-1-model-card%0AURL%3A%20https%3A//huggingface.co/zai-org/GLM-5.1%0AFingerprint%3A%201dec7f56a77c9add7006d4ae82d72d52caba1d28ae498088b48348027529c31d%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -65,6 +65,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-11-29T06:17:06Z</td>
+          <td>text/html</td>
+          <td>339,285</td>
+          <td><code title="1dec7f56a77c9add7006d4ae82d72d52caba1d28ae498088b48348027529c31d">1dec7f56a77c9add</code></td>
+<td><a href="https://data.systemcards.org/raw/52000b5ba56febf25eaf53e23d59f9b427e21ecc550a581d7fa871050db0d2bd.html" rel="nofollow" title="archived copy, sha256 52000b5ba56febf25eaf53e23d59f9b427e21ecc550a581d7fa871050db0d2bd">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-22T06:21:53Z</td>
           <td>text/html</td>
@@ -102,7 +109,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 4 changelog entries
+    <summary>Show 5 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -147,6 +154,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/zai-org/GLM-5.1" rel="noopener nofollow">https://huggingface.co/zai-org/GLM-5.1</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-11-29T06:17:06Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-11-29T06:15Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/zai-org/GLM-5.1" rel="noopener nofollow">https://huggingface.co/zai-org/GLM-5.1</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -181,8 +196,6 @@ inputs = tokenizer.apply_chat_template(
 ).to(model.device)
 outputs = model.generate(**inputs, max_new_tokens=256)
 print(tokenizer.decode(outputs[0][inputs[&#34;input_ids&#34;].shape[-1]:]))
-- Inference
-- HuggingChat
 - Notebooks
 - Google Colab
 - Kaggle
@@ -297,23 +310,23 @@ If you find GLM-5.1 or GLM-5 useful in your research, please cite our technical 
       url={https://arxiv.org/abs/2602.15763},
 }
 - Downloads last month
-- 632,789
+- 146,422
 Model tree for zai-org/GLM-5.1
 Spaces using zai-org/GLM-5.1 85
 Collection including zai-org/GLM-5.1
 Paper for zai-org/GLM-5.1
 Evaluation results
 - Idavidrein/gpqa · Diamond View evaluation results    leaderboard   86.2
-- ScaleAI/SWE-bench_Pro · SWE Bench Pro View evaluation results    leaderboard   58.4 *
-- IntelligenceLab/Long-Horizon-Terminal-Bench · Lhtb Solved View evaluation results  source  leaderboard   2 *
+- MathArena/aime_2026 · MathArena Aime 2026 View evaluation results    leaderboard   95.3
 - actava/chi-bench leaderboard
 - Chi Bench View evaluation results source
 - Prior Authorization View evaluation results source
-- Utilization Management View evaluation results source</pre>
+- Utilization Management View evaluation results source
+- MathArena/hmmt_feb_2026 · MathArena Hmmt Feb 2026 View evaluation results    leaderboard   82.6</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-11-28T06:24:22Z</p></footer>
+<footer><p>Data updated 2026-11-29T06:17:27Z</p></footer>
 </body>
 </html>

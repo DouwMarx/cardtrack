@@ -1,0 +1,26 @@
+- Models
+- Mistral Medium 3.5
+Mistral Medium 3.5
+Modified MIT
+Deprecated
+Merged dense model unifying instruction, reasoning, and coding; configurable reasoning effort with multimodal input.
+v26.04
+This model is deprecated since October 31, 2026. Use Mistral Large 4 for new integrations.
+info
+Speed
+Performance
+Input
+Output
+context
+Context
+256K
+Features and weights
+Structured Outputs
+Function Calling
+Predicted Outputs
+Document QnA
+Prefix
+Batching
+Agents & Conversations
+Chat Completions
+Built-In Tools (Connectors)

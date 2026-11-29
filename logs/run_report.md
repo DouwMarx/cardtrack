@@ -1,50 +1,45 @@
-# Run report — 2026-11-28T06:16Z-local
+# Run report — 2026-11-29T06:15Z-local
 
-Last agent success: 2026-11-27T06:26Z. Search window: the 72 h minimum (since 2026-11-25). Today is a Saturday, so there was no weekly retrospective sweep.
+Last agent success: 2026-11-28T06:25Z. Search window: the 72 h minimum (since 2026-11-26). Today is a Sunday, so there was no weekly retrospective sweep.
 
 ## Proposals and validator verdicts
 
-| Action | Target | Verdict |
-|---|---|---|
-| annotate_version | thinking-machines-inkling-2-mini-model-card v1360 | **written** (document 489) |
+None submitted. No new in-scope document was found and no diff was substantive.
 
-## Task 1: Phase A candidates (first_seen 2026-11-28)
+## Task 1: Phase A candidates (first_seen 2026-11-29)
 
-- **apolloresearch.ai/embedded-evaluations**: skipped. It is Apollo's position and program page on embedded evaluations: minimum access and disclosure standards, a verdict taxonomy, and an FAQ on the OpenAI pilot. It names no model and reports no results, so it fails the system-card test. When Apollo publishes its two pilot reports, those will be in scope.
-- **Watcher case studies, Watcher blog, Watcher docs and the Apollo Substack root**: skipped as product and navigation furniture.
+- **huggingface.co/cmhungsteve**: skipped (HF user profile).
+- **inclusionAI/LingSante-3.1-air-VL/discussions/3**: skipped (community discussion thread). The model card is already catalogued as `inclusion-ai-lingsante-3-1-air-vl-model-card`.
 - Older carried-over candidates were triaged in earlier runs and not revisited.
-- **tencent/Hy-Embodied-Apexio-1.0** (pending since yesterday): re-checked, and it still shows "No model card". **Re-check this card on the next runs.**
+- **tencent/Hy-Embodied-Apexio-1.0** (pending since 2026-11-27): re-fetched with read_doc.py, HTTP 200. It still shows "No model card". **Re-check on the next runs.**
 
 ## Task 2: Targeted web search
 
 Queries:
-- "system card November 27 2026"
+- "system card November 28 2026"
 - November 2026 open-weight model-card releases
-- November 2026 trusted-access programs
-- the nocode.mba November tracker for Nov 25-28
-- METR, UK AISI and Apollo November eval reports
-- Anthropic LSVP, Cyber Verification Program and Claude Science
-- DeepSeek, Qwen, Kimi, GLM and MiniMax reports
-- Gemini model cards
-- xAI, Mistral and Meta releases
-- third-party evals of GPT-6.2 (Palisade, Transluce, CAISI, SecureBio)
-- "SecureBio GPT-6.2 Astra assessment"
-- "UK AISI GPT-6.2 Astra" (including a domain-restricted search on aisi.gov.uk)
-- restricted-access and vetted-researcher signal phrases
+- trusted-access programs and vetted researchers (Nov 2026)
+- METR, AISI, Apollo and Transluce evals of GPT-6.2 and Fable 5.2
+- DeepSeek, Qwen, Kimi, GLM and MiniMax late-November releases
+- xAI Grok model card (Nov 2026)
+- LSVP, CVP, Rosalind Biodefense and Daybreak expansion news
+- Tencent Hy3D 3.6
+- The nocode.mba November tracker, read for Nov 26-29
 
-Results:
+Results: **nothing new and qualifying.**
 
-- **Nothing new and qualifying.**
-- **openai.com/index/broad-access-through-consistent-standards/**: read and skipped. It is a Usage Policies and partner-safeguards update (effective 2026-11-20). GPT-6 Astra is mentioned only in passing, and the post defines no access gate for a named model. That makes it a policy update, not an access_policy.
-- **openai.com/index/expanding-chatgpt-for-academic-researchers/**: read and skipped. It describes free ChatGPT Plus grants on a first-come basis, which is a subsidy and not a capability gate. The Rosalind Academic Plan it mentions is already catalogued.
-- **openai.com/index/our-first-phase-of-embedded-assessments/** (Nov 16): read and skipped. It announces future embedded assessments by Apollo, METR, Transluce and Goodfire, but contains no results and names no specific model. Watch for the resulting reports.
-- **SecureBio and UK AISI on GPT-6.2 Astra**: their findings appear only as sections of OpenAI's GPT-6.2 system card, which is already catalogued. I found no standalone SecureBio or AISI GPT-6.2 report. AISI's GPT-6 Astra research page is the same report as an existing row (PDF canonical plus blog).
-- **Already catalogued**: Gemini 4 Hydrogen, Neon, Carbon and Omni 1.2 Flash; Fairwind; GPT-6 Cyber; GPT-Rosalind; LSVP; Mistral Large 4; Inkling 2 Mini.
-- **Not allowlisted or undocumented**: FoxBrain v2.1 (Nov 27), plus the Nov 25 batch already noted yesterday.
+- **Claude Fable 5.2 / Mythos 5.2**: the system card, access page and electronics-design post are already catalogued.
+- **"How good are Fable 5.2 and GPT-6.2 Astra at real work?"**: one search summary attributed this to Apollo, but it is an **Epoch AI** publication and is already catalogued (2026-11-17).
+- **Anthropic's response to the "Claude sabotages ML research" claims** (Nov 28): skipped. It is an X post by a comms employee, plus press coverage, not a primary document.
+- **Tencent Hy3D 3.6** (Nov 27): skipped. It is an API-only 3D asset generator on Tencent Cloud Token Hub, with no weights, model card or technical report found.
+- **FoxBrain v2.1** (Nov 27): not allowlisted, as noted yesterday.
+- **Reflection Trusted Access Program** (Nov 17, Laser): Reflection is not in sources.yaml or sources.generated.yaml, so it was not proposed or read. The search snippet describes a pen-testing tool preview.
+- **Already catalogued**: Grok 4.7 card, Kimi K3.1 Pro (plus the FAR.AI eval), GLM-5.3, Gemini 4 family, GPT-6.2 card and LSVP.
+- No late-November expansion news for LSVP, CVP, Rosalind Biodefense or Daybreak.
 
 ## Task 3: Citation mining
 
-No documents were added in the last two runs, and docs 497-500 were mined on 2026-11-26, so there was nothing new to mine.
+No documents have been added since docs 497-500, which were mined on 2026-11-26, so there was nothing new to mine.
 
 ## Task 4: Open issues
 
@@ -52,17 +47,24 @@ No documents were added in the last two runs, and docs 497-500 were mined on 202
 
 ## Task 5: Blocked URLs
 
-`blocked_escalations` and `not_found` are empty. `phase_a_summary.blocked` lists 8 HF model pages that returned 429 (streak 1). I re-fetched four of them and all returned HTTP 200 with full cards: tencent/Hy4, baidu/ERNIE-5.5-Flash-Base, inclusionAI/Ling-3.2-air and nvidia/Nemotron-Labs-Image-30B-A3B. This was transient HF rate-limiting, and the pages are alive.
+`blocked_escalations`, `phase_a_summary.blocked` and `phase_a_summary.not_found` are all empty.
 
 ## Task 6: Document updates
 
-- The top 5 in order are v1304, v1056, v773, v1170 and v924. Earlier runs judged all five as noise, and nothing has changed since.
-- **v1360** (Inkling 2 Mini model card, fetched today, rank 9): substantive, so I annotated it. Many previously blank comparison-model cells were filled in, and one comparison score was removed. Inkling 2 Mini's own scores are unchanged.
+- **Top 5** (v1304, v1056, v773, v1170, v924): earlier runs judged all five noise, and nothing has changed since. Not re-read.
+- **New Mistral versions**: v1376 (Mistral Medium 3.5, rank 9), v1355 (Leanstral 1.5), v1363 (Mistral Small 4) and v1356 (Leanstral). I read all four diffs and skipped them as noise: they come from a docs.mistral.ai page redesign.
+  - The layout changes are breadcrumbs, license and status badges, the deprecation or retirement notice recast as a sentence, and a new "Features and weights" capability-badge list.
+  - Leanstral 1.5 also gained a weights table, but it only restates the license, the 119B / 6.5B-active parameter counts and the 256K context; the "Max output 128k" line dropped.
+  - No scores, evals or license changes in any of them.
 
 ## Task 7: Friction logged
 
-- `recurrence` (of 2026-11-25T06:28:12Z): the updated_docs top 5 holds only already-judged versions again. Today's new substantive version sat at rank 9.
+- `recurrence` (of 2026-11-28T06:24:47Z): the updated_docs top 5 is again stale already-judged entries.
+- `diff_noise` (new): the Mistral docs redesign produced layout-only versions that passed the furniture filter.
+  - **Correction**: the `--url` on that entry is wrong. I wrote `https://docs.mistral.ai/models/mistral-medium-3-5` without verifying it. The stored canonical URL is `https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04`, and the slug on the entry is correct.
 
 ## Task 8: Proposals
 
-None filed. The stale-queue problem is already covered by the open 2026-10-28 PROPOSALS entry, which asks for a way to dismiss a version.
+None filed.
+- The stale-queue problem is already covered by the 2026-10-28 PROPOSALS entry (a way to dismiss a version).
+- The Mistral redesign noise is a single new diff_noise instance. It is not a recurring pattern yet.
