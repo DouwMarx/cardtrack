@@ -49,10 +49,10 @@
     <dt>First seen</dt>
     <dd>2026-11-23T06:24:47Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20inclusion-ai-lingsante-3-1-flash-model-card&amp;body=Document%3A%20inclusion-ai-lingsante-3-1-flash-model-card%0AURL%3A%20https%3A//huggingface.co/inclusionAI/LingSante-3.1-flash%0AFingerprint%3A%201b8ea95fcc36a4776337592ca8c22bc3f49a8886c0124521ccb431e8ca19eb8d%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20inclusion-ai-lingsante-3-1-flash-model-card&amp;body=Document%3A%20inclusion-ai-lingsante-3-1-flash-model-card%0AURL%3A%20https%3A//huggingface.co/inclusionAI/LingSante-3.1-flash%0AFingerprint%3A%209f5250db2fbdbc5aa043c938a8e1b1d16cc949184c836220920673cd0c9b13f7%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -60,6 +60,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-11-30T06:21:49Z</td>
+          <td>text/html</td>
+          <td>193,621</td>
+          <td><code title="9f5250db2fbdbc5aa043c938a8e1b1d16cc949184c836220920673cd0c9b13f7">9f5250db2fbdbc5a</code></td>
+<td><a href="https://data.systemcards.org/raw/cf3140719d5c949e92a734cc612018b47ac69b881350de038b63b57c38cd2210.html" rel="nofollow" title="archived copy, sha256 cf3140719d5c949e92a734cc612018b47ac69b881350de038b63b57c38cd2210">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-23T06:24:47Z</td>
           <td>text/html</td>
@@ -76,7 +83,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -96,6 +103,14 @@
           </div>
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/inclusionAI/LingSante-3.1-flash" rel="noopener nofollow">https://huggingface.co/inclusionAI/LingSante-3.1-flash</a> · <a href="https://dev.to/fathomnews/ant-group-gives-away-free-medical-ai-it-says-beats-openai-and-google-1gd2" rel="noopener nofollow">https://dev.to/fathomnews/ant-group-gives-away-free-medical-ai-it-says-beats-openai-and-google-1gd2</a> · <a href="https://cellcog.ai/blog/lingsante-3-1-flash/" rel="noopener nofollow">https://cellcog.ai/blog/lingsante-3-1-flash/</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-11-30T06:21:49Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-11-30T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/inclusionAI/LingSante-3.1-flash" rel="noopener nofollow">https://huggingface.co/inclusionAI/LingSante-3.1-flash</a>          </div>
       </li>
     </ol>
     </details>
@@ -139,7 +154,10 @@ General and medical data are used together throughout pretraining, mid-training,
 During post-training, we further improve the model with reinforcement learning for medical reasoning, tool use, search, and professional behavior. These training setups are designed to strengthen not only task performance, but also the quality, reliability, and efficiency of execution under real-world constraints.
 Finally, we bring these capabilities together through multi-teacher on-policy distillation, transferring complementary strengths into a single model while preserving strong performance across both medical and general tasks.
 Evaluation
-We evaluate LingSante-3.1-flash across a wide range of medical and general benchmarks. The model performs strongly on representative benchmarks for medical knowledge, reasoning, and alignment, while also achieving strong results on internal evaluations for diagnostic understanding, safety, and evidence-based reasoning. Beyond medical QA, LingSante-3.1-flash shows strong performance in more realistic medical settings that require search, verification, and tool use. These results highlight the model’s ability to move beyond answer generation toward evidence-grounded medical problem solving. LingSante-3.1-flash also performs well on benchmarks that reflect professional medical workflows and long-horizon execution. Overall, the results show that LingSante-3.1-flash combines strong medical reasoning, professional behavior, and workflow execution in a single model.
+We evaluate LingSante-3.1-flash across a wide range of medical and general benchmarks. The model performs strongly on representative benchmarks for medical knowledge, reasoning, and alignment, while also achieving strong results on internal evaluations for diagnostic understanding, safety, and evidence-based reasoning.
+Beyond medical QA, LingSante-3.1-flash shows strong performance in more realistic medical settings that require search, verification, and tool use. These results highlight the model’s ability to move beyond answer generation toward evidence-grounded medical problem solving. LingSante-3.1-flash also performs well on benchmarks that reflect professional medical workflows and long-horizon execution.
+Overall, the results show that LingSante-3.1-flash combines strong medical reasoning, professional behavior, and workflow execution in a single model.
+Performance and Cost : LingSante-3.1-Flash lies on the performance–cost Pareto frontier of the InclusionMed medical AI benchmark. With an overall score of 45.064, it ranked fifth among the 23 model configurations evaluated, delivering competitive performance on medical tasks at a relatively low inference cost.
 Quickstart
 SGLang (Recommended)
 The day-0 SGLang image includes LingSante-3.1-flash support, MTP (NEXTN) speculative decoding, and Hopper decode optimizations:
@@ -216,11 +234,11 @@ Model Lineage
 - Base model: Ling-3.1-flash.
 - Previous healthcare release: Ling-3.0-flash-Sante, with 124B total and 5.1B active parameters per token.
 - Downloads last month
-- -</pre>
+- 2,813</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-11-29T06:17:27Z</p></footer>
+<footer><p>Data updated 2026-11-30T06:23:53Z</p></footer>
 </body>
 </html>

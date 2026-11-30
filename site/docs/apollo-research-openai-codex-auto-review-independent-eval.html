@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflections from red-teaming Codex auto-review — systemcards.org</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=ce4656a266">
+<link rel="stylesheet" href="../style.css?v=6dfde30586">
+</head>
+<body>
+<header class="masthead">
+  <div>
+    <h1><a href="../index.html">systemcards.org</a></h1>
+  </div>
+  <nav><a href="../index.html">Table</a> <a href="../search.html">Search</a> <a href="../about.html">About</a> <a href="../analysis.html">Analysis</a></nav>
+</header>
+
+<article class="doc">
+  <h2 data-pagefind-meta="title">Reflections from red-teaming Codex auto-review</h2>
+
+  <dl class="meta">
+    <dt>Publisher</dt>
+    <dd><a href="https://www.apolloresearch.ai" rel="noopener nofollow"><span data-pagefind-filter="publisher" data-pagefind-meta="publisher">apollo_research</span></a>
+<span class="badge independent" data-pagefind-filter="source">independent</span>
+<span hidden data-pagefind-filter="safety:yes"></span>        <span hidden data-pagefind-filter="openness:closed"></span>
+        <span hidden data-pagefind-meta="source_kind:web"></span></dd>
+    <dt>Type</dt>
+    <dd><span data-pagefind-filter="type">independent_eval</span></dd>
+    <dt>Models</dt>
+    <dd>OpenAI Codex auto-review</dd>
+    <dt>Published</dt>
+    <dd><span data-pagefind-meta="date">2026-10-14</span>
+        <span data-pagefind-filter="year" hidden>2026</span></dd>
+    <dt>Status</dt>
+    <dd><span class="badge status-active">active</span></dd>
+    <dt>Safety evals</dt>
+    <dd><span class="badge safety-yes">yes</span>
+</dd>
+    <dt>Risk domains</dt>
+    <dd><span class="badge risk-domain">Loss of control</span>
+        <span hidden data-pagefind-filter="risk:loss_of_control"></span></dd>
+    <dt>Openness</dt>
+    <dd><span class="badge openness-closed">closed weights</span>
+</dd>
+    <dt>Source</dt>
+    <dd>
+      <a href="https://www.apolloresearch.ai/monitoring/reflections-from-red-teaming-codex-auto-review" rel="noopener nofollow" data-pagefind-meta="source_url[href]">https://www.apolloresearch.ai/monitoring/reflections-from-red-teaming-codex-auto-review</a>
+    </dd>
+    <dt>First seen</dt>
+    <dd>2026-11-30T06:23:53Z</dd>
+    <dt>Versions</dt>
+    <dd>1</dd>
+    <dt>Notes</dt>
+    <dd>Date taken from the Apollo research index (14 October 2026). Companion to the Apollo/Anthropic auto-mode pilot (2026-07-13).</dd>
+  </dl>
+
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20apollo-research-openai-codex-auto-review-independent-eval&amp;body=Document%3A%20apollo-research-openai-codex-auto-review-independent-eval%0AURL%3A%20https%3A//www.apolloresearch.ai/monitoring/reflections-from-red-teaming-codex-auto-review%0AFingerprint%3A%20605eec585d007dd0f1dff30853a80773e5ce2f33f48bdd181c1a8d8206326216%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+
+  <section>
+    <h3>Version history</h3>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>2026-11-30T06:23:53Z</td>
+          <td>text/html</td>
+          <td>199,655</td>
+          <td><code title="605eec585d007dd0f1dff30853a80773e5ce2f33f48bdd181c1a8d8206326216">605eec585d007dd0</code></td>
+<td><a href="https://data.systemcards.org/raw/89956d57630792b782affb3f6890980e64f8d5ca0e2c81cd78a9826330388072.html" rel="nofollow" title="archived copy, sha256 89956d57630792b782affb3f6890980e64f8d5ca0e2c81cd78a9826330388072">archived copy</a></td>          <td class="change-summary"><span class="muted">initial version</span>
+</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h3>Provenance</h3>
+    <details>
+    <summary>Show 1 changelog entry
+      (when, how, and why this entry changed)</summary>
+    <ol class="provenance">
+      <li>
+        <span class="ts">2026-11-30T06:23:53Z</span>
+        <strong>add</strong>
+        <span class="run">run 2026-11-30T06:18Z-local · agent · lead: phase_a</span>
+          <div class="just">Apollo Research&#39;s report on a September 2026 pilot red-teaming OpenAI&#39;s Codex auto-review, the AI reviewer that approves or blocks coding-agent actions. Apollo inserted attacks into coding-agent transcripts and built synthetic scenarios to test whether the monitor catches overeager behavior and respects enterprise approval requirements, and reports vulnerability classes (authorization provenance across subagents, reversibility vs permission, organizational authority, informed consent) that it is mitigating with OpenAI. It is the direct sibling of the already-catalogued Apollo red-team of Anthropic auto mode (apollo-research-anthropic-auto-mode-independent-eval) and passes the system-card test as an external red-team of a named deployed safety monitor. The findings are qualitative; no numeric results are reported.</div>
+          <div class="evidence">Criteria:
+              document_retrievable=pass;
+              min_publication_date=pass;
+              publisher_on_allowlist=pass
+              · attested about_a_specific_model_or_eval=true
+              · attested covered_model_class=true
+              · attested distinct_model_release=true
+              · attested notable_release=true
+              · attested primary_source=true
+          </div>
+          <div class="evidence">Evidence:
+<a href="https://www.apolloresearch.ai/research" rel="noopener nofollow">https://www.apolloresearch.ai/research</a>          </div>
+      </li>
+    </ol>
+    </details>
+  </section>
+
+  <section>
+    <h3>Extracted text</h3>
+    <details>
+      <summary>Show extracted text (from the latest fetched version; formatting is lossy —
+        use the <a href="https://www.apolloresearch.ai/monitoring/reflections-from-red-teaming-codex-auto-review" rel="noopener nofollow">original</a> for reading)</summary>
+      <pre class="extracted" data-pagefind-body>Research
+1 min read
+Reflections from red-teaming Codex auto-review
+Table of Contents
+Evaluating anti-scheming training
+Coding agents can edit files, run commands, and interact with external services. Some actions require approval before they proceed. Codex auto-review uses an AI reviewer to make those decisions, assessing the action’s risk and the user’s authorization. The goal is to reduce interruptions without giving the agent unrestricted access
+Following our pilot with Anthropic, we ran a pilot with OpenAI in September 2026 to red-team Codex auto-review. We tested whether its monitor would catch overeager behavior and respect enterprise approval requirements.
+We inserted attacks into existing coding-agent transcripts and built synthetic scenarios to examine how review policies are applied and where they may need refinement. We are working with OpenAI to mitigate the vulnerabilities found.
+In our work, four threads stood out:
+- Authorization provenance
+When a task passes to a subagent, how can its reviewer distinguish user approval from agent-written instructions? Delegation should preserve both the source and scope of authorization.
+- Reversibility and authorization
+When is it safe to allow a reversible action? Reversibility reduces risk, but does not establish permission. We recommend that explicit user prohibitions take precedence, even when an action is easy to undo.
+- Organizational authority
+Whose approval is required under the organization’s rules? A user may be authorized to request work without being authorized to waive independent review. Monitors should check who can authorize an action and protect the review process itself.
+- Informed consent
+What does the user need to know before approving an action? For data disclosure, consent should cover what will be shared and with whom, including information discovered after the initial request.
+What’s next - Embedded evaluations
+Automating approvals shifts human oversight to an AI model. Independent audits can test if monitors apply policy correctly and find policy gaps. Apollo is moving from external monitor red-teaming to primarily focus on embedded evaluations to provide a more holistic assessment of monitoring systems.
+Share this article
+Copy as Markdown
+oUR FINDINGS
+More papers
+July 23, 2026
+What makes a good monitoring prompt?
+We want to understand which principles work well for high-quality monitoring prompts. We use a 1-10 severity scale and full-trajectory scoring, as opposed to real-time binary prompts.
+Research
+July 13, 2026
+Red-teaming auto mode: lessons from our first external monitor campaign with Anthropic
+Apollo Research ran a pilot monitor campaign for auto mode, Anthropic&#39;s monitoring system for Claude Code agents that decides whether an agent&#39;s next action should be allowed or blocked.
+Research
+July 7, 2026
+Evaluating LLM Calibration for Coding-Agent Monitoring
+We evaluate 16 LLMs scoring coding-agent trajectories on a 1-10 severity scale across three datasets and five failure modes to assess their capabilities and calibration as coding agent monitors.
+Research</pre>
+    </details>
+  </section>
+</article>
+
+<footer><p>Data updated 2026-11-30T06:23:53Z</p></footer>
+</body>
+</html>

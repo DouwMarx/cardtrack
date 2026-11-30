@@ -48,10 +48,10 @@
     <dt>First seen</dt>
     <dd>2026-11-23T06:24:48Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20inclusion-ai-lingsante-3-1-air-vl-model-card&amp;body=Document%3A%20inclusion-ai-lingsante-3-1-air-vl-model-card%0AURL%3A%20https%3A//huggingface.co/inclusionAI/LingSante-3.1-air-VL%0AFingerprint%3A%208da90ef8080d7884936ca01fb840796cdc7c69eab3f6d4cdf070a852dc18abda%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20inclusion-ai-lingsante-3-1-air-vl-model-card&amp;body=Document%3A%20inclusion-ai-lingsante-3-1-air-vl-model-card%0AURL%3A%20https%3A//huggingface.co/inclusionAI/LingSante-3.1-air-VL%0AFingerprint%3A%2005f7e1a769a2ef19c4a393683677b1f7836b015ed395d5c7a789711ae1fb9cd6%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -59,6 +59,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-11-30T06:21:49Z</td>
+          <td>text/html</td>
+          <td>237,291</td>
+          <td><code title="05f7e1a769a2ef19c4a393683677b1f7836b015ed395d5c7a789711ae1fb9cd6">05f7e1a769a2ef19</code></td>
+<td><a href="https://data.systemcards.org/raw/9c53e83387190befc3501e988a035e22d876e89eea106ed39029bdedf3788d9b.html" rel="nofollow" title="archived copy, sha256 9c53e83387190befc3501e988a035e22d876e89eea106ed39029bdedf3788d9b">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-23T06:24:48Z</td>
           <td>text/html</td>
@@ -75,7 +82,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -96,6 +103,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/inclusionAI/LingSante-3.1-air-VL" rel="noopener nofollow">https://huggingface.co/inclusionAI/LingSante-3.1-air-VL</a> · <a href="https://dev.to/fathomnews/ant-group-gives-away-free-medical-ai-it-says-beats-openai-and-google-1gd2" rel="noopener nofollow">https://dev.to/fathomnews/ant-group-gives-away-free-medical-ai-it-says-beats-openai-and-google-1gd2</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-11-30T06:21:49Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-11-30T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/inclusionAI/LingSante-3.1-air-VL" rel="noopener nofollow">https://huggingface.co/inclusionAI/LingSante-3.1-air-VL</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -105,7 +120,13 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/inclusionAI/LingSante-3.1-air-VL" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>🤗 Hugging Face | 🤖 ModelScope
+      <pre class="extracted" data-pagefind-body>Instructions to use inclusionAI/LingSante-3.1-air-VL with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+- Inference
+- HuggingChat
+- Notebooks
+- Google Colab
+- Kaggle
+🤗 Hugging Face | 🤖 ModelScope
 Introduction
 LingSante-3.1-air-VL is a lightweight, natively multimodal mixture-of-experts (MoE) model for real-world healthcare. Built on Ling-3.0-flash-VL, it has 124B parameters and 5.5B active parameters per token. It accepts text and images and supports 256K-token context window. It is the first large multimodal medical model that Ant Group&#39;s healthcare team has released as open source.
 The model&#39;s four clinical focus areas are medical imaging reports, multimodal health assessment (skin disease recognition, dietary and nutritional analysis, and medical report interpretation), medical search and evidence synthesis, and medical GUI agents. It also retains strong capabilities in general multimodal tasks, document and chart understanding, and tool use. Search, tool use, and GUI workflows require an external environment that provides tools, maintains state, and validates actions.
@@ -201,11 +222,11 @@ Limitations and Responsible Use
 - Protect personal health information and comply with applicable privacy, security, healthcare, and data-governance requirements.
 - Use least-privilege tool access, auditable execution, and human approval for consequential actions. Search results and tool outputs can contain errors or malicious instructions.
 - Downloads last month
-- -</pre>
+- 5,966</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-11-29T06:17:27Z</p></footer>
+<footer><p>Data updated 2026-11-30T06:23:53Z</p></footer>
 </body>
 </html>
