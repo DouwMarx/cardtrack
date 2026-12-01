@@ -2107,3 +2107,27 @@ never recorded it.
   and 2026-10-28 (the updated_docs top-5 queue), the two existing entries this one sits
   between.
 
+---
+
+## 2026-12-01 — Reflection AI publishes a frontier open-weight safety report (Beam) but is not an allowlisted publisher
+
+## Problem
+
+Reflection AI (reflection.ai) releases a frontier-scale open-weight model, Beam (Beam-1.0-501B-A23B on Hugging Face), with full primary-source documentation, but it is not an allowlisted publisher, so none of it can be proposed. On 2026-11-30 it published, under its "Project Iris" safety initiative:
+
+- Beam Safety Technical Report (https://reflection.ai/beam-safety-report): ~100k chars; Open Safety Framework assessment of Beam across biological weapons, chemical weapons, loss of control and cyber offense (all rated "Limited"), safety training, Iris Safety Evaluations results (88.9% harmful-request refusal/pivot, 81.5% harmless compliance), red-teaming and external evaluation findings. This is a system-card-class document with substantive cbrn / cyber / loss_of_control content.
+- Beam Model Card (https://reflection.ai/beam-model-card) and Beam Model Technical Report (https://reflection.ai/documents/beam-model-tech-report, also arXiv 2611.26358).
+- Release post (https://reflection.ai/blog/iris-safety-release, dated November 30, 2026), which also refers to a Reflection "Trusted Access Program" gating its Laser cyber penetration-testing harness (a possible access_policy lead once the program page is checked).
+
+Independently covered in press (e.g. wpnews, mlq.ai coverage of the Iris release).
+
+## Suggested change
+
+Add `reflection_ai` to config/sources.yaml (tier 2, homepage https://reflection.ai, index_urls https://reflection.ai/blog and https://huggingface.co/reflection, scope: "Beam LLM line, safety reports, access programs. NOT: standalone safeguard classifiers (ICP/ICG) absent safety evals"). Then a backfill run can add the Beam safety technical report, the model card / tech report (one row per document, related_urls for the arXiv copy), and check the Trusted Access Program page.
+
+## Evidence
+
+- https://reflection.ai/beam-safety-report (fetched 2026-12-01 with read_doc.py, HTTP 200, 100,659 chars)
+- https://reflection.ai/blog/iris-safety-release (fetched 2026-12-01, dated November 30, 2026)
+- Found via agent web search on 2026-12-01 ("model card release November 30 2026 AI safety evaluation").
+

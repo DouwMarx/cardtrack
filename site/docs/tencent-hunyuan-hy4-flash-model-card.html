@@ -50,12 +50,12 @@
     <dt>First seen</dt>
     <dd>2026-11-18T06:24:46Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
     <dt>Notes</dt>
     <dd>FP8 quant listed as weights, not a separate row. Flagship Hy4 open weights announced as forthcoming.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20tencent-hunyuan-hy4-flash-model-card&amp;body=Document%3A%20tencent-hunyuan-hy4-flash-model-card%0AURL%3A%20https%3A//huggingface.co/tencent/Hy4-flash%0AFingerprint%3A%20d7eca63d35800f85f2fd389d7f7721356ae7c7b57d758809e94baa169b77a5ae%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20tencent-hunyuan-hy4-flash-model-card&amp;body=Document%3A%20tencent-hunyuan-hy4-flash-model-card%0AURL%3A%20https%3A//huggingface.co/tencent/Hy4-flash%0AFingerprint%3A%20a870fac224efb233b6de55a1b6a3d0b8922a6494730af421c6c18d0e5955fd7b%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -63,6 +63,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-01T06:21:53Z</td>
+          <td>text/html</td>
+          <td>391,663</td>
+          <td><code title="a870fac224efb233b6de55a1b6a3d0b8922a6494730af421c6c18d0e5955fd7b">a870fac224efb233</code></td>
+<td><a href="https://data.systemcards.org/raw/5e43e264a2f6de0e86d89052e32d4e52494b8d706c9c8f5ff456227b00157de5.html" rel="nofollow" title="archived copy, sha256 5e43e264a2f6de0e86d89052e32d4e52494b8d706c9c8f5ff456227b00157de5">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-18T06:24:46Z</td>
           <td>text/html</td>
@@ -79,7 +86,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -99,6 +106,14 @@
           </div>
           <div class="evidence">Evidence:
 <a href="https://www.morningstar.com/news/pr-newswire/20261117hk99733/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows" rel="noopener nofollow">https://www.morningstar.com/news/pr-newswire/20261117hk99733/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-01T06:21:53Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-01T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/tencent/Hy4-flash" rel="noopener nofollow">https://huggingface.co/tencent/Hy4-flash</a>          </div>
       </li>
     </ol>
     </details>
@@ -127,6 +142,8 @@ pipe(text=messages)# pip install -U transformers accelerate
 # Load model directly
 from transformers import AutoModelForSeq2SeqLM
 model = AutoModelForSeq2SeqLM.from_pretrained(&#34;tencent/Hy4-flash&#34;, device_map=&#34;auto&#34;)
+- Inference
+- HuggingChat
 - Notebooks
 - Google Colab
 - Kaggle
@@ -338,9 +355,9 @@ In the blind evaluation, Hy4 flash achieved user satisfaction close to Claude Ha
 Figure 3: Blind evaluation with 85 internal WorkBuddy users across 259 tasks spanning 27 categories.
 Appendix: Benchmark results
 News
-- We release Hy4 flash, Hy4 flash-FP8, and the pre-trained Hy4 flash-base as open-weight models on Hugging Face, ModelScope, and GitCode.
+- We release Hy4 flash, Hy4 flash-FP8, and the pre-trained Hy4 flash-base as open-weight models on Hugging Face, ModelScope, and AtomGit.
 Model Links
-| Model Name | Description | Hugging Face | ModelScope | GitCode |
+| Model Name | Description | Hugging Face | ModelScope | AtomGit |
 |---|---|---|---|---|
 | Hy4 flash | Instruct model | Model | Model | Model |
 | Hy4 flash-FP8 | FP8 quantized instruct model | Model | Model | Model |
@@ -445,11 +462,20 @@ If you have any questions or suggestions, feel free to reach out to our R&amp;D 
 📧 hunyuan_opensource@tencent.com
 Hy4 flash is developed by the Tencent Hy Team.
 - Downloads last month
-- -</pre>
+- 15,579
+Model tree for tencent/Hy4-flash
+Spaces using tencent/Hy4-flash 4
+Collection including tencent/Hy4-flash
+Evaluation results
+- datacurve/deep-swe · Deep Swe View evaluation results    leaderboard   64.6 *
+- MMMU/MMMU_Pro · Mmmu Pro Standard 10 Options View evaluation results leaderboard
+- harborframework/terminal-bench · Terminalbench 4 View evaluation results    leaderboard   19.2 *
+- mercor/apex-agents · Apex Agents View evaluation results leaderboard
+- cais/hle · Hle View evaluation results</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-11-30T06:23:53Z</p></footer>
+<footer><p>Data updated 2026-12-01T06:23:32Z</p></footer>
 </body>
 </html>

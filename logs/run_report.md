@@ -1,58 +1,71 @@
-# Run report — 2026-11-30T06:18Z-local
+# Run report — 2026-12-01T06:18Z-local
 
-Last agent success: 2026-11-29T06:21Z. Search window: the 72 h minimum (since 2026-11-27). Today is a Monday, so the weekly retrospective sweep ran.
+Last agent success: 2026-11-30T06:26Z. Search window: the 72 h minimum (since 2026-11-28). Today is a Tuesday, so the weekly retrospective sweep did not run.
 
 ## Proposals and validator verdicts
 
 | Proposal | Verdict |
 |---|---|
-| add: Apollo Research, "Reflections from red-teaming Codex auto-review" (independent_eval, 2026-10-14, model "OpenAI Codex auto-review", openness closed, risk_domains loss_of_control, has_safety_evals true) | **written**: `apollo-research-openai-codex-auto-review-independent-eval` (doc 501, version 1386) |
+| field_update `related_urls` on `xai-grok-4-7-model-card`: kept announcement x.ai/news/grok-4-7, added web_version spacexsi.com/safety/model-cards/grok-4-7 | **written** (doc 335) |
+| field_update `related_urls` on `xai-grok-4-6-model-card`: kept co_published Cursor PDF, added web_version spacexsi.com/safety/model-cards/grok-4-6 | **written** (doc 203) |
+| field_update `related_urls` on `xai-grok-4-5-model-card`: added web_version spacexsi.com/safety/model-cards/grok-4-5 | **written** (doc 180) |
 
-## Task 1: Phase A candidates (first_seen 2026-11-30)
+No adds today.
 
-- **apolloresearch.ai/monitoring/reflections-from-red-teaming-codex-auto-review**: proposed (see above).
-  - It covers a September 2026 pilot red-teaming OpenAI's Codex auto-review monitor: attacks inserted into coding-agent transcripts, plus synthetic scenarios.
-  - It reports four vulnerability classes. The findings are qualitative, with no numbers.
-  - It is the direct sibling of the catalogued Apollo red-team of Anthropic auto mode (2026-07-13).
-  - The date (14 Oct 2026) comes from the Apollo research index.
-- **Apollo, other pages**: Apollo's research index now lists /governance/ and /monitoring/ paths, so about 20 older pages surfaced at once. All were skipped.
-  - **handoff-at-frontier-ai-companies** (2026-11-23): read. It is a governance and policy report on internal deployment, with no named-model evaluation.
-  - **what-makes-a-good-monitoring-prompt** (2026-07-23): read. It is prompt-ablation methodology that uses GPT-5.4, Sonnet 4.6 and Gemini 2.5 Flash as tools, so it fails the system-card test.
-  - **Remaining pages**: policy positions, RFI responses, threat maps, product pages (Watcher) and governance essays. Skipped by title.
-- **Tencent-Yuanbao-Reranker-v1.5 collection**: skipped. It is a reranker, which is auxiliary and excluded by the tencent_hunyuan scope.
-- **FiatLux paper (2611.35735)**: skipped. It is a video-relighting research paper.
-- **Other new candidates**: HF user profiles (jasongzy, vdayam) and NVIDIA simready dataset discussions. Skipped.
-- **tencent/Hy-Embodied-Apexio-1.0** (pending since 2026-11-27): re-fetched, HTTP 200. It still shows "No model card", so it was not proposed. Re-check next run.
-- Older carried-over candidates were triaged in earlier runs and not revisited.
+## Task 1: Phase A candidates (first_seen 2026-12-01, 102 links)
+
+- **xAI → SpaceXSI rebrand (about 70 links)**: x.ai now redirects to spacexsi.com (confirmed: x.ai/news/biosafety-at-the-frontier ends at spacexsi.com/news/biosafety-at-the-frontier). As a result, the whole site, including the news archive, surfaced as new links.
+  - **New safety hub** (spacexsi.com/safety): it hosts HTML editions of the Grok 4.7, 4.6 and 4.5 model cards. All three were read, and each was recorded as a `web_version` on its existing PDF row (above).
+  - **Grok 4 / Grok 4 Fast / Grok Code Fast 1 cards** (2025): skipped. They are before the 2026-01-01 scope floor.
+  - **"Biosecurity at the frontier"**: already catalogued as `xai-grok-4-6-other` (status moved). The old x.ai URL still redirects there.
+  - **Grok 4.7 news post**: already the announcement on the 4.7 row.
+  - **Remaining xAI links**: product, legal, funding and partner-distribution posts. Skipped.
+  - **Stored media.x.ai PDFs**: still serve (the Grok 4.7 PDF re-read at HTTP 200).
+  - **No config change needed yet**: the `xai` index_urls still point at x.ai, which redirects.
+- **Mistral Multimodal Embed**: skipped. It is an embedding model, which is auxiliary.
+- **MiniMax /h3-family**: skipped. It is a marketing and partner page, and MiniMax H3 is already catalogued.
+- **UK AISI "Technical primer: how AI is being used to build AI"**: read and skipped. It is a general explainer on AI R&D automation that cites single data points but does not evaluate a named model, so it fails the system-card test.
+- **NVIDIA links**: skipped.
+  - CodonFM Encodon 5B: a domain biology model.
+  - llama-embed-nemotron-8b, Nemotron-3.5-Embed/Rerank NVFP4: embeddings and rerankers.
+  - Also an AutoFA blog post, a dataset and a user profile.
+  - All are out of scope under NVIDIA's scope note.
+- **inclusionAI SingVL_S1_27B, ZwZ2-27B-Qwen3.8 (+GGUF), Skill-Venus embedding/data**: skipped. They fall outside the inclusionAI scope (Ling/LLaDA lines) and none has outside announcement evidence.
+- **baidu/Unlimited-SVG**: read and skipped. It is a task-specific SVG generator with no announcement outside the repo.
+- **HF papers (DMTP, LiT, Skill-Venus, Bowerbird) and user profiles**: skipped.
+- **Older carried-over candidates**: triaged in earlier runs and not revisited.
 
 ## Task 2: Targeted web search
 
 Queries:
-- "system card November 29 2026"
-- "model card release open weights November 30 2026"
-- trusted-access programs for vetted researchers (late Nov 2026)
-- METR / AISI / Apollo evaluation reports (Nov 2026)
-- Qwen4 model card
-- DeepSeek / Moonshot / Zhipu / MiniMax releases around Nov 28
-- The local-ai-zone November tracker, which only runs to Nov 19
+- "system card new model December 2026"
+- "model card release November 30 2026 AI safety evaluation"
+- Trusted-access program phrases
+- AISI/CAISI pre-deployment reports Nov 2026
+- The Anthropic pause essay
+- Gemini model card Dec 2026
+- METR/Apollo/Epoch late Nov
+- DeepSeek/Qwen/Kimi/GLM late Nov
+- Qwen4-Max model card
+- OpenAI system card addendum late Nov
+- Meta/Mistral late Nov
+- Program names (Glasswing, Rosalind, Daybreak, verification program)
+- NATO/Daybreak on openai.com
 
-Results: **nothing new and qualifying.**
+Results:
+- **Reflection AI Project Iris (2026-11-30)**: Reflection published a Beam Safety Technical Report (read: OSF assessment across bio, chem, loss of control and cyber, plus ISE refusal results), a Beam model card and tech report, and a release post.
+  - Reflection is not allowlisted, so nothing was proposed.
+  - Filed a PROPOSALS.md entry to add `reflection_ai`. It is the first such entry; earlier runs had only mentioned this in run reports.
+- **Amodei, "We Must Pace the Frontier, Part 2" (darioamodei.com, 2026-11-30)**: skipped. It is a personal policy essay on a non-allowlisted domain that announces a general release pause without naming a gated model. Press coverage only otherwise.
+- **OpenAI "Putting frontier cyber models in more trusted hands"** (Daybreak Cyber Partner program): read and skipped. The page names no specific model or family, only "frontier cyber models" via Daybreak Blue/Red, so it fails the named-model gate. The Daybreak help-center overview, which names the models, is already catalogued.
+- **Qwen4-Max**: skipped. There is still no official model card or technical report (closed weights).
+- **Already-catalogued items**: Gemini 4 Neon/Argon cards, GPT-Rosalind-6 addendum, GPT-6.2 cards, Mistral Large 4, the METR Q4 update, and Kimi K3.1 Pro.
 
-- **METR**: the Nov 5 Anthropic reports, the Nov 16 eval-tells note and the Nov 20 Q4 capability update are all catalogued.
-- **Other already-catalogued items**: the Daybreak pages, Inkling 2 Mini/Small, DeepSeek-V4-Pro-0813 and MiniMax M3.1 Flash.
-- **Qwen 4 Max**: skipped. Multiple sources say there is still no model card, weights or technical report.
-- **OpenAI "Broadening access to AI for scientists"** (ChatGPT for Academic Researchers): skipped. The grants give ChatGPT Plus access, which is a paid-tier gate rather than a restricted-access program for a named gated model.
-- **Reflection AI trusted access (Laser)**: skipped. Reflection is not allowlisted, as noted yesterday.
-- **Cohesity joining the Daybreak Defense Network** (Nov 27): skipped. It is a partner press release, not a primary access-policy document.
+Silent orgs: Palisade, Poolside and SaferAI were swept yesterday. xAI's newest row is still Grok 4.7 (2026-09-21), and its own card index confirms no newer card. Qwen's newest row is 2026-09-22; Qwen4-Max has no doc.
 
-## Task 3: Citation mining and weekly retrospective sweep
+## Task 3: Citation mining
 
-- **Citation mining**: the only new document is doc 501. It cites the catalogued Apollo/Anthropic auto-mode pilot and Apollo's embedded-evaluations program page, which is not a model evaluation. Nothing new to propose.
-- **Retrospective sweep**: the stalest orgs were Palisade (newest 2026-05-07), Poolside (2026-07-13), SaferAI (2026-08-02) and typesafe (no rows at all). Nothing qualifying was found.
-  - **Palisade** /research: the only 2026 item is self-replication (2026-05-07), which is already catalogued.
-  - **SaferAI** /research: the only 2026 named-model evaluations are the GLM-5.2 report and the DeepMind scheming safety-case review, both catalogued. The rest are workshop, systems-thinking and memo papers.
-  - **Poolside** blog: the only post since Laguna S 2.1 (2026-07-21, catalogued) is the Poolside Desktop Assistant (2026-07-28), a product launch.
-  - **typesafe**: its only model, Jev (announced 2026-09-15), is a "typed decision model" that returns probabilities over options rather than generating output. Per secondary sources, TypeSafe has published no architecture, weights or technical report. It is not a covered generative or agentic model class and has no primary model document, so it was skipped.
+No documents were added in the last run beyond doc 501 (Apollo Codex auto-review), which was mined yesterday. The xAI HTML cards duplicate the stored PDFs, so they gave no new leads. No weekly sweep (not Monday).
 
 ## Task 4: Open issues
 
@@ -60,19 +73,19 @@ Results: **nothing new and qualifying.**
 
 ## Task 5: Blocked URLs
 
-- `blocked_escalations` is empty.
-- `phase_a_summary.blocked` had four HF pages returning 429 with streak 1: tencent/Hy4-flash, baidu/ERNIE-5.5-Flash-Base, baidu/ERNIE-Image and tencent/Hy4.
-- All four re-fetched with read_doc.py at HTTP 200 with full content. They are alive, and the 429 was transient rate limiting.
-- `not_found` is empty.
+- `blocked_escalations` is empty and `not_found` is empty.
+- `phase_a_summary.blocked`: four HF pages returned 429 with streak 2 (tencent/Hy4, tencent/Hy4-flash, baidu/ERNIE-5.5-Flash-Base, baidu/ERNIE-Image).
+- I spot-checked tencent/Hy4 and baidu/ERNIE-Image with read_doc.py: both returned HTTP 200 with full content. They are alive, and the 429s are rate limiting.
 
 ## Task 6: Document updates
 
-There are no new versions today. All 20 queue entries were judged noise in earlier runs, including the top 5 (v1304, v1056, v773, v1170, v924) and the four Mistral redesign versions judged yesterday. None were re-read and no annotations were proposed.
+There are no new versions. The 20 queue entries are the same ones judged noise in earlier runs (top 5: v1304, v1056, v773, v1170, v924). No annotations were proposed.
 
 ## Task 7: Friction logged
 
-- `recurrence` (of 2026-11-29T06:20:32Z): the update queue is entirely already-judged noise.
+- `recurrence` (of 2026-11-26T06:32:41Z): Phase A HF 429 on four pages that read_doc.py fetches fine.
+- `recurrence` (of 2026-11-30T06:25:47Z): the update queue is entirely already-judged noise.
 
 ## Task 8: Proposals
 
-None filed. The stale-queue problem is already covered by the 2026-10-28 PROPOSALS entry (a dismissal path).
+- Filed: "Reflection AI publishes a frontier open-weight safety report (Beam) but is not an allowlisted publisher".
