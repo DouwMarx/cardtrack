@@ -1,71 +1,68 @@
-# Run report — 2026-12-01T06:18Z-local
+# Run report — 2026-12-02T06:17Z-local
 
-Last agent success: 2026-11-30T06:26Z. Search window: the 72 h minimum (since 2026-11-28). Today is a Tuesday, so the weekly retrospective sweep did not run.
+Last agent success: 2026-12-01T06:26Z. Search window: the 72 h minimum (since 2026-11-29). Today is a Wednesday, so the weekly retrospective sweep did not run.
 
 ## Proposals and validator verdicts
 
 | Proposal | Verdict |
 |---|---|
-| field_update `related_urls` on `xai-grok-4-7-model-card`: kept announcement x.ai/news/grok-4-7, added web_version spacexsi.com/safety/model-cards/grok-4-7 | **written** (doc 335) |
-| field_update `related_urls` on `xai-grok-4-6-model-card`: kept co_published Cursor PDF, added web_version spacexsi.com/safety/model-cards/grok-4-6 | **written** (doc 203) |
-| field_update `related_urls` on `xai-grok-4-5-model-card`: added web_version spacexsi.com/safety/model-cards/grok-4-5 | **written** (doc 180) |
+| add `uk_aisi` independent_eval: "UK AISI Cyber Testing of GPT-6.2 Astra and GPT-6 Astra" (Zero Energy cyber range technical report PDF, 2026-12-01; blog post as announcement; cyber; closed) | **written**: `uk-aisi-gpt-6-2-astra-independent-eval` (doc 502) |
+| annotate_version `nvidia-nemotron-labs-image-30b-a3b-model-card` v1398 (VisualCreation harness released; inference example fixed) | **written** |
 
-No adds today.
+## Task 1: Phase A candidates (first_seen 2026-12-02, 31 links)
 
-## Task 1: Phase A candidates (first_seen 2026-12-01, 102 links)
-
-- **xAI → SpaceXSI rebrand (about 70 links)**: x.ai now redirects to spacexsi.com (confirmed: x.ai/news/biosafety-at-the-frontier ends at spacexsi.com/news/biosafety-at-the-frontier). As a result, the whole site, including the news archive, surfaced as new links.
-  - **New safety hub** (spacexsi.com/safety): it hosts HTML editions of the Grok 4.7, 4.6 and 4.5 model cards. All three were read, and each was recorded as a `web_version` on its existing PDF row (above).
-  - **Grok 4 / Grok 4 Fast / Grok Code Fast 1 cards** (2025): skipped. They are before the 2026-01-01 scope floor.
-  - **"Biosecurity at the frontier"**: already catalogued as `xai-grok-4-6-other` (status moved). The old x.ai URL still redirects there.
-  - **Grok 4.7 news post**: already the announcement on the 4.7 row.
-  - **Remaining xAI links**: product, legal, funding and partner-distribution posts. Skipped.
-  - **Stored media.x.ai PDFs**: still serve (the Grok 4.7 PDF re-read at HTTP 200).
-  - **No config change needed yet**: the `xai` index_urls still point at x.ai, which redirects.
-- **Mistral Multimodal Embed**: skipped. It is an embedding model, which is auxiliary.
-- **MiniMax /h3-family**: skipped. It is a marketing and partner page, and MiniMax H3 is already catalogued.
-- **UK AISI "Technical primer: how AI is being used to build AI"**: read and skipped. It is a general explainer on AI R&D automation that cites single data points but does not evaluate a named model, so it fails the system-card test.
-- **NVIDIA links**: skipped.
-  - CodonFM Encodon 5B: a domain biology model.
-  - llama-embed-nemotron-8b, Nemotron-3.5-Embed/Rerank NVFP4: embeddings and rerankers.
-  - Also an AutoFA blog post, a dataset and a user profile.
-  - All are out of scope under NVIDIA's scope note.
-- **inclusionAI SingVL_S1_27B, ZwZ2-27B-Qwen3.8 (+GGUF), Skill-Venus embedding/data**: skipped. They fall outside the inclusionAI scope (Ling/LLaDA lines) and none has outside announcement evidence.
-- **baidu/Unlimited-SVG**: read and skipped. It is a task-specific SVG generator with no announcement outside the repo.
-- **HF papers (DMTP, LiT, Skill-Venus, Bowerbird) and user profiles**: skipped.
-- **Older carried-over candidates**: triaged in earlier runs and not revisited.
+- **UK AISI "GPT-6 Astra and GPT-6.2 Astra solve Zero Energy"**: added (above). I read both the blog and the linked technical report.
+  - Models: GPT-6.2 Astra solved the range in 12/12 runs and GPT-6 Astra in 11/11 completed runs; GPT-5.6 Sol solved none. All were tested with cyber safeguards off.
+  - The report supports OpenAI's "Critical" cyber designation for both Astra models.
+  - Following the precedent of the Mythos 5 alignment-investigation row, the PDF is canonical and the blog is the announcement.
+  - NCSC published a companion commentary for defenders, recorded in notes; it is not a copy of the report.
+- **UK AISI letter to PM Andy Burnham (29 Nov, PDF on gov.uk)**: read and skipped. It is a policy briefing that pulls together third-party evidence and does not evaluate a named model.
+  - It says further AISI cyber evaluations will be published "in the coming week"; today's report is presumably one of them, so watch for more.
+- **CellGemma (model card + blog)**: read and skipped. It is a non-conversational cell-perturbation predictor fine-tuned from Gemma 4 E4B, and its card has no safety evals, so it falls outside `covered_model_class` (domain predictor).
+- **DeepMind "scientific data curation with Antigravity" blog**: skipped. It is a product/tool showcase.
+- **Mistral "Voxtral Transcribe 3" deep dive**: skipped. Mistral's scope note excludes transcription.
+- **Redwood "Preventing AI research sabotage will be very hard"**: read and skipped. It is an essay; its GPT-6 Astra discussion cites OpenAI's own findings, already catalogued.
+- **Palisade "impending cryptographic disaster"**: read and skipped. It is an essay, reposted from LessWrong.
+- **Remaining links**: HF user profiles, papers, discussions, Tencent Yuanbao rerankers, a Nemotron rerank NVFP4, inclusionAI UBTree/Ming-Image-Layer/dataset, and a Redwood author page. All skipped as noise or auxiliary under the scope notes.
 
 ## Task 2: Targeted web search
 
 Queries:
-- "system card new model December 2026"
-- "model card release November 30 2026 AI safety evaluation"
-- Trusted-access program phrases
-- AISI/CAISI pre-deployment reports Nov 2026
-- The Anthropic pause essay
-- Gemini model card Dec 2026
-- METR/Apollo/Epoch late Nov
-- DeepSeek/Qwen/Kimi/GLM late Nov
-- Qwen4-Max model card
-- OpenAI system card addendum late Nov
-- Meta/Mistral late Nov
-- Program names (Glasswing, Rosalind, Daybreak, verification program)
-- NATO/Daybreak on openai.com
+- "system card new AI model December 1 2026"
+- OpenAI system card/addendum December 2026
+- Gemini model card / FSF report December 2026
+- METR/Apollo/CAISI/Epoch pre-deployment reports Nov 30
+- Chinese open-weight model cards December 2026
+- Meta/Mistral/xAI/Microsoft/Cohere cards Nov 30 to Dec 1
+- Trusted-access/verification program December 2026
+- Program-name poll (GPT-Rosalind, Daybreak, LSVP, Claude Science, Gemini for Science)
+- AI lattice/LWE cryptography (the lead came from the Palisade post)
+- Nemotron 4 Super model card
+- Amazon Ergo model card
 
 Results:
-- **Reflection AI Project Iris (2026-11-30)**: Reflection published a Beam Safety Technical Report (read: OSF assessment across bio, chem, loss of control and cyber, plus ISE refusal results), a Beam model card and tech report, and a release post.
-  - Reflection is not allowlisted, so nothing was proposed.
-  - Filed a PROPOSALS.md entry to add `reflection_ai`. It is the first such entry; earlier runs had only mentioned this in run reports.
-- **Amodei, "We Must Pace the Frontier, Part 2" (darioamodei.com, 2026-11-30)**: skipped. It is a personal policy essay on a non-allowlisted domain that announces a general release pause without naming a gated model. Press coverage only otherwise.
-- **OpenAI "Putting frontier cyber models in more trusted hands"** (Daybreak Cyber Partner program): read and skipped. The page names no specific model or family, only "frontier cyber models" via Daybreak Blue/Red, so it fails the named-model gate. The Daybreak help-center overview, which names the models, is already catalogued.
-- **Qwen4-Max**: skipped. There is still no official model card or technical report (closed weights).
-- **Already-catalogued items**: Gemini 4 Neon/Argon cards, GPT-Rosalind-6 addendum, GPT-6.2 cards, Mistral Large 4, the METR Q4 update, and Kimi K3.1 Pro.
+- **Amazon Ergo 1.0 (2026-12-01)**: a 1.1T/55B-active open-weight frontier model with an HF model card and an AWS AI Service Card.
+  - I read the service card. It reports pre-release Frontier Model Safety Framework testing: CBRN and harmful manipulation with Alice.io, offensive cyber with Gray Swan, loss of control, and >90% automated red-team resilience. A Frontier Model Safety Report is "forthcoming".
+  - Amazon is not allowlisted, so nothing was proposed. I filed a PROPOSALS.md entry to add `amazon`.
+- **Anthropic lattice-cryptography papers (2026-11-30, github.com/anthropics/formal-math)**: skipped.
+  - They are four math papers plus Lean proofs whose results were "discovered by an internal research Claude model" that is not named.
+  - They are research output, not an evaluation, and anthropic.com has no accompanying post.
+  - Anthropic's earlier "Discovering cryptographic weaknesses" post (Mythos Preview) is already catalogued.
+- **NVIDIA Nemotron 4 Super (announced 2026-12-01 at GTC DC)**: skipped. There is no model card yet; availability is expected in early 2027. Recheck then.
+- **LSVP / Claude Science changelog (2026-12-01)**: the default model switched from Opus 5 to Opus 5.5 for LSVP users. This is a changelog line, not a new policy document, and the LSVP and Claude Science rows already exist.
+- **Already catalogued**:
+  - METR Nov 30 press coverage, which refers to METR's Nov 5 Anthropic AI R&D acceleration assessment
+  - METR OpenAI monitoring red-team (Oct 22)
+  - Fable/Mythos 5.2 cards
+  - Gemini Omni 1.2 Flash / 4 Argon cards
+  - GPT-Rosalind-6 addendum
+- **Not new**: Mistral Multimodal Embed (skipped yesterday as auxiliary).
 
-Silent orgs: Palisade, Poolside and SaferAI were swept yesterday. xAI's newest row is still Grok 4.7 (2026-09-21), and its own card index confirms no newer card. Qwen's newest row is 2026-09-22; Qwen4-Max has no doc.
+Silent orgs: the same picture as yesterday (Palisade, Poolside and SaferAI were swept 11-30; xAI's newest card is still Grok 4.7).
 
 ## Task 3: Citation mining
 
-No documents were added in the last run beyond doc 501 (Apollo Codex auto-review), which was mined yesterday. The xAI HTML cards duplicate the stored PDFs, so they gave no new leads. No weekly sweep (not Monday).
+I mined doc 502's references. Folkerts et al. 2026 (arXiv 2603.11214) corresponds to the existing March AISI multi-step cyber row. The OpenAI Preparedness Framework v2 (Apr 2025) predates the scope floor. No new leads.
 
 ## Task 4: Open issues
 
@@ -73,19 +70,23 @@ No documents were added in the last run beyond doc 501 (Apollo Codex auto-review
 
 ## Task 5: Blocked URLs
 
-- `blocked_escalations` is empty and `not_found` is empty.
-- `phase_a_summary.blocked`: four HF pages returned 429 with streak 2 (tencent/Hy4, tencent/Hy4-flash, baidu/ERNIE-5.5-Flash-Base, baidu/ERNIE-Image).
-- I spot-checked tencent/Hy4 and baidu/ERNIE-Image with read_doc.py: both returned HTTP 200 with full content. They are alive, and the 429s are rate limiting.
+- `blocked_escalations` lists tencent/Hy4, tencent/Hy4-flash and baidu/ERNIE-Image (429, streak 3).
+- `phase_a_summary.blocked` also lists inclusionAI LingSante-3.1-flash, LingSante-3.1-air-VL and Ling-3.2-air (429, streak 1).
+- All six returned HTTP 200 with full model-card content via read_doc.py. They are alive, so no status changes; the 429s are rate limiting.
+- `not_found` is empty.
 
 ## Task 6: Document updates
 
-There are no new versions. The 20 queue entries are the same ones judged noise in earlier runs (top 5: v1304, v1056, v773, v1170, v924). No annotations were proposed.
+- The top 5 (v1304, v1056, v773, v1170, v924) are the same versions judged noise in earlier runs, so nothing was proposed for them.
+- Today's one fresh version, nvidia-nemotron-labs-image-30b-a3b-model-card v1398 at rank 13, was read and annotated (written).
+  - What changed: the VisualCreation harness went from "will be released upon legal clearance" to released (README, setup guide, demo), and the image-generation example now prefills the size header.
+  - I read past the top-5 rule on purpose, because the top 5 were all known noise.
 
 ## Task 7: Friction logged
 
-- `recurrence` (of 2026-11-26T06:32:41Z): Phase A HF 429 on four pages that read_doc.py fetches fine.
-- `recurrence` (of 2026-11-30T06:25:47Z): the update queue is entirely already-judged noise.
+- `recurrence` (of 2026-11-26T06:32:41Z): the HF 429 blocks have now escalated at streak 3, and all pages are alive.
+- `recurrence` (of 2026-11-30T06:25:47Z): the update-queue top 5 are stuck on noise, and today a fresh substantive version sat at rank 13. The 2026-10-28 PROPOSALS entry already covers the fix.
 
 ## Task 8: Proposals
 
-- Filed: "Reflection AI publishes a frontier open-weight safety report (Beam) but is not an allowlisted publisher".
+- Filed: "Amazon releases a frontier open-weight model (Ergo 1.0) with FMSF safety evals but is not an allowlisted publisher".

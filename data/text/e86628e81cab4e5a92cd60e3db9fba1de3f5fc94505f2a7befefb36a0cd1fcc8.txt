@@ -1,0 +1,95 @@
+Apply for Daybreak Blue
+Daybreak overview
+Daybreak is OpenAI’s cybersecurity product suite, designed to help you build continuous defense across your critical systems. You can use Daybreak to uncover complex vulnerabilities, test defenses, and develop fixes.
+The Daybreak plugin in Codex is the easiest way to access Daybreak’s security capabilities. The plugin includes:
+- Daybreak Defense Factory: continuously scan code, investigate findings across your security tools, and prepare patches for review.
+- Daybreak Red Team: supports authorized security assessments.
+For authorized defensive cybersecurity work outside the Codex plugin, Daybreak Trusted Access provides eligible users with reduced refusals on supported models. Apply for Daybreak Blue or Red based on your organization’s needs and eligibility.
+Daybreak is intended for authorized defensive cybersecurity work on systems, applications, accounts, networks, or data that you own, operate, or are explicitly authorized to test or analyze. Do not enable Daybreak for customer-facing applications, downstream product traffic, or third-party access.
+Trusted access tiers - Daybreak Blue v. Red
+To use Daybreak functionality outside of the Codex plugin, we recommend most security teams start with Daybreak Blue. Daybreak Blue and Daybreak Red require approval.
+The following table outlines the primary use cases as well as model and safeguard access by tier:
+| Daybreak Trusted access tier | Standard (Daybreak off or not approved) | Daybreak Blue | Daybreak Red |
+|---|---|---|---|
+| Primary use cases | Secure SDLC and application security workflows, including threat modeling, secure code reviews and patching, as well as generalized blue teaming | Vulnerability triage, secure code review, malware analysis, detection engineering, incident response, and patch validation. | Advanced, authorized security assessments and controlled vulnerability research. |
+| Earlier supported mainline models (including GPT-5.5 and GPT-5.6 Sol)GPT-6-LunaGPT-6-Sol | Standard safeguards | Reduced refusals | Reduced refusals |
+| GPT-6.1-SolGPT-6.1-TerraGPT-6-Astra | Standard safeguards | Standard safeguards* | Reduced refusals |
+| GPT-6.2-AstraGPT-6.2-Sol | Standard safeguards | Standard safeguards | Reduced refusals |
+| GPT-5.5-Cyber | No access | No access | Reduced refusals for existing approved access only |
+| GPT-5.6 Cyber | No access | No access | Reduced refusals |
+| GPT-6 Cyber | No access | No access | Reduced refusals - requires separate GPT-6 Cyber approval |
+* For GPT-6.1 Sol, GPT-6.1 Terra, and GPT-6 Astra, a user enabled for Daybreak Blue in a Daybreak Red-approved workspace or API organization can receive reduced refusals when Daybreak is enabled for the request. GPT-6.2 Astra and GPT-6.2 Sol use standard safeguards with Daybreak Blue and require Daybreak Red to be approved and enabled for the request.
+GPT-5.5-Cyber is available only to customers with existing approved access. The API model gpt-5.5-cyber-preview is deprecated and will be removed from the API on February 1, 2027. Migrate to the most capable cyber model available to you before that date. See the API deprecation notice.
+Approval alone does not turn on reduced refusals. Daybreak must be enabled for the request through the controls available for your workspace or API project. See here for admin guidance on enabling Daybreak access for API projects or Codex sign in via ChatGPT users. See here for guidance on controlling Daybreak behavior for an API request. For an enabled user in Codex sign in via ChatGPT, ensure that the Daybreak toggle is switched to ON before making a request - if switched OFF, the request will be subject to standard refusals.
+Model access still depends on your account, plan, product surface, and approved access. Chat Completions uses standard safeguards for GPT-6.1 Terra.
+Applying for Daybreak Blue or Red
+To request Daybreak:
+- Individuals can apply here.
+- Enterprises can apply directly in the product -
+- Governments can apply here.
+As part of the review, you may be asked to provide information about:
+- Your organization and cybersecurity capabilities.
+- The defensive cybersecurity workflows you want to support.
+- The OpenAI organization or workspace you expect to use.
+- Verification or trust information needed to assess eligibility.
+OpenAI reviews requests before enabling access. Approval is not automatic.
+To be eligible for Daybreak Access as an individual, you must be at least 18 years old.
+The benefits available through Daybreak depend on the access approved for your request, which OpenAI evaluates based on factors such as identity and trust verification, risk considerations, the intended use case, and the applicant's ability to strengthen the broader cybersecurity ecosystem.
+For individual setup and eligibility requirements, see Daybreak Trusted Access troubleshooting.
+Accessing Daybreak
+Once you have Daybreak access and your admin has enabled it for your user profile or API project, you can access Daybreak functionality across a number of product surfaces.
+Responses API
+Use the approved API organization and project, and follow the model-specific request settings in Use Daybreak in the Responses API. For GPT-6.1 Terra, omitting access_programs.cyber uses standard safeguards.
+Codex App
+Use the Daybreak toggle in the Advanced model picker to turn reduced refusals on for a request. The toggle is off by default, which means that a request will be subject to standard refusals until switched on.
+To access the Daybreak toggle, update to version 26.908.40834 or later (if you sign in via ChatGPT), and 26.1013.0 or later (if you sign in via API key). Earlier supported models retain their existing behavior on surfaces without a toggle. For GPT-6.1 Terra, use a supported client and explicitly enable Daybreak; do not assume reduced refusals are on when no toggle is available.
+Codex CLI
+For approved Daybreak access in Codex CLI, see Using Daybreak in Codex CLI. Use a supported client and confirm Daybreak is enabled for the intended request.
+Using Daybreak responsibly
+You are responsible for ensuring that your use remains within the approved scope and complies with OpenAI’s terms and usage policies.
+If you are approved, use Daybreak only for lawful, authorized cybersecurity work, and you must agree to our Cyber Abuse Policy: we disallow use of our services to facilitate cyber abuse: the compromise of the integrity, confidentiality, or availability of an information system—to include ‘dual-use’ cyber activities carried out with malicious intent, without proper authorization, or in excess of granted authorization.
+Use the organization, workspace, and API project named in your approval. Where an existing organization serves customer-facing traffic, follow the approved setup to keep Daybreak restricted to internal security work. Daybreak may not be extended to third-party customers, external users, customer-facing workflows, or downstream product traffic.
+Troubleshooting
+Read: Trusted Access for Cyber - Common Issues and Troubleshooting
+Limitations
+Daybreak does not:
+- Remove all safeguards or all refusals, or reduce refusals on every model by default.
+- Guarantee access to every cyber-specialized model.
+- Grant Zero Data Retention by default.
+- Allow resale, proxying, embedding, or downstream access for third-party customers or external users.
+- Authorize activity outside systems you own or are explicitly permitted to test.
+FAQ
+What changes after approval?
+Daybreak approval provides an API org or ChatGPT/Codex workspace with more precise safeguards on mainline models (Daybreak Blue) and access to specialized cyber models (Daybreak Red) - these are enabled default OFF, so no immediate change will be visible to users. An org or the workspace owner then enables access for approved users and groups, or an API organization owner enables access for approved projects. Note that other safeguards, usage policies and access restrictions continue to apply.
+Can I use Daybreak Blue with Astra?
+With Daybreak Blue enabled for the request, Astra uses reduced refusals in a Daybreak Red-approved workspace or API organization. Elsewhere, Astra uses standard safeguards with Daybreak Blue. Model availability depends on your account. GPT-6 Sol and GPT-6 Luna also support reduced refusals with Daybreak Blue. GPT-6.2 Astra requires Daybreak Red to be approved and enabled for the request.
+Can I get Daybreak Red as an individual?
+Daybreak Red is currently available only to approved business and enterprise organizations. It isn't available through the individual application process.
+Individuals can apply for Daybreak Blue, but Blue approval doesn't include Daybreak Red.
+Note that some individuals may have access as an exception, but at this time, it's not possible to apply for Daybreak Red directly.
+Does Daybreak Red approval include all Cyber models?
+No. All Daybreak Red organizations are eligible for GPT-5.6 Cyber. GPT-6 Cyber is initially available only to Daybreak Red organizations approved for that model. Turning on Daybreak Red in your workspace or API project doesn’t grant that approval.
+How do I use GPT-6 Cyber in Codex or through the Responses API?
+Once your organization is approved for GPT-6 Cyber and its required security setup is verified, you can use the model in Codex or through the Responses API. When you sign in to Codex with ChatGPT, use your approved workspace. If you sign in with an API key, use a key from a project where Daybreak Red is enabled.
+Does selecting Daybreak Red in an API request switch me to GPT-6 Cyber?
+No. In the Responses API, set model to the ID of the Cyber model you want to use and access_programs.cyber to daybreak_red. Selecting Daybreak Red doesn’t change your model or grant access to another one. See Use Daybreak in the Responses API.
+My organization was approved for GPT-6 Cyber. What should I check if an API request fails?
+Ask an owner of your approved API organization to confirm that Daybreak Red is enabled for the non-default project you’re using. Use that project’s API key and check that your outbound IP address is on the allowlist. If the project uses Zero Data Retention, check that Private Safety Processing is set up. Then test gpt-6-cyber in the Responses API. If the request still fails, send Support the model ID, exact error, request ID, timestamp, and time zone. See Troubleshooting OpenAI Daybreak.
+Can I use Daybreak for my customers or external users?
+No. Daybreak is intended for approved internal use only. It may not be extended to third-party customers, external users, customer-facing workflows, or downstream product traffic. For externally facing workflows, explore the Daybreak Partner Program.
+Does Daybreak approval include Zero Data Retention?
+No. Trusted Access and Zero Data Retention are separate. If you need guidance about data retention or organization setup, please work with your OpenAI contact.
+Can I use Daybreak for systems I do not own?
+Only if you are explicitly authorized to test or analyze them. You are not permitted to share or sell Daybreak access to third parties, or to use Daybreak to test systems that you do not own or that you do not have explicit authorization to test or analyze.
+Can Daybreak be used outside Codex?
+Yes, Daybreak is also available via the Responses API and ChatGPT. Note that while ChatGPT respects the same admin-based access controls as Codex sign in via ChatGPT, we recommend using Daybreak through Codex for an improved user experience.
+Which API identifiers should I use if accessing Daybreak via AWS Bedrock?
+On Amazon Bedrock, Daybreak Blue uses openai.gpt-daybreak-blue-5.6-sol and Daybreak Red uses openai.gpt-5.6-cyber.
+How should we set up Daybreak if our current OpenAI organization serves customer-facing API traffic?
+Enable Daybreak access to internal-only API projects and ChatGPT and Codex users. Do not enable Daybreak for customer-facing or third-party workflows.
+Can a contract or purchase guarantee Daybreak access?
+No. Daybreak access is limited and approval-based. A commercial agreement or purchase alone does not guarantee access. If your request is approved, OpenAI will confirm the available access path.
+What should I check if I still see a cyber safety message after approval?
+Confirm that you are using the approved organization or workspace, the approved model or access path, and the intended product surface. Some safeguards can still apply after approval, even with Daybreak Red. If a clearly defensive request appears to be blocked unexpectedly, contact Support with the exact message, model, product surface, timestamp, request ID if available, and a brief redacted description of the task. Read more: Trusted Access for Cyber - Common Issues and Troubleshooting
+How can an organization limit Trusted Access to the right employees?
+Where Daybreak access controls are enabled, a workspace owner can use custom roles and group assignments to restrict access to approved internal users for Codex sign in via ChatGPT; and project-based controls for API. Keep Daybreak OFF in Workspace default and turn it on only for the intended role. API organization owners must configure Daybreak separately for each approved non-default project. See Managing feature access with role-based access control in ChatGPT and Enterprise Daybreak onboarding.

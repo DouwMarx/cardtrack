@@ -2131,3 +2131,21 @@ Add `reflection_ai` to config/sources.yaml (tier 2, homepage https://reflection.
 - https://reflection.ai/blog/iris-safety-release (fetched 2026-12-01, dated November 30, 2026)
 - Found via agent web search on 2026-12-01 ("model card release November 30 2026 AI safety evaluation").
 
+---
+
+## 2026-12-02 — Amazon releases a frontier open-weight model (Ergo 1.0) with FMSF safety evals but is not an allowlisted publisher
+
+## Problem
+
+Amazon is not an allowlisted publisher (neither config/sources.yaml nor config/sources.generated.yaml has an entry), yet on 2026-12-01 it released Amazon Ergo 1.0, a 1.1T-parameter (55B active) open-weight frontier model with a Hugging Face model card and an AWS AI Service Card that reports pre-release Frontier Model Safety Framework evaluations. The service card states third-party CBRN and harmful-manipulation testing (Alice.io), offensive-cyber external red-teaming (Gray Swan), loss-of-control/deception benchmarks, and >90% automated red-teaming resilience. It also promises a forthcoming "Frontier Model Safety Report". This is squarely catalog material (a frontier release with substantive safety-eval content covering cbrn, cyber, loss_of_control, harmful_manipulation), and the pipeline cannot record it. When the promised safety report appears, it will be missed too. Amazon also publishes a Frontier Model Safety Framework, which METR's list of frontier safety policies tracks.
+
+## Suggested change
+
+Add an `amazon` publisher (tier 2 or 1) with display_name "Amazon (AGI / Nova / Ergo)". Suggested index_urls: the AWS AI Service Cards index (https://docs.aws.amazon.com/ai/responsible-ai/), https://huggingface.co/amazon (with an HF scope note: Ergo/Nova frontier LLM lines only; NOT embeddings, Chronos time-series, or other auxiliary models), and Amazon Science's frontier-AI/safety pages. Then backfill Ergo 1.0 (model card + service card, plus the Frontier Model Safety Report when published) and Nova 2-era documents on/after 2026-01-01.
+
+## Evidence
+
+- AWS AI Service Card, Amazon Ergo (current as of 2026-12-01): https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html (read this run; the safety section quoted above)
+- Press coverage: https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips
+- Found by the 2026-12-02 agent web search; nothing was proposed because the publisher fails the allowlist check.
+

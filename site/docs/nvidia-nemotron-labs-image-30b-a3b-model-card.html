@@ -48,10 +48,10 @@
     <dt>First seen</dt>
     <dd>2026-11-25T06:24:19Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-nemotron-labs-image-30b-a3b-model-card&amp;body=Document%3A%20nvidia-nemotron-labs-image-30b-a3b-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B%0AFingerprint%3A%20df63eeb4c0d815eacdd6a898f7b0ce6e9937bae589f7b599b8a47c1646eae659%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-nemotron-labs-image-30b-a3b-model-card&amp;body=Document%3A%20nvidia-nemotron-labs-image-30b-a3b-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B%0AFingerprint%3A%20cd278b0d2e4bf5207cccba5516caabc2a7e6e4e82e5d9dfc9111615342989440%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -59,6 +59,14 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-02T06:21:49Z</td>
+          <td>text/html</td>
+          <td>304,430</td>
+          <td><code title="cd278b0d2e4bf5207cccba5516caabc2a7e6e4e82e5d9dfc9111615342989440">cd278b0d2e4bf520</code></td>
+<td><a href="https://data.systemcards.org/raw/0e6b5806d4558eb0cd3c81dda39ae33676372daca1ab67cd575a203334f89b06.html" rel="nofollow" title="archived copy, sha256 0e6b5806d4558eb0cd3c81dda39ae33676372daca1ab67cd575a203334f89b06">archived copy</a></td>          <td class="change-summary">Released the Nemotron-Labs-VisualCreation harness (previously listed as pending legal clearance) with a README, setup guide and temporary demo, and added a Harness section. Fixed the image-generation example to prefill the height and width header so generated images match the requested size.
+</td>
+        </tr>
         <tr>
           <td>2026-11-25T06:24:19Z</td>
           <td>text/html</td>
@@ -75,7 +83,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 3 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -95,6 +103,23 @@
           </div>
           <div class="evidence">Evidence:
 <a href="https://arxiv.org/abs/2611.31358" rel="noopener nofollow">https://arxiv.org/abs/2611.31358</a> · <a href="https://zicq.com/articles/n-1b9ee6900f66a56e159731ae1e5676a3-NVIDIA-s-Pixel-as-Code-Unifies-Raster-Ge.html" rel="noopener nofollow">https://zicq.com/articles/n-1b9ee6900f66a56e159731ae1e5676a3-NVIDIA-s-Pixel-as-Code-Unifies-Raster-Ge.html</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-02T06:21:49Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-02T06:17Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B" rel="noopener nofollow">https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-02T06:26:20Z</span>
+        <strong>field_update</strong>
+        <span class="run">run 2026-12-02T06:17Z-local · agent · lead: manual</span>
+          <div class="just">change_summary: null → "Released the Nemotron-Labs-VisualCreation harness (previously listed as pending legal clearance) with a README, setup guide and temporary demo, and added a Harness section. Fixed the image-generation example to prefill the height and width header so generated images match the requested size."</div>
+          <div class="just">Diff v1331 to v1398 changes release status of a model component and corrects the inference example; not furniture.</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B" rel="noopener nofollow">https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B</a>          </div>
       </li>
     </ol>
     </details>
@@ -117,7 +142,7 @@ model = AutoModelForCausalLM.from_pretrained(&#34;nvidia/Nemotron-Labs-Image-30B
 - Kaggle
 Nemotron-Labs-VisualCreation
 Pixel as Code for Agentic Visual Creation
-Overview · Showcase · Harness · Results · Release Plan · Image Model · Authors
+Overview · Showcase · Architecture · Results · Release Plan · Image Model · Harness · Authors
 Model Overview
 Nemotron-Labs-VisualCreation is an agentic framework for creating expressive raster images and editable visual artifacts, including webpages, presentations, documents, charts, and scientific figures. Its Pixel as Code interface connects learned visual tokens and explicit programs through generation, rendering, and visual inspection.
 The framework combines a Nemotron-native harness with specialized components for visual tokenization, autoregressive image generation, and structured visual coding. Nemotron-Labs-Image-30B-A3B is its raster image-generation component. The initial model release covers the image generator and its bundled visual tokenizer.
@@ -209,10 +234,12 @@ The initial release scope is Nemotron-Labs-Image-30B-A3B, including its bundled 
 | Component | Plan |
 |---|---|
 | Nemotron-Labs-Image-30B-A3B | Release |
-| Nemotron-Labs-VisualCreation harness | Will be released upon legal clearance. |
+| Nemotron-Labs-VisualCreation harness | README and setup guide |
 | Nemotron-Labs-VisionCode | Will be released upon legal clearance. |
 Image Model
 Nemotron-Labs-Image-30B-A3B provides standalone autoregressive image generation. It uses progressive mid-training followed by GRPO for semantic alignment and image quality. Its visual-token outputs are rendered by the bundled Nemotron-Labs-Image-Tokenizer.
+Harness
+Try the demo for images, HTML webpages, and PowerPoint presentations. This experimental demo uses a temporary link.
 Repository contents
 | Component | Location |
 |---|---|
@@ -357,6 +384,12 @@ def main():
         enable_thinking=False,
         return_tensors=None,
     )
+    # Fix the requested dimensions before generating the visual-token grid.
+    image_prefix_ids = tokenizer.encode(
+        f&#34;&lt;|img_start|&gt;height={HEIGHT} width={WIDTH}&lt;|vis_row|&gt;&#34;,
+        add_special_tokens=False,
+    )
+    prompt_token_ids = [*prompt_token_ids, *image_prefix_ids]
     image_end_id = tokenizer.convert_tokens_to_ids(&#34;&lt;|img_end|&gt;&#34;)
     sampling = SamplingParams(
         temperature=0.9,
@@ -389,7 +422,8 @@ def main():
         use_tqdm=False,
     )[0]
     generated_token_ids = list(result.outputs[0].token_ids)
-    codes, grid_size = extract_l24sq_codes(generated_token_ids, tokenizer)
+    image_token_ids = [*image_prefix_ids, *generated_token_ids]
+    codes, grid_size = extract_l24sq_codes(image_token_ids, tokenizer)
     decoder = AutoModel.from_pretrained(
         str(DECODER_DIR),
         trust_remote_code=True,
@@ -417,7 +451,7 @@ To change the output resolution, edit WIDTH and HEIGHT near the top of the
 script. For example, use the following settings for a landscape image:
 WIDTH = 1184
 HEIGHT = 880
-The script automatically includes the selected resolution in the generation prompt, validates the resulting visual-token grid, and decodes it at the requested size.
+The image header is prefilled with the requested dimensions to prevent size-header generation errors. The script combines the prefilled header with the generated tokens, validates the size and visual-token grid, and decodes the image at the requested size.
 The example selects the Triton MoE backend, matching the validated inference configuration and avoiding FlashInfer MoE extension compilation during startup.
 The generator and decoder may be run in separate processes if GPU memory is tight. Preserve the generated token IDs between the two stages.
 Image resolutions
@@ -489,21 +523,18 @@ Selected foundations and related work cited in our technical report.
 | Cosmos-Reason1: From Physical Common Sense to Embodied Reasoning | Related work on visual understanding and reasoning. |
 Citations
 If you use this model or framework in your research, please cite our paper, Nemotron-Labs-VisualCreation: Pixel as Code for Agentic Visual Creation.
-@misc{chen2026nemotronlabsvisualcreationpixelcodeagentic,
-      title={Nemotron-Labs-VisualCreation: Pixel as Code for Agentic Visual Creation},
-      author={Guo Chen and Fuxiao Liu and Haoqin Tu and Yiyang Zhou and Andrew Tao and Bryan Catanzaro and Cihang Xie and Yuyin Zhou and Huaxiu Yao and Didong Lu and Zongxia Li and Guilin Liu},
-      year={2026},
-      eprint={2611.31358},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2611.31358},
+@article{chen2026nemotron,
+  title={Nemotron-Labs-VisualCreation: Pixel as Code for Agentic Visual Creation},
+  author={Chen, Guo and Liu, Fuxiao and Tu, Haoqin and Zhou, Yiyang and Tao, Andrew and Catanzaro, Bryan and Xie, Cihang and Zhou, Yuyin and Yao, Huaxiu and Lu, Didong and others},
+  journal={arXiv preprint arXiv:2611.31358},
+  year={2026}
 }
 - Downloads last month
-- 7</pre>
+- 3,190</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-01T06:23:32Z</p></footer>
+<footer><p>Data updated 2026-12-02T06:26:20Z</p></footer>
 </body>
 </html>

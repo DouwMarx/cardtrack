@@ -52,12 +52,12 @@
     <dt>First seen</dt>
     <dd>2026-11-06T06:27:01Z</dd>
     <dt>Versions</dt>
-    <dd>2</dd>
+    <dd>3</dd>
     <dt>Notes</dt>
     <dd>Not in candidates.json. It was found as the companion linked from METR&#39;s Risk Report R&amp;D-section review (Phase A lead). The models are mostly discussed in aggregate. Named models are Mythos Preview, internal-only Model 2, and Opus 4.5/4.6 in interview quotes. Openness is restricted because of the internal and vetted-access models.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20metr-claude-mythos-preview-independent-eval&amp;body=Document%3A%20metr-claude-mythos-preview-independent-eval%0AURL%3A%20https%3A//metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/%0AFingerprint%3A%206f166279dc059b8fd42623c3ef73c9382e006e8558fdef59096defb95aa294c3%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20metr-claude-mythos-preview-independent-eval&amp;body=Document%3A%20metr-claude-mythos-preview-independent-eval%0AURL%3A%20https%3A//metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/%0AFingerprint%3A%205143fa7c4810cee39dcab46ef0feb9888a7cbf9fbfc403e205f79f8788a198d2%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -65,6 +65,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-02T06:22:02Z</td>
+          <td>text/html</td>
+          <td>179,690</td>
+          <td><code title="5143fa7c4810cee39dcab46ef0feb9888a7cbf9fbfc403e205f79f8788a198d2">5143fa7c4810cee3</code></td>
+<td><a href="https://data.systemcards.org/raw/d0b96e23461b319d06f5c18b5a242e53795b8141969437f9df2bbe261712575c.html" rel="nofollow" title="archived copy, sha256 d0b96e23461b319d06f5c18b5a242e53795b8141969437f9df2bbe261712575c">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-13T06:20:22Z</td>
           <td>text/html</td>
@@ -89,7 +96,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 3 changelog entries
+    <summary>Show 4 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -124,6 +131,14 @@
         <span class="run">run 2026-11-13T06:17Z-local · agent · lead: monitor</span>
           <div class="just">change_summary: null → "Added an Update log dated November 6, 2026 recording AEF-1 checklist fixes: item 1.1 (sufficient technical access) corrected from Yes to No because METR had no query access to Anthropic\u0027s unreleased models, and leftover template notes removed from items 1.1 and 2.4. Footnote back-arrows also changed (formatting only)."</div>
           <div class="just">Diff v1075 to v1165 shows a published correction to the evaluator&#39;s own AEF-1 compliance checklist, documented in a new dated Update log section; this is a substantive revision, not extraction noise.</div>
+          <div class="evidence">Evidence:
+<a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" rel="noopener nofollow">https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-02T06:22:02Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-02T06:17Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
           <div class="evidence">Evidence:
 <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" rel="noopener nofollow">https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/</a>          </div>
       </li>
@@ -405,7 +420,7 @@ We perform a simple diagnostic test for task difficulty. For each of the 15 benc
 We noticed there are 3 of 15 benchmarks with notably flat or concave fits. When we re-estimate AECI for all models without those 3 suspicious benchmarks, Model 4’s score increases by 1 point, from 178.6 to 179.7. We thus think there is some weak evidence for fat tails causing understatement in acceleration, but the magnitude is not large.
 Tokens per benchmark may be too low.
 Using a low expenditure in benchmarking could bias estimates of capability growth downwards if later models show higher returns to expenditure (i.e. if early models plateau with expenditure, but later models show high returns).
-Anthropic shared with us data on tokens used on benchmarks in the AECI. A typical task (one attempt) used about 2.5M input and 72k output tokens across internal benchmarks, and about 10M input and 94k output on agentic coding benchmarks. For a loose comparison, Epoch AI uses roughly 0.5M input and 10k output tokens on a typical task across a few public benchmarks (GPQA, AIME, SWE-bench), and 1M input and 8k output tokens on a specific agentic coding benchmark (SWE-bench). For another loose comparison, METR uses roughly 650k output tokens for its latest long-running software benchmarks, though it is possible the token accounting is not comparable.
+Anthropic shared with us data on tokens used on benchmarks in the AECI. A typical task (one attempt) used about 2.5M input and 72k output tokens across internal benchmarks, and about 10M input and 94k output on agentic coding benchmarks. For a loose comparison, Epoch AI uses roughly 0.5M input and 10k output tokens on a typical task across a few public benchmarks (GPQA, AIME, SWE-bench), and 1M input and 8k output tokens on a specific agentic coding benchmark (SWE-bench). These benchmarks are relatively old, though; on Epoch’s more token-intensive benchmarks, such as MirrorCode, models typically use over 1M output tokens per task. For another loose comparison, METR uses roughly 650k output tokens for its latest long-running software benchmarks, though it is possible the token accounting is not comparable.
 Moreover, it would be informative to see returns-to-expenditure curves for each model, i.e. scores elicited at different levels of expenditure. Anthropic’s system cards do report expenditure curves for some benchmarks (e.g. Opus 5.5 system card). There is some recent evidence that it is possible to use very large amounts of inference compute to solve difficult problems (e.g. Navier–Stokes). Overall, our guess is that the AECI scores for each model could be increased by a handful of points if inference tokens were scaled further. Our rough guess is that this would have similar returns across models, so the degree of estimated acceleration would be the same, though this is not something we looked into deeply and it is possible that recent models have better token scaling properties.
 An acceleration in benchmark scores may fail to track acceleration in real-world impact.
 Ideally we want to know the real-world value, or potential impact, of each model, not its benchmark scores. If real-world impact is smoothly related to benchmark scores, then we should expect an acceleration in AECI to be associated with an equivalent acceleration in real-world effects.5
@@ -564,6 +579,8 @@ Below we reproduce the AEF-1v1 checklist from the AI Evaluator Forum. For compar
 | 5.3 | Requirement: The evaluator implemented measures to protect any confidential information they received from the system provider. | Yes | Assessment was conducted on company devices, and METR assessors followed our confidentiality policy. |
 | 5.4 | Requirement: The evaluator established and followed a responsible disclosure policy. | No | METR has not established a responsible disclosure policy. |
 Update log
+November 25, 2026
+In Benchmark scores (AECI), we added more Epoch AI benchmarks to the token comparison, showing that on some token-intensive benchmarks, such as MirrorCode, models use over 1M output tokens per task.
 November 6, 2026
 We made the following changes to the AEF-1 checklist:
 - Removed leftover template notes from items 1.1 and 2.4.
@@ -586,6 +603,6 @@ Footnotes
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-01T06:23:32Z</p></footer>
+<footer><p>Data updated 2026-12-02T06:26:20Z</p></footer>
 </body>
 </html>
