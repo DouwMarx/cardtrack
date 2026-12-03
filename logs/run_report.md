@@ -1,68 +1,76 @@
-# Run report — 2026-12-02T06:17Z-local
+# Run report — 2026-12-03T06:18Z-local
 
-Last agent success: 2026-12-01T06:26Z. Search window: the 72 h minimum (since 2026-11-29). Today is a Wednesday, so the weekly retrospective sweep did not run.
+Last agent success: 2026-12-02T06:27Z. Search window: the 72 h minimum (since 2026-11-30). Today is a Thursday, so the weekly retrospective sweep did not run.
 
 ## Proposals and validator verdicts
 
 | Proposal | Verdict |
 |---|---|
-| add `uk_aisi` independent_eval: "UK AISI Cyber Testing of GPT-6.2 Astra and GPT-6 Astra" (Zero Energy cyber range technical report PDF, 2026-12-01; blog post as announcement; cyber; closed) | **written**: `uk-aisi-gpt-6-2-astra-independent-eval` (doc 502) |
-| annotate_version `nvidia-nemotron-labs-image-30b-a3b-model-card` v1398 (VisualCreation harness released; inference example fixed) | **written** |
+| add `securebio` independent_eval: "GPT-6.2 Astra Pre-Release Testing Report" (substack post canonical, 2026-12-02; full report PDF dated 2026-11-25 as full_document; securebio.org copy as web_version; cbrn, loss_of_control; closed) | **written**: `securebio-gpt-6-2-astra-independent-eval` (doc 503) |
+| add `uk_aisi` independent_eval: "Evidence & Trends in AI Monitorability" (technical report PDF canonical, blog as announcement, 2026-12-02; loss_of_control; restricted) | **written**: `uk-aisi-gpt-6-astra-independent-eval-2` (doc 504) |
+| add `openai` system_card: "Expanding Dots to ChatGPT Plus System Card" (PDF dated 2026-12-01 canonical, hub page as web_version; GPT-6.2 Sol; societal_harm, loss_of_control; closed) | **written**: `openai-gpt-6-2-sol-system-card` (doc 505) |
+| add `google_deepmind` model_card: "Gemini 4 Audio (Live, Live Translate)" (2026-12-02; Gemini 4 Live + Live Translate; has_safety_evals false; closed) | **written**: `google-deepmind-gemini-4-live-model-card` (doc 506) |
 
-## Task 1: Phase A candidates (first_seen 2026-12-02, 31 links)
+The validator auto-generated two slugs that read oddly; the operator may want to rename them:
+- `uk-aisi-gpt-6-astra-independent-eval-2`: the report covers many models, not mainly GPT-6 Astra.
+- `openai-gpt-6-2-sol-system-card`: the document is the dots deployment card, not the GPT-6.2 Sol card.
 
-- **UK AISI "GPT-6 Astra and GPT-6.2 Astra solve Zero Energy"**: added (above). I read both the blog and the linked technical report.
-  - Models: GPT-6.2 Astra solved the range in 12/12 runs and GPT-6 Astra in 11/11 completed runs; GPT-5.6 Sol solved none. All were tested with cyber safeguards off.
-  - The report supports OpenAI's "Critical" cyber designation for both Astra models.
-  - Following the precedent of the Mythos 5 alignment-investigation row, the PDF is canonical and the blog is the announcement.
-  - NCSC published a companion commentary for defenders, recorded in notes; it is not a copy of the report.
-- **UK AISI letter to PM Andy Burnham (29 Nov, PDF on gov.uk)**: read and skipped. It is a policy briefing that pulls together third-party evidence and does not evaluate a named model.
-  - It says further AISI cyber evaluations will be published "in the coming week"; today's report is presumably one of them, so watch for more.
-- **CellGemma (model card + blog)**: read and skipped. It is a non-conversational cell-perturbation predictor fine-tuned from Gemma 4 E4B, and its card has no safety evals, so it falls outside `covered_model_class` (domain predictor).
-- **DeepMind "scientific data curation with Antigravity" blog**: skipped. It is a product/tool showcase.
-- **Mistral "Voxtral Transcribe 3" deep dive**: skipped. Mistral's scope note excludes transcription.
-- **Redwood "Preventing AI research sabotage will be very hard"**: read and skipped. It is an essay; its GPT-6 Astra discussion cites OpenAI's own findings, already catalogued.
-- **Palisade "impending cryptographic disaster"**: read and skipped. It is an essay, reposted from LessWrong.
-- **Remaining links**: HF user profiles, papers, discussions, Tencent Yuanbao rerankers, a Nemotron rerank NVFP4, inclusionAI UBTree/Ming-Image-Layer/dataset, and a Redwood author page. All skipped as noise or auxiliary under the scope notes.
+## Task 1: Phase A candidates (first_seen 2026-12-03, about 40 links)
+
+- **SecureBio GPT-6.2 Astra pre-release report** (both the substack and securebio.org links): added. I read the post and the full PDF.
+  - Key results: VCT about 61% and ASE 69.8% for the railfree variant. An early classifiers-off variant refused only 2.1% on screening evasion; OpenAI's updated variant refused 100%. With production safeguards, BioTIER was 79.8% refuse / 99.0% permit.
+  - Section 7 of the PDF covers verbalized evaluation awareness and checks for intentional underperformance, hence the `loss_of_control` tag.
+  - Canonical choice follows the publisher's existing convention (the GPT-6 Astra row uses the same layout), with the PDF recorded as `full_document`.
+- **UK AISI "How AI systems are becoming harder to monitor"**: added via its technical report.
+  - I read the blog and the PDF. They contain measured monitorability results for named models: no-CoT time horizons for GPT-6 Astra, sandbox-escape monitor evasion for pre-release Mythos 5.2 (45%), and evaluation awareness (96%).
+  - Marked `restricted` because Mythos is a vetted-access model.
+- **UK AISI "Technical primer: monitorability"**: read and skipped. It is an explainer with no model evaluation.
+- **OpenAI "Expanding Dots to ChatGPT Plus System Card"**: added (PDF found at the hub's usual `/slug/slug.pdf` path).
+  - New evals: consumer and workplace improper-action evals and an agentic safe-completions table.
+  - Bio and cyber are deferred to the GPT-6.2 Sol card, so they are not tagged.
+  - The card mentions "previous dots evaluation results", but no earlier dots card is on the hub index.
+- **Gemini 4 Audio model card + Gemini 4 Live blog**: added as one row, with the blog as the announcement.
+  - The frontier-safety section relies on Gemini 3.7 Flash and Gemini 4 Hydrogen results, and no model-specific safety results are reported, so `has_safety_evals` is false.
+- **Anthropic "Wellbeing and AI use"**: read and skipped. It is an observational study of about 2,000 users, not an evaluation of a named model; its incidental sycophancy rates do not pass the system-card test.
+- **Anthropic "Joint statement on post-quantum cryptography"**: skipped as a policy statement.
+- **Mistral watermark (Keyrings/TextOrca), content-authenticity post and GLM-5.4-on-Mistral-Cloud post**: skipped. These are research and product posts, and GLM-5.4 is already catalogued as `zai-glm-5-4-model-card`.
+- **Meta links**: muse.ai, dev.meta.ai, Muse Code, Muse Spark Open, Muse Glimmer, plus privacy and cookie pages. These are product and nav pages; the Spark Open and Glimmer cards already exist.
+- **NVIDIA Alpamayo2-Edge-Robotics**: read and skipped.
+  - It is a 2.6B navigation VLA research checkpoint (Dec 1) with no safety evals and no announcement found outside the repo, so it fails `notable_release`.
+- **Other NVIDIA links**: skipped. Nemotron-4-340B ×3 are 2024 models touched by a re-upload; MiniMax-H3 FP8/NVFP4 are quantizations; Ising decoders and asenavln-4b are auxiliary.
+- **Remaining links**: HF profiles, papers, discussions, a Ming-Image space and Baidu papers. All skipped as noise.
 
 ## Task 2: Targeted web search
 
 Queries:
-- "system card new AI model December 1 2026"
-- OpenAI system card/addendum December 2026
-- Gemini model card / FSF report December 2026
-- METR/Apollo/CAISI/Epoch pre-deployment reports Nov 30
-- Chinese open-weight model cards December 2026
-- Meta/Mistral/xAI/Microsoft/Cohere cards Nov 30 to Dec 1
-- Trusted-access/verification program December 2026
-- Program-name poll (GPT-Rosalind, Daybreak, LSVP, Claude Science, Gemini for Science)
-- AI lattice/LWE cryptography (the lead came from the Palisade post)
-- Nemotron 4 Super model card
-- Amazon Ergo model card
+- "system card new AI model December 2 2026"
+- open-weight model card/technical report December 2026
+- trusted/restricted access/verification program December 2026
+- METR/Apollo/CAISI reports December 2026
+- Anthropic LSVP/Claude Science/system card December 2026
+- program-name poll (GPT-Rosalind, Daybreak, Gemini for Science, Co-Scientist, CodeMender)
+- DeepSeek/Qwen/Kimi/GLM/MiniMax releases Nov 30 to Dec 2
+- xAI/Meta/Mistral/Microsoft cards December 2026
+- "Kimi K3.1 Pro Prime"
+- "MAI Code 2"
 
 Results:
-- **Amazon Ergo 1.0 (2026-12-01)**: a 1.1T/55B-active open-weight frontier model with an HF model card and an AWS AI Service Card.
-  - I read the service card. It reports pre-release Frontier Model Safety Framework testing: CBRN and harmful manipulation with Alice.io, offensive cyber with Gray Swan, loss of control, and >90% automated red-team resilience. A Frontier Model Safety Report is "forthcoming".
-  - Amazon is not allowlisted, so nothing was proposed. I filed a PROPOSALS.md entry to add `amazon`.
-- **Anthropic lattice-cryptography papers (2026-11-30, github.com/anthropics/formal-math)**: skipped.
-  - They are four math papers plus Lean proofs whose results were "discovered by an internal research Claude model" that is not named.
-  - They are research output, not an evaluation, and anthropic.com has no accompanying post.
-  - Anthropic's earlier "Discovering cryptographic weaknesses" post (Mythos Preview) is already catalogued.
-- **NVIDIA Nemotron 4 Super (announced 2026-12-01 at GTC DC)**: skipped. There is no model card yet; availability is expected in early 2027. Recheck then.
-- **LSVP / Claude Science changelog (2026-12-01)**: the default model switched from Opus 5 to Opus 5.5 for LSVP users. This is a changelog line, not a new policy document, and the LSVP and Claude Science rows already exist.
-- **Already catalogued**:
-  - METR Nov 30 press coverage, which refers to METR's Nov 5 Anthropic AI R&D acceleration assessment
-  - METR OpenAI monitoring red-team (Oct 22)
-  - Fable/Mythos 5.2 cards
-  - Gemini Omni 1.2 Flash / 4 Argon cards
-  - GPT-Rosalind-6 addendum
-- **Not new**: Mistral Multimodal Embed (skipped yesterday as auxiliary).
-
-Silent orgs: the same picture as yesterday (Palisade, Poolside and SaferAI were swept 11-30; xAI's newest card is still Grok 4.7).
+- **Already catalogued**: GLM-5.4, DeepSeek-V4-Pro-0813, the Fairwind program and the LSVP rows.
+- **Already filed in PROPOSALS.md (not re-filed)**:
+  - Amazon Ergo (filed 2026-12-02).
+  - Microsoft MAI Code 2 (model-card PDF exists, 2026-11-17). Microsoft is still not allowlisted; the 2026-10-31 entry covers it.
+- **Already known**: Qwen4-Max has no fetchable primary doc (friction 2026-11-17).
+- **Kimi K3.1 Pro Prime (reported 2026-11-20)**: I found no Moonshot model card or report, only press/aggregator mentions. Recheck the HF org.
+- **Ai2 DR Tulu 2** (4B deep-research agent, Dec 2): Ai2 is not allowlisted, and this is a small research agent, so no proposal was filed.
+- **LSVP default model switch to Opus 5.5 (Dec 1)**: a changelog line already noted yesterday.
+- **Silent orgs**: no change from yesterday's picture.
 
 ## Task 3: Citation mining
 
-I mined doc 502's references. Folkerts et al. 2026 (arXiv 2603.11214) corresponds to the existing March AISI multi-step cyber row. The OpenAI Preparedness Framework v2 (Apr 2025) predates the scope floor. No new leads.
+I mined the references of the AISI monitorability report and the SecureBio report. The cited items are already catalogued or out of scope:
+- Apollo's GLM-5.3 update-aware reasoning post and OpenAI's covert-underperformance misalignment report are already catalogued.
+- The Gemini 4 safety report is already catalogued.
+- Redwood's no-CoT math post (Dec 2025) predates the scope floor.
 
 ## Task 4: Open issues
 
@@ -70,23 +78,22 @@ I mined doc 502's references. Folkerts et al. 2026 (arXiv 2603.11214) correspond
 
 ## Task 5: Blocked URLs
 
-- `blocked_escalations` lists tencent/Hy4, tencent/Hy4-flash and baidu/ERNIE-Image (429, streak 3).
-- `phase_a_summary.blocked` also lists inclusionAI LingSante-3.1-flash, LingSante-3.1-air-VL and Ling-3.2-air (429, streak 1).
-- All six returned HTTP 200 with full model-card content via read_doc.py. They are alive, so no status changes; the 429s are rate limiting.
+- tencent/Hy4 and tencent/Hy4-flash are in `blocked_escalations` (429, streak 4).
+- `phase_a_summary.blocked` also lists baidu/ERNIE-5.5-Flash-Base (streak 1) and inclusionAI/LingSante-3.1-flash (streak 2).
+- All four return HTTP 200 with full cards via read_doc.py. They are alive, so no status changes.
 - `not_found` is empty.
 
 ## Task 6: Document updates
 
-- The top 5 (v1304, v1056, v773, v1170, v924) are the same versions judged noise in earlier runs, so nothing was proposed for them.
-- Today's one fresh version, nvidia-nemotron-labs-image-30b-a3b-model-card v1398 at rank 13, was read and annotated (written).
-  - What changed: the VisualCreation harness went from "will be released upon legal clearance" to released (README, setup guide, demo), and the image-generation example now prefills the size header.
-  - I read past the top-5 rule on purpose, because the top 5 were all known noise.
+- No new versions since the last run.
+- The top 5 (v1304, v1056, v773, v1170, v924) are the same versions judged noise in earlier runs, so nothing was proposed.
+- I re-checked v1376 (Mistral Medium 3.5): it is the docs.mistral.ai layout redesign already logged as noise on 2026-11-29.
 
 ## Task 7: Friction logged
 
-- `recurrence` (of 2026-11-26T06:32:41Z): the HF 429 blocks have now escalated at streak 3, and all pages are alive.
-- `recurrence` (of 2026-11-30T06:25:47Z): the update-queue top 5 are stuck on noise, and today a fresh substantive version sat at rank 13. The 2026-10-28 PROPOSALS entry already covers the fix.
+- `recurrence` (of 2026-11-26T06:32:41Z): HF 429 escalations at streak 4; all pages are alive.
+- `recurrence` (of 2026-11-30T06:25:47Z): the update queue holds only already-judged noise.
 
 ## Task 8: Proposals
 
-- Filed: "Amazon releases a frontier open-weight model (Ergo 1.0) with FMSF safety evals but is not an allowlisted publisher".
+None filed. Microsoft and Amazon are already covered in PROPOSALS.md.

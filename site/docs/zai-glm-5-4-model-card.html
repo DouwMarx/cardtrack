@@ -48,12 +48,12 @@
     <dt>First seen</dt>
     <dd>2026-11-26T06:28:42Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
     <dt>Notes</dt>
     <dd>Availability at publication is the GLM Coding Plan only (1.5x the GLM-5.3 weekly quota); Z.ai says the Model API will open after a safety assessment and that weights are planned, with no dates. The publication date is the 2026-11-23 announcement date, corroborated by the blog&#39;s dated asset path (5.4-blog/20261123) and third-party coverage; the docs page itself carries no date. Z.ai&#39;s release-notes index still listed GLM-5.3 as the newest entry when checked.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20zai-glm-5-4-model-card&amp;body=Document%3A%20zai-glm-5-4-model-card%0AURL%3A%20https%3A//docs.z.ai/guides/llm/glm-5.4%0AFingerprint%3A%2006ac1d64c016e335e5b923d5de3cbdb457e15c2b93b938f9789eaf13f5c02e2f%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20zai-glm-5-4-model-card&amp;body=Document%3A%20zai-glm-5-4-model-card%0AURL%3A%20https%3A//docs.z.ai/guides/llm/glm-5.4%0AFingerprint%3A%203aac4b1d8701e01901aa0bdd93a38f178feaa3bfd5a8561cc94ebc71f4021fac%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -61,6 +61,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-03T06:21:40Z</td>
+          <td>text/html</td>
+          <td>154,014</td>
+          <td><code title="3aac4b1d8701e01901aa0bdd93a38f178feaa3bfd5a8561cc94ebc71f4021fac">3aac4b1d8701e019</code></td>
+<td><a href="https://data.systemcards.org/raw/3257e977d8b088dbbb842de9ca7d8efcd256325f4bbdb99af1676c4aaba522eb.html" rel="nofollow" title="archived copy, sha256 3257e977d8b088dbbb842de9ca7d8efcd256325f4bbdb99af1676c4aaba522eb">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-26T06:28:42Z</td>
           <td>text/html</td>
@@ -77,7 +84,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -97,6 +104,14 @@
           </div>
           <div class="evidence">Evidence:
 <a href="https://docs.z.ai/guides/llm/glm-5.4" rel="noopener nofollow">https://docs.z.ai/guides/llm/glm-5.4</a> · <a href="https://www.datacamp.com/blog/glm-5-4" rel="noopener nofollow">https://www.datacamp.com/blog/glm-5-4</a> · <a href="https://dataphoenix.info/news/z-ai-glm-five-four-release" rel="noopener nofollow">https://dataphoenix.info/news/z-ai-glm-five-four-release</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-03T06:21:40Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-03T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://docs.z.ai/guides/llm/glm-5.4" rel="noopener nofollow">https://docs.z.ai/guides/llm/glm-5.4</a>          </div>
       </li>
     </ol>
     </details>
@@ -118,6 +133,12 @@ Context Length
 Maximum Output Tokens
 128K
 How to Use
+Model API
+- Model Code：glm-5.4
+- API Documentation：Chat Completion API
+- Parameter Settings：Text parameters are consistent with GLM-5.3, with support for a 1M-token context window.
+- Image Parameters：Add a content block with type: image_url to messages[].content[] , and pass the image URL (recommended) or a Base64 Data URL throughimage_url.url . Multiple images can be added by including multipleimage_url content blocks.
+- Recommended Settings： temperature: 1 ,top_p: 0.95 , andreasoning_effort: max .thinking.type only supportsenabled ; we recommend settingthinking.clear_thinking: false . For streaming requests, we recommend enabling both stream: true andtool_stream: true .
 GLM Coding Plan
 GLM-5.4 is now available to all GLM Coding Plan users and can be accessed through your preferred coding tools. For users on weekly quota plans, the available quota for GLM-5.4 is increased to 1.5× that of GLM-5.3. Subscribe Now: Personal Plan, Team Plan.
 Capability Support
@@ -148,6 +169,6 @@ Looping is also a strict test of Scaling Correctness: any architectural change m
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-02T06:26:20Z</p></footer>
+<footer><p>Data updated 2026-12-03T06:24:49Z</p></footer>
 </body>
 </html>
