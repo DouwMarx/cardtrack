@@ -45,12 +45,12 @@
     <dt>First seen</dt>
     <dd>2026-08-21T07:37:26Z</dd>
     <dt>Versions</dt>
-    <dd>2</dd>
+    <dd>3</dd>
     <dt>Notes</dt>
     <dd>Apache-2.0. Successor to Step-Audio-R1; the &#39;Realtime&#39; variant is this same card.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20stepfun-step-audio-r1-1-model-card&amp;body=Document%3A%20stepfun-step-audio-r1-1-model-card%0AURL%3A%20https%3A//huggingface.co/stepfun-ai/Step-Audio-R1.1%0AFingerprint%3A%2022427848a7405a2933a2af5f6c45fff9658aa74c1a95c7f95612706dbf4660a6%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20stepfun-step-audio-r1-1-model-card&amp;body=Document%3A%20stepfun-step-audio-r1-1-model-card%0AURL%3A%20https%3A//huggingface.co/stepfun-ai/Step-Audio-R1.1%0AFingerprint%3A%206cb1cd2f72065a3f71f02874999bee4b8db3d94010fb137f541f42ff852f89e6%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -58,6 +58,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-04T06:21:57Z</td>
+          <td>text/html</td>
+          <td>204,207</td>
+          <td><code title="6cb1cd2f72065a3f71f02874999bee4b8db3d94010fb137f541f42ff852f89e6">6cb1cd2f72065a3f</code></td>
+<td><a href="https://data.systemcards.org/raw/c0c6fa2a769bd0334898ac51e51ab2fa5c2588f5c5a03341169590216595cf0b.html" rel="nofollow" title="archived copy, sha256 c0c6fa2a769bd0334898ac51e51ab2fa5c2588f5c5a03341169590216595cf0b">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-10-07T06:17:41Z</td>
           <td>text/html</td>
@@ -81,7 +88,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 2 changelog entries
+    <summary>Show 3 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -109,6 +116,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/stepfun-ai/Step-Audio-R1.1" rel="noopener nofollow">https://huggingface.co/stepfun-ai/Step-Audio-R1.1</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-04T06:21:57Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-04T06:17Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/stepfun-ai/Step-Audio-R1.1" rel="noopener nofollow">https://huggingface.co/stepfun-ai/Step-Audio-R1.1</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -118,7 +133,14 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/stepfun-ai/Step-Audio-R1.1" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use stepfun-ai/Step-Audio-R1.1 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run stepfun-ai/Step-Audio-R1.1 on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs to fine-tune https://huggingface.co/stepfun-ai/Step-Audio-R1.1. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/stepfun-ai/Step-Audio-R1.1 on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Instructions to use stepfun-ai/Step-Audio-R1.1 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use stepfun-ai/Step-Audio-R1.1 with Transformers: # pip install -U transformers accelerate
 # Load model directly
@@ -204,11 +226,11 @@ python3 -m vllm.entrypoints.openai.api_server \
     --chat-template &#39;{%- macro render_content(content) -%}{%- if content is string -%}{{- content.replace(&#34;&lt;audio_patch&gt;\n&#34;, &#34;&lt;audio_patch&gt;&#34;) -}}{%- elif content is mapping -%}{{- content[&#39;&#34;&#39;&#34;&#39;value&#39;&#34;&#39;&#34;&#39;] if &#39;&#34;&#39;&#34;&#39;value&#39;&#34;&#39;&#34;&#39; in content else content[&#39;&#34;&#39;&#34;&#39;text&#39;&#34;&#39;&#34;&#39;] -}}{%- elif content is iterable -%}{%- for item in content -%}{%- if item.type == &#39;&#34;&#39;&#34;&#39;text&#39;&#34;&#39;&#34;&#39; -%}{{- item[&#39;&#34;&#39;&#34;&#39;value&#39;&#34;&#39;&#34;&#39;] if &#39;&#34;&#39;&#34;&#39;value&#39;&#34;&#39;&#34;&#39; in item else item[&#39;&#34;&#39;&#34;&#39;text&#39;&#34;&#39;&#34;&#39;] -}}{%- elif item.type == &#39;&#34;&#39;&#34;&#39;audio&#39;&#34;&#39;&#34;&#39; -%}&lt;audio_patch&gt;{%- endif -%}{%- endfor -%}{%- endif -%}{%- endmacro -%}{%- if tools -%}{{- &#39;&#34;&#39;&#34;&#39;&lt;|BOT|&gt;system\n&#39;&#34;&#39;&#34;&#39; -}}{%- if messages[0][&#39;&#34;&#39;&#34;&#39;role&#39;&#34;&#39;&#34;&#39;] == &#39;&#34;&#39;&#34;&#39;system&#39;&#34;&#39;&#34;&#39; -%}{{- render_content(messages[0][&#39;&#34;&#39;&#34;&#39;content&#39;&#34;&#39;&#34;&#39;]) + &#39;&#34;&#39;&#34;&#39;&lt;|EOT|&gt;&#39;&#34;&#39;&#34;&#39; -}}{%- endif -%}{{- &#39;&#34;&#39;&#34;&#39;&lt;|BOT|&gt;tool_json_schemas\n&#39;&#34;&#39;&#34;&#39; + tools|tojson + &#39;&#34;&#39;&#34;&#39;&lt;|EOT|&gt;&#39;&#34;&#39;&#34;&#39; -}}{%- else -%}{%- if messages[0][&#39;&#34;&#39;&#34;&#39;role&#39;&#34;&#39;&#34;&#39;] == &#39;&#34;&#39;&#34;&#39;system&#39;&#34;&#39;&#34;&#39; -%}{{- &#39;&#34;&#39;&#34;&#39;&lt;|BOT|&gt;system\n&#39;&#34;&#39;&#34;&#39; + render_content(messages[0][&#39;&#34;&#39;&#34;&#39;content&#39;&#34;&#39;&#34;&#39;]) + &#39;&#34;&#39;&#34;&#39;&lt;|EOT|&gt;&#39;&#34;&#39;&#34;&#39; -}}{%- endif -%}{%- endif -%}{%- for message in messages -%}{%- if message[&#34;role&#34;] == &#34;user&#34; -%}{{- &#39;&#34;&#39;&#34;&#39;&lt;|BOT|&gt;human\n&#39;&#34;&#39;&#34;&#39; + render_content(message[&#34;content&#34;]) + &#39;&#34;&#39;&#34;&#39;&lt;|EOT|&gt;&#39;&#34;&#39;&#34;&#39; -}}{%- elif message[&#34;role&#34;] == &#34;assistant&#34; -%}{{- &#39;&#34;&#39;&#34;&#39;&lt;|BOT|&gt;assistant\n&#39;&#34;&#39;&#34;&#39; + (render_content(message[&#34;content&#34;]) if message[&#34;content&#34;] else &#39;&#34;&#39;&#34;&#39;&#39;&#34;&#39;&#34;&#39;) -}}{%- set is_last_assistant = true -%}{%- for m in messages[loop.index:] -%}{%- if m[&#34;role&#34;] == &#34;assistant&#34; -%}{%- set is_last_assistant = false -%}{%- endif -%}{%- endfor -%}{%- if not is_last_assistant -%}{{- &#39;&#34;&#39;&#34;&#39;&lt;|EOT|&gt;&#39;&#34;&#39;&#34;&#39; -}}{%- endif -%}{%- elif message[&#34;role&#34;] == &#34;function_output&#34; -%}{%- else -%}{%- if not (loop.first and message[&#34;role&#34;] == &#34;system&#34;) -%}{{- &#39;&#34;&#39;&#34;&#39;&lt;|BOT|&gt;&#39;&#34;&#39;&#34;&#39; + message[&#34;role&#34;] + &#39;&#34;&#39;&#34;&#39;\n&#39;&#34;&#39;&#34;&#39; + render_content(message[&#34;content&#34;]) + &#39;&#34;&#39;&#34;&#39;&lt;|EOT|&gt;&#39;&#34;&#39;&#34;&#39; -}}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if add_generation_prompt -%}{{- &#39;&#34;&#39;&#34;&#39;&lt;|BOT|&gt;assistant\n&lt;think&gt;\n&#39;&#34;&#39;&#34;&#39; -}}{%- endif -%}&#39;
 After the service starts, it will listen on localhost:9999.
 - Downloads last month
-- 782</pre>
+- 1,481</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-03T06:24:49Z</p></footer>
+<footer><p>Data updated 2026-12-04T06:33:12Z</p></footer>
 </body>
 </html>

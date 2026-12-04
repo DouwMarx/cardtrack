@@ -45,12 +45,12 @@
     <dt>First seen</dt>
     <dd>2026-08-21T07:37:26Z</dd>
     <dt>Versions</dt>
-    <dd>8</dd>
+    <dd>9</dd>
     <dt>Notes</dt>
     <dd>MIT licence. Ling-2.6-1T-base (2026-06-02) is the pre-trained checkpoint, excluded as a variant per distinct_model_release, consistent with the 2026-08-20 treatment of the Ling-3.0 base checkpoints.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20inclusion-ai-ling-2-6-1t-model-card&amp;body=Document%3A%20inclusion-ai-ling-2-6-1t-model-card%0AURL%3A%20https%3A//huggingface.co/inclusionAI/Ling-2.6-1T%0AFingerprint%3A%2069fed2fada22cea80347129c4020dd7943d7866e14e76558244dda202aacb584%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20inclusion-ai-ling-2-6-1t-model-card&amp;body=Document%3A%20inclusion-ai-ling-2-6-1t-model-card%0AURL%3A%20https%3A//huggingface.co/inclusionAI/Ling-2.6-1T%0AFingerprint%3A%201d127e5aaec815599d61e000ab8e83ab4760479b7d70987a20db281752268803%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -58,6 +58,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-04T06:21:59Z</td>
+          <td>text/html</td>
+          <td>429,796</td>
+          <td><code title="1d127e5aaec815599d61e000ab8e83ab4760479b7d70987a20db281752268803">1d127e5aaec81559</code></td>
+<td><a href="https://data.systemcards.org/raw/c613bd0b8b5ff4b6b9d537e63b843625abf87cac38d21f892f41b4c4c5a1b845.html" rel="nofollow" title="archived copy, sha256 c613bd0b8b5ff4b6b9d537e63b843625abf87cac38d21f892f41b4c4c5a1b845">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-28T06:21:28Z</td>
           <td>text/html</td>
@@ -124,7 +131,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 9 changelog entries
+    <summary>Show 10 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -209,6 +216,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/inclusionAI/Ling-2.6-1T" rel="noopener nofollow">https://huggingface.co/inclusionAI/Ling-2.6-1T</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-04T06:21:59Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-04T06:17Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/inclusionAI/Ling-2.6-1T" rel="noopener nofollow">https://huggingface.co/inclusionAI/Ling-2.6-1T</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -218,7 +233,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/inclusionAI/Ling-2.6-1T" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use inclusionAI/Ling-2.6-1T with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run inclusionAI/Ling-2.6-1T on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/inclusionAI/Ling-2.6-1T. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/inclusionAI/Ling-2.6-1T on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/inclusionAI/Ling-2.6-1T. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/inclusionAI/Ling-2.6-1T. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use inclusionAI/Ling-2.6-1T with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use inclusionAI/Ling-2.6-1T with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -408,18 +434,18 @@ Training content summary
 The public training-content summary identifying Ling-2.6-1T is available below. Please refer to the document for its covered model versions, training-content scope, summary version, and update date.
 This summary concerns training-content disclosure; it does not replace the model’s technical documentation, usage terms, or license.
 - Downloads last month
-- 3,030
+- 3,083
 Spaces using inclusionAI/Ling-2.6-1T 15
 Collection including inclusionAI/Ling-2.6-1T
 Paper for inclusionAI/Ling-2.6-1T
 Evaluation results
-- MathArena/aime_2026 · MathArena Aime 2026 View evaluation results  source  leaderboard   87.4
 - SWE-bench/SWE-bench_Verified · Swe Bench Resolved View evaluation results    leaderboard   72.2
+- MathArena/aime_2026 · MathArena Aime 2026 View evaluation results  source  leaderboard   87.4
 - harborframework/terminal-bench-2.0 · Terminalbench 2 View evaluation results  source  leaderboard   40.45</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-03T06:24:49Z</p></footer>
+<footer><p>Data updated 2026-12-04T06:33:12Z</p></footer>
 </body>
 </html>

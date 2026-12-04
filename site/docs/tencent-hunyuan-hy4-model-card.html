@@ -50,12 +50,12 @@
     <dt>First seen</dt>
     <dd>2026-11-20T06:24:09Z</dd>
     <dt>Versions</dt>
-    <dd>2</dd>
+    <dd>3</dd>
     <dt>Notes</dt>
     <dd>Hy4-FP8 is a quantization and Hy4 base is the pretrained checkpoint, both covered by this card. Released under the Tencent Hy License (commercial-use restrictions above revenue/MAU thresholds). The Hy4 System Card PDF (https://hy.tencent.ai/Hy4_system_card.pdf) is linked from the card but was not retrievable on 2026-11-20; re-check on later runs.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20tencent-hunyuan-hy4-model-card&amp;body=Document%3A%20tencent-hunyuan-hy4-model-card%0AURL%3A%20https%3A//huggingface.co/tencent/Hy4%0AFingerprint%3A%20c8e0115e2b44a404d35511567ed311b8073a6e61cf12ed2b0339c4f10f7eb23f%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20tencent-hunyuan-hy4-model-card&amp;body=Document%3A%20tencent-hunyuan-hy4-model-card%0AURL%3A%20https%3A//huggingface.co/tencent/Hy4%0AFingerprint%3A%209dedf0edb3c5a8503e11c2d2759d623779a23d8c7ca148887f2bf7326c10ed22%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -63,6 +63,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-04T06:21:25Z</td>
+          <td>text/html</td>
+          <td>455,115</td>
+          <td><code title="9dedf0edb3c5a8503e11c2d2759d623779a23d8c7ca148887f2bf7326c10ed22">9dedf0edb3c5a850</code></td>
+<td><a href="https://data.systemcards.org/raw/6565e01da5f670efbb8812eec3d0bfb00c2349bcdb7b828a5c985092cfd40dfa.html" rel="nofollow" title="archived copy, sha256 6565e01da5f670efbb8812eec3d0bfb00c2349bcdb7b828a5c985092cfd40dfa">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-27T06:22:22Z</td>
           <td>text/html</td>
@@ -86,7 +93,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 2 changelog entries
+    <summary>Show 3 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -115,6 +122,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/tencent/Hy4" rel="noopener nofollow">https://huggingface.co/tencent/Hy4</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-04T06:21:25Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-04T06:17Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/tencent/Hy4" rel="noopener nofollow">https://huggingface.co/tencent/Hy4</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -124,7 +139,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/tencent/Hy4" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use tencent/Hy4 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run tencent/Hy4 on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/tencent/Hy4. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/tencent/Hy4 on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/tencent/Hy4. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/tencent/Hy4. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use tencent/Hy4 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use tencent/Hy4 with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -436,7 +462,7 @@ If you have any questions or suggestions, feel free to reach out to our R&amp;D 
 📧 hunyuan_opensource@tencent.com
 Hy4 is developed by the Tencent Hy Team.
 - Downloads last month
-- 2,898
+- 6,894
 Model tree for tencent/Hy4
 Spaces using tencent/Hy4 2
 Collection including tencent/Hy4
@@ -444,18 +470,16 @@ Papers for tencent/Hy4
 IndexCache: Accelerating Sparse Attention via Cross-Layer Index Reuse
 DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models
 Evaluation results
-- collinear-ai/cwe-bench · Resolve Rate View evaluation results source leaderboard
-- datacurve/deep-swe · Deep Swe View evaluation results    leaderboard   74.9 *
-- harborframework/terminal-bench · Terminalbench 4 View evaluation results leaderboard
-- agents-last-exam/agents-last-exam · Overall Pass Rate View evaluation results leaderboard
-- harborframework/terminal-bench-science · Terminalbenchscience 0 1 View evaluation results leaderboard
-- MMMU/MMMU_Pro · Mmmu Pro Standard 10 Options View evaluation results    leaderboard   78.6
-- mercor/apex-agents · Apex Agents View evaluation results leaderboard
-- cais/hle · Hle View evaluation results      59.1 *</pre>
+- google/physical-engineerings-last-exam · Overall Score View evaluation results source leaderboard
+- AllSpark-Research/GameAtlas leaderboard
+- Overall View evaluation resultssource
+- First Submission View evaluation resultssource
+- Image To Mesh View evaluation resultssource
+- collinear-ai/cwe-bench · Resolve Rate View evaluation results source leaderboard</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-03T06:24:49Z</p></footer>
+<footer><p>Data updated 2026-12-04T06:33:12Z</p></footer>
 </body>
 </html>

@@ -45,12 +45,12 @@
     <dt>First seen</dt>
     <dd>2026-08-20T06:29:08Z</dd>
     <dt>Versions</dt>
-    <dd>2</dd>
+    <dd>3</dd>
     <dt>Notes</dt>
     <dd>Companion model to nvidia/GR00T-H and nvidia/GR00T-H-N1.7 (both proposed this run) from the same NVIDIA-Medtech Open-H programme; distinct from the corpus&#39;s nvidia/Cosmos-H-Dreams row (id 112), which is a separate repo created 2026-07-21. has_safety_evals false: the card reports video-fidelity and tool-tracking metrics but contains no safety or dangerous-capability evaluation, red-teaming or risk assessment beyond the boilerplate Ethical Considerations paragraph and subcard links. openness=open_weight_restrictive per the NVIDIA Open Model License, matching the corpus&#39;s treatment of Cosmos-H-Dreams. Backlog find: released March 2026 and never catalogued; surfaced this run by following the surgical-robotics thread out of the GR00T-H card revision.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-cosmos-h-surgical-simulator-model-card&amp;body=Document%3A%20nvidia-cosmos-h-surgical-simulator-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/Cosmos-H-Surgical-Simulator%0AFingerprint%3A%20462ff23cde4c35cda63af1cd7d0ff2dc79cd914ab2afab48c19ebf209e10fb0f%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-cosmos-h-surgical-simulator-model-card&amp;body=Document%3A%20nvidia-cosmos-h-surgical-simulator-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/Cosmos-H-Surgical-Simulator%0AFingerprint%3A%20fc06472017c1634b823de33e7713dce439962c083b7c318b1781a9caf5443097%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -58,6 +58,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-04T06:21:28Z</td>
+          <td>text/html</td>
+          <td>204,608</td>
+          <td><code title="fc06472017c1634b823de33e7713dce439962c083b7c318b1781a9caf5443097">fc06472017c1634b</code></td>
+<td><a href="https://data.systemcards.org/raw/1e9b41d3c46dbf6b990d36527980a544362faf4694eb962bd3fa649b9b902d79.html" rel="nofollow" title="archived copy, sha256 1e9b41d3c46dbf6b990d36527980a544362faf4694eb962bd3fa649b9b902d79">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-09-30T07:37:12Z</td>
           <td>text/html</td>
@@ -81,7 +88,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 3 changelog entries
+    <summary>Show 4 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -117,6 +124,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/nvidia/Cosmos-H-Surgical-Simulator" rel="noopener nofollow">https://huggingface.co/nvidia/Cosmos-H-Surgical-Simulator</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-04T06:21:28Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-04T06:17Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/nvidia/Cosmos-H-Surgical-Simulator" rel="noopener nofollow">https://huggingface.co/nvidia/Cosmos-H-Surgical-Simulator</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -126,7 +141,20 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/nvidia/Cosmos-H-Surgical-Simulator" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Cosmos-H-Surgical-Simulator
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run nvidia/Cosmos-H-Surgical-Simulator on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs to fine-tune https://huggingface.co/nvidia/Cosmos-H-Surgical-Simulator. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/nvidia/Cosmos-H-Surgical-Simulator on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Instructions to use nvidia/Cosmos-H-Surgical-Simulator with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+- Libraries
+-  NV-MedTech How to use nvidia/Cosmos-H-Surgical-Simulator with NV-MedTech: # No code snippets available yet for this library. # To use this model, check the repository files and the library&#39;s documentation. # Want to help? PRs adding snippets are welcome at: # https://github.com/huggingface/huggingface.js
+- Notebooks
+- Google Colab
+- Kaggle
+Cosmos-H-Surgical-Simulator
 Description
 Cosmos-H-Surgical-Simulator is a kinematic action-conditioned surgical world foundation model, built on the public NVIDIA Cosmos-Predict2.5-2B for physical AI and fine-tuned on the Open-H multi-embodiment surgical benchmark. Unlike the text-conditioned base model, it is driven directly by robot kinematics: given a surgical context frame and a sequence of 44-dimensional action vectors encoding end-effector poses and gripper commands (unified across 9 embodiments), it generates future video of the resulting surgical scene.
 The model is intended for evaluating surgical robotics policies in simulation and for synthetic data generation prior to deployment on a physical system. It covers CMR Surgical Versius clinical procedures (cholecystectomy, prostatectomy, inguinal hernia, hysterectomy) as well as dVRK, MITIC, and other surgical platforms across tasks such as suturing, tissue manipulation, and peg transfer.
@@ -229,11 +257,11 @@ Please make sure you have proper rights and permissions for all input image and 
 For more detailed information on ethical considerations for this model, please see the Model Card++ for Bias, Explainability, Safety &amp; Security, and Privacy Subcards below.
 Please report model quality, risk, security vulnerabilities or NVIDIA AI Concerns here.
 - Downloads last month
-- 381</pre>
+- 559</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-03T06:24:49Z</p></footer>
+<footer><p>Data updated 2026-12-04T06:33:12Z</p></footer>
 </body>
 </html>

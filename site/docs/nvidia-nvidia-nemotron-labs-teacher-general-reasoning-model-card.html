@@ -48,12 +48,12 @@
     <dt>First seen</dt>
     <dd>2026-08-15T08:34:05Z</dd>
     <dt>Versions</dt>
-    <dd>3</dd>
+    <dd>4</dd>
     <dt>Notes</dt>
     <dd>Sibling card URLs covered by this entry: /nvidia/NVIDIA-Nemotron-Labs-Teacher-STEM, -Competition-Coding, -Chat, -Instruction-Following. has_safety_evals false: no safety, red-team or risk section in any of the five cards. Flagging honestly that notable_release is the weakest attestation here: at the time of this run the repos are one day old with ~0 downloads and 0-2 likes, and no NVIDIA blog or newsroom announcement for the teacher suite could be found; the attestation rests on first-party publication with complete model cards on the official org, and on the corpus precedent of NVIDIA-Nemotron-Labs-3-Puzzle-75B-A9B-BF16. Curate out if that judgement is wrong.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-nvidia-nemotron-labs-teacher-general-reasoning-model-card&amp;body=Document%3A%20nvidia-nvidia-nemotron-labs-teacher-general-reasoning-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning%0AFingerprint%3A%20b3abd700dff5c62ebfb4c7009b36ffaa8a988c4574dc3aa075f22d842bdc150f%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-nvidia-nemotron-labs-teacher-general-reasoning-model-card&amp;body=Document%3A%20nvidia-nvidia-nemotron-labs-teacher-general-reasoning-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning%0AFingerprint%3A%20a819c225e9e5325a249bcc0cd3efb3c0e2c40972433b49efa36e5b198bed354b%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -61,6 +61,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-04T06:21:54Z</td>
+          <td>text/html</td>
+          <td>414,615</td>
+          <td><code title="a819c225e9e5325a249bcc0cd3efb3c0e2c40972433b49efa36e5b198bed354b">a819c225e9e5325a</code></td>
+<td><a href="https://data.systemcards.org/raw/d53d71ceac2403a09903caa007155cc31dfb8163883a3daf14857913d5a4e370.html" rel="nofollow" title="archived copy, sha256 d53d71ceac2403a09903caa007155cc31dfb8163883a3daf14857913d5a4e370">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-10-07T06:17:39Z</td>
           <td>text/html</td>
@@ -92,7 +99,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 5 changelog entries
+    <summary>Show 6 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -142,6 +149,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning" rel="noopener nofollow">https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-04T06:21:54Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-04T06:17Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning" rel="noopener nofollow">https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -151,7 +166,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use nvidia/NVIDIA-Nemotron-Labs-Teacher-General-Reasoning with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -961,11 +987,11 @@ Citation
   note   = {White Paper}
 }
 - Downloads last month
-- 646</pre>
+- 564</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-03T06:24:49Z</p></footer>
+<footer><p>Data updated 2026-12-04T06:33:12Z</p></footer>
 </body>
 </html>

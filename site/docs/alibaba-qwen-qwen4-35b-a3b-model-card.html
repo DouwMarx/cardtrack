@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4-35B-A3B model card — systemcards.org</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=ce4656a266">
+<link rel="stylesheet" href="../style.css?v=6dfde30586">
+</head>
+<body>
+<header class="masthead">
+  <div>
+    <h1><a href="../index.html">systemcards.org</a></h1>
+  </div>
+  <nav><a href="../index.html">Table</a> <a href="../search.html">Search</a> <a href="../about.html">About</a> <a href="../analysis.html">Analysis</a></nav>
+</header>
+
+<article class="doc">
+  <h2 data-pagefind-meta="title">Qwen4-35B-A3B model card</h2>
+
+  <dl class="meta">
+    <dt>Publisher</dt>
+    <dd><a href="https://qwen.ai" rel="noopener nofollow"><span data-pagefind-filter="publisher" data-pagefind-meta="publisher">alibaba_qwen</span></a>
+<span class="badge" data-pagefind-filter="source">first-party</span><span hidden data-pagefind-filter="safety:no"></span>        <span hidden data-pagefind-filter="openness:open_weight_permissive"></span>
+        <span hidden data-pagefind-meta="source_kind:web"></span></dd>
+    <dt>Type</dt>
+    <dd><span data-pagefind-filter="type">model_card</span></dd>
+    <dt>Models</dt>
+    <dd>Qwen4-35B-A3B</dd>
+    <dt>Published</dt>
+    <dd><span data-pagefind-meta="date">2026-12-04</span>
+        <span data-pagefind-filter="year" hidden>2026</span></dd>
+    <dt>Status</dt>
+    <dd><span class="badge status-active">active</span></dd>
+    <dt>Safety evals</dt>
+    <dd><span class="badge safety-no">none found</span>
+</dd>
+    <dt>Openness</dt>
+    <dd><span class="badge openness-permissive">open weights (permissive license)</span>
+</dd>
+    <dt>Source</dt>
+    <dd>
+      <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener nofollow" data-pagefind-meta="source_url[href]">https://huggingface.co/Qwen/Qwen4-35B-A3B</a>
+    </dd>
+    <dt>Related</dt>
+    <dd>        <span class="related-item"><span class="badge">other</span>
+        <a href="https://huggingface.co/collections/Qwen/qwen4" rel="noopener nofollow">https://huggingface.co/collections/Qwen/qwen4</a></span><br>        <span class="related-item"><span class="badge">weights</span>
+        <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8" rel="noopener nofollow">https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8</a></span></dd>
+    <dt>First seen</dt>
+    <dd>2026-12-04T06:30:50Z</dd>
+    <dt>Versions</dt>
+    <dd>1</dd>
+  </dl>
+
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20alibaba-qwen-qwen4-35b-a3b-model-card&amp;body=Document%3A%20alibaba-qwen-qwen4-35b-a3b-model-card%0AURL%3A%20https%3A//huggingface.co/Qwen/Qwen4-35B-A3B%0AFingerprint%3A%20d0d7526952b8c148c5f6e801a5c03f1d78267c1426e8e43dae0fe6934ddf7b45%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+
+  <section>
+    <h3>Version history</h3>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>2026-12-04T06:30:50Z</td>
+          <td>text/html</td>
+          <td>219,194</td>
+          <td><code title="d0d7526952b8c148c5f6e801a5c03f1d78267c1426e8e43dae0fe6934ddf7b45">d0d7526952b8c148</code></td>
+<td><a href="https://data.systemcards.org/raw/b4a8a1e5deb9593e4133dddedfb0927cefc64f2154741f5815388a50ced4f35b.html" rel="nofollow" title="archived copy, sha256 b4a8a1e5deb9593e4133dddedfb0927cefc64f2154741f5815388a50ced4f35b">archived copy</a></td>          <td class="change-summary"><span class="muted">initial version</span>
+</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h3>Provenance</h3>
+    <details>
+    <summary>Show 1 changelog entry
+      (when, how, and why this entry changed)</summary>
+    <ol class="provenance">
+      <li>
+        <span class="ts">2026-12-04T06:30:50Z</span>
+        <strong>add</strong>
+        <span class="run">run 2026-12-04T06:17Z-local · agent · lead: index_diff</span>
+          <div class="just">Official Qwen model card for Qwen4-35B-A3B, the first open-weight model of the Qwen4 series (Qwen LLM/VLM line, in scope per the alibaba_qwen scope note). It is a 35B-total/3B-active MoE VLM with a 20B n-gram embedding and a native 1M-token context, released 2026-12-04 under Apache 2.0. The card documents the architecture, benchmark results and thinking-effort controls. No Qwen4 row exists yet: Qwen4-Max had no fetchable primary document. The release is widely covered (Neowin, GIGAZINE, Ollama and Unsloth announcements), which satisfies notability beyond the repo itself. The card contains no safety evaluations or red-teaming. The FP8 repo is a quantization of the same model and is not proposed separately.</div>
+          <div class="evidence">Criteria:
+              document_retrievable=pass;
+              min_publication_date=pass;
+              publisher_on_allowlist=pass
+              · attested about_a_specific_model_or_eval=true
+              · attested covered_model_class=true
+              · attested distinct_model_release=true
+              · attested notable_release=true
+              · attested primary_source=true
+          </div>
+          <div class="evidence">Evidence:
+<a href="https://www.neowin.net/news/qwen4-35b-a3b-is-here-and-it-can-run-locally-on-your-pc/" rel="noopener nofollow">https://www.neowin.net/news/qwen4-35b-a3b-is-here-and-it-can-run-locally-on-your-pc/</a> · <a href="https://gigazine.net/gsc_news/en/20261204-qwen4-35b-a3b/" rel="noopener nofollow">https://gigazine.net/gsc_news/en/20261204-qwen4-35b-a3b/</a>          </div>
+      </li>
+    </ol>
+    </details>
+  </section>
+
+  <section>
+    <h3>Extracted text</h3>
+    <details>
+      <summary>Show extracted text (from the latest fetched version; formatting is lossy —
+        use the <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener nofollow">original</a> for reading)</summary>
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run Qwen/Qwen4-35B-A3B on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/Qwen/Qwen4-35B-A3B. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/Qwen/Qwen4-35B-A3B on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/Qwen/Qwen4-35B-A3B. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/Qwen/Qwen4-35B-A3B. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use Qwen/Qwen4-35B-A3B with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+- Libraries
+-  Transformers How to use Qwen/Qwen4-35B-A3B with Transformers: # Use a pipeline as a high-level helper
+from transformers import pipeline
+pipe = pipeline(&#34;image-text-to-text&#34;, model=&#34;Qwen/Qwen4-35B-A3B&#34;)# pip install -U transformers accelerate
+# Load model directly
+from transformers import AutoProcessor, AutoModelForMultimodalLM
+processor = AutoProcessor.from_pretrained(&#34;Qwen/Qwen4-35B-A3B&#34;)
+model = AutoModelForMultimodalLM.from_pretrained(&#34;Qwen/Qwen4-35B-A3B&#34;, device_map=&#34;auto&#34;)
+- Notebooks
+- Google Colab
+- Kaggle
+- Local Apps Settings
+-  vLLM  How to use Qwen/Qwen4-35B-A3B with vLLM: Install from pip and serve model# Install vLLM from pip:
+pip install vllm
+# Start the vLLM server:
+vllm serve &#34;Qwen/Qwen4-35B-A3B&#34;
+# Call the server using curl (OpenAI-compatible API):
+curl -X POST &#34;http://localhost:8000/v1/completions&#34; \
+	-H &#34;Content-Type: application/json&#34; \
+	--data &#39;{
+		&#34;model&#34;: &#34;Qwen/Qwen4-35B-A3B&#34;,
+		&#34;prompt&#34;: &#34;Once upon a time,&#34;,
+		&#34;max_tokens&#34;: 512,
+		&#34;temperature&#34;: 0.5
+	}&#39;Use Dockerdocker model run hf.co/Qwen/Qwen4-35B-A3B
+-  SGLang  How to use Qwen/Qwen4-35B-A3B with SGLang: Install from pip and serve model# Install SGLang from pip:
+pip install sglang
+# Start the SGLang server:
+python3 -m sglang.launch_server \
+    --model-path &#34;Qwen/Qwen4-35B-A3B&#34; \
+    --host 0.0.0.0 \
+    --port 30000
+# Call the server using curl (OpenAI-compatible API):
+curl -X POST &#34;http://localhost:30000/v1/completions&#34; \
+	-H &#34;Content-Type: application/json&#34; \
+	--data &#39;{
+		&#34;model&#34;: &#34;Qwen/Qwen4-35B-A3B&#34;,
+		&#34;prompt&#34;: &#34;Once upon a time,&#34;,
+		&#34;max_tokens&#34;: 512,
+		&#34;temperature&#34;: 0.5
+	}&#39;Use Docker imagesdocker run --gpus all \
+    --shm-size 32g \
+    -p 30000:30000 \
+    -v ~/.cache/huggingface:/root/.cache/huggingface \
+    --env &#34;HF_TOKEN=&lt;secret&gt;&#34; \
+    --ipc=host \
+    lmsysorg/sglang:latest \
+    python3 -m sglang.launch_server \
+        --model-path &#34;Qwen/Qwen4-35B-A3B&#34; \
+        --host 0.0.0.0 \
+        --port 30000
+# Call the server using curl (OpenAI-compatible API):
+curl -X POST &#34;http://localhost:30000/v1/completions&#34; \
+	-H &#34;Content-Type: application/json&#34; \
+	--data &#39;{
+		&#34;model&#34;: &#34;Qwen/Qwen4-35B-A3B&#34;,
+		&#34;prompt&#34;: &#34;Once upon a time,&#34;,
+		&#34;max_tokens&#34;: 512,
+		&#34;temperature&#34;: 0.5
+	}&#39;
+-  Docker Model Runner  How to use Qwen/Qwen4-35B-A3B with Docker Model Runner: docker model run hf.co/Qwen/Qwen4-35B-A3B
+Qwen4-35B-A3B
+This repository contains model weights and configuration files for the post-trained model in the Hugging Face Transformers format.
+These artifacts are compatible with Hugging Face Transformers, vLLM, SGLang, TokenSpeed, etc.
+For users seeking managed, scalable inference without infrastructure maintenance, the official Qwen API service is provided by Qwen Cloud.
+In particular, Qwen4-35B-A3B is served under the model name qwen4-35b-a3b, with more production features, e.g., official built-in tools. For more information, please refer to the Qwen4-35B-A3B Overview.
+Since the release of Qwen3.8-Flash-Next, the community has embraced the Qwen4 architecture with remarkable creativity. Built for efficient inference, the Qwen4 architecture has already found its way into a wide range of new use cases through community-driven work, especially in local, self-hosted deployment.
+Meanwhile, we&#39;ve been pushing hard to unlock the full potential of this next-generation architecture, culminating in Qwen4-Max, the flagship of the Qwen4 series: an ultra-sparse model designed for long-horizon agentic applications, with cost-effectiveness optimized across the board.
+Building on the same architecture and training techniques, the Qwen4 open model series is now on its way, making the latest advances in Qwen&#39;s frontier AI available to an ever-wider community.
+Qwen4 Highlights
+Qwen4 features the following enhancement:
+- Efficient model architecture design: Built on a hybrid of linear attention and sparse attention, the Qwen4 architecture delivers outstanding efficiency in long-sequence scenarios — with faster inference and a drastically reduced cache footprint, enabling a native 1,000,000-token context window. Combined with n-gram embeddings, the architecture improves model quality without extra compute or accelerator memory overhead.
+- Significantly enhanced long-horizon agentic capabilities: Real-world productivity spans virtually every industry and profession. Throughout Qwen4&#39;s development, we went deep into the workflows of knowledge work, continually expanding the model&#39;s knowledge and capability boundaries, and achieved substantial progress in scenarios that demand sustained, long-term task delivery, with the goal of becoming a truly capable work assistant. Qwen4 also delivers stronger performance in coding for visual and creative deliverables, such as frontend development, 3D modeling, and game development with professional software &amp; tools.
+- Improved token efficiency: Qwen4 substantially lowers the overall cost of task completion. Tasks require fewer interaction rounds, and within each round, thinking is markedly more concise across all effort levels, with the levels now clearly better separated. Paired with the architectural gains in inference efficiency, tasks complete faster and at lower cost.
+Model Overview
+- Type: Causal Language Model with Vision Encoder
+- Training Stage: Pre-training &amp; Post-training
+- Language Model
+  - Number of Parameters: 35B with 3B activated, plus 20B n-gram embedding and 2B MTP
+  - Hidden Dimension: 2048
+  - Token Embedding: 248320 (Padded)
+  - N-gram Embedding: 10,000,000 (bigrams/trigrams at layer 2)
+  - Number of Layers: 40
+  - Hidden Layout: 10 × (3 × (Gated DeltaNet → MoE) → 1 × (Qwen Sparse Attention → MoE))
+  - Gated DeltaNet:
+    - Number of Linear Attention Heads: 32 for V and 16 for QK
+    - Head Dimension: 128
+  - Qwen Sparse Attention:
+    - Number of Attention Heads: 16 for Q and 2 for KV
+    - Head Dimension: 256
+    - Rotary Position Embedding Dimension: 64
+    - Indexer Structure: MQA with 4 Query Heads and 1 Shared Key Head
+    - Indexer Head Dimension: 128
+    - Budget: 512 blocks or 2048 tokens
+  - Mixture Of Experts
+    - Number of Experts: 256
+    - Number of Activated Experts: 8 Routed + 1 Shared
+    - Expert Intermediate Dimension: 512
+  - Gated Residual:
+    - Number of Branches: 4
+    - Bottleneck Rank: 256
+  - LM Output: 248320 (Padded)
+  - MTP: 1 layer, trained with multi-steps
+- Context Length: 1,048,576 natively.
+Benchmark Results
+1. Terminal Bench 4.1, FrontierCode-AA 2.0, AA-Briefcase v1.1 and AutomationBench-AA: Scores are cited from Artificial Analysis.
+2. APEX-Agents v1.1: Scores are cited from the Mercor leaderboard.
+3. Work360: Our built-in benchmark for evaluating models&#39; capabilities across industrial and professional workflows.
+4. ChartoGraphy: The scores of our models were obtained with min_pixels set to 4096×32×32.
+Quickstart
+For streamlined integration, we recommend using Qwen4-35B-A3B via APIs.
+Serving Qwen4-35B-A3B
+Inference efficiency and throughput vary significantly across frameworks. We recommend using the latest framework versions to ensure optimal performance and compatibility. For production workloads or high-throughput scenarios, dedicated serving engines such as SGLang, vLLM, and TokenSpeed are strongly recommended.
+Qwen4-35B-A3B can be deployed with popular inference frameworks for production-level serving, e.g.:
+For local deployment, model repositories in compatible formats can be found in the model tree on the right. The Qwen4 architecture is supported by general-purpose inference engines such as llama.cpp, ollama, unsloth, mlx-vlm, and LiteRT-LM as well as by specialized inference engines for Qwen4.
+Qwen4 Tokenizer
+Along with the model weights, we release a reference implementation of the Qwen4 Tokenizer/Processor. It ships with the original BPE vocabulary and provides methods for formatting messages into token sequences and parsing messages from generated token sequences. The implementation additionally depends on tiktoken, and trust_remote_code=True is required when creating the tokenizer instance. We recommend using this implementation.
+For ecosystems that rely on Jinja chat templates, we include one in tokenizer-compat/ for backward compatibility only. Please note that although it produces the same formatted text, the resulting token IDs can be different, since the reference implementation distinguishes control tokens from regular tokens at the ID level.
+See README-tokenizer.md for details.
+API Usage
+We recommend using the following sets of sampling parameters for generation:
+- Thinking Mode:
+temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, presence_penalty=0.0, repetition_penalty=1.0- Non-thinking Mode:
+temperature=0.7, top_p=0.80, top_k=20, min_p=0.0, presence_penalty=1.5, repetition_penalty=1.0
+Please note that the support for sampling parameters varies according to inference frameworks.
+Thinking Control
+Qwen4 supports controlling thinking behavior via reasoning_effort and preserve_thinking. By default, Qwen4 operates in thinking mode reasoning_effort=&#34;high&#34; and preserve_thinking enabled.
+The supported reasoning effort levels are:
+- xhigh : for complex tasks where quality matters most
+- high : for common tasks (default)
+- low : for fast responses with minimal thinking
+- off : disables thinking entirely
+The enable_thinking switch can still be used and enable_thinking=False is equivalent to reasoning_effort=&#34;off&#34;. Please also note that the model may judge a task simple enough to answer directly without thinking, even at non-off reasoning effort levels.
+In multi-turn agentic tasks, lower reasoning effort does not always reduce overall task completion time. Although it may produce faster per-turn responses, it can also lead to insufficient analysis, more failures, and repeated retries, which may increase total latency and token consumption.
+Chat Completions API
+The Chat Completions API is available in most inference frameworks, as well as on Qwen Cloud. You can call the API directly from your application, or connect it to agentic tools such as Qoder CLI and Qwen Code.
+Below we show an example of calling the API directly. For connecting agentic applications, please refer to the respective guides for each tool.
+Before starting, make sure it is installed and the API key and the API base URL is configured, e.g.:
+pip install -U openai
+# Set the following accordingly
+export OPENAI_BASE_URL=&#34;http://localhost:8000/v1&#34;
+export OPENAI_API_KEY=&#34;EMPTY&#34;
+from openai import OpenAI
+# Configured by environment variables
+client = OpenAI()
+# Text-only Input
+messages = [
+    {&#34;role&#34;: &#34;user&#34;, &#34;content&#34;: &#34;Write a Python function to merge two sorted linked lists.&#34;},
+]
+# Image Input
+# messages = [
+#     {
+#         &#34;role&#34;: &#34;user&#34;,
+#         &#34;content&#34;: [
+#             {
+#                 &#34;type&#34;: &#34;image_url&#34;,
+#                 &#34;image_url&#34;: {
+#                     &#34;url&#34;: &#34;https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen3.5/demo/CI_Demo/mathv-1327.jpg&#34;
+#                 }
+#             },
+#             {
+#                 &#34;type&#34;: &#34;text&#34;,
+#                 &#34;text&#34;: &#34;The centres of the four illustrated circles are in the corners of the square. The two big circles touch each other and also the two little circles. With which factor do you have to multiply the radii of the little circles to obtain the radius of the big circles?\nChoices:\n(A) $\\frac{2}{9}$\n(B) $\\sqrt{5}$\n(C) $0.8 \\cdot \\pi$\n(D) 2.5\n(E) $1+\\sqrt{2}$&#34;
+#             }
+#         ]
+#     }
+# ]
+# Video Input
+# messages = [
+#     {
+#         &#34;role&#34;: &#34;user&#34;,
+#         &#34;content&#34;: [
+#             {
+#                 &#34;type&#34;: &#34;video_url&#34;,
+#                 &#34;video_url&#34;: {
+#                     &#34;url&#34;: &#34;https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen3.5/demo/video/N1cdUjctpG8.mp4&#34;
+#                 }
+#             },
+#             {
+#                 &#34;type&#34;: &#34;text&#34;,
+#                 &#34;text&#34;: &#34;How many porcelain jars were discovered in the niches located in the primary chamber of the tomb?&#34;
+#             }
+#         ]
+#     }
+# ]
+completion = client.chat.completions.create(
+    model=&#34;Qwen/Qwen4-35B-A3B&#34;,
+    messages=messages,
+    extra_body={
+        &#34;chat_template_kwargs&#34;: {
+            &#34;preserve_thinking&#34;: True,  # on by default
+            &#34;reasoning_effort&#34;: &#34;high&#34;,  # optional; supported levels: &#34;xhigh&#34;, &#34;high&#34;, &#34;low&#34;, &#34;off&#34; (default: high)
+        },
+    },
+    stream=True,
+    stream_options={&#34;include_usage&#34;: True},
+)
+reasoning_content = &#34;&#34;
+answer_content = &#34;&#34;
+is_answering = False
+print(&#34;\n&#34; + &#34;=&#34; * 20 + &#34;Reasoning&#34; + &#34;=&#34; * 20 + &#34;\n&#34;)
+for chunk in completion:
+    if not chunk.choices:
+        print(&#34;\nUsage:&#34;)
+        print(chunk.usage)
+        continue
+    delta = chunk.choices[0].delta
+    if hasattr(delta, &#34;reasoning_content&#34;) and delta.reasoning_content is not None:
+        if not is_answering:
+            print(delta.reasoning_content, end=&#34;&#34;, flush=True)
+        reasoning_content += delta.reasoning_content
+    elif hasattr(delta, &#34;reasoning&#34;) and delta.reasoning is not None:
+        if not is_answering:
+            print(delta.reasoning, end=&#34;&#34;, flush=True)
+        reasoning_content += delta.reasoning
+    if hasattr(delta, &#34;content&#34;) and delta.content:
+        if not is_answering:
+            print(&#34;\n&#34; + &#34;=&#34; * 20 + &#34;Answer&#34; + &#34;=&#34; * 20 + &#34;\n&#34;)
+            is_answering = True
+        print(delta.content, end=&#34;&#34;, flush=True)
+        answer_content += delta.content
+messages.append({
+    &#34;role&#34;: &#34;assistant&#34;,
+    &#34;content&#34;: answer_content,
+    &#34;reasoning_content&#34;: reasoning_content,
+})
+Best Practices
+To achieve optimal performance, we recommend the following settings:
+- Sampling Parameters: We suggest using the following sets of sampling parameters:
+  - Thinking Mode: temperature=1.0 ,top_p=0.95 ,top_k=20 ,min_p=0.0 ,presence_penalty=0.0 ,repetition_penalty=1.0
+  - Non-thinking Mode: temperature=0.7 ,top_p=0.80 ,top_k=20 ,min_p=0.0 ,presence_penalty=1.5 ,repetition_penalty=1.0
+ For supported frameworks, you can adjust the presence_penalty parameter between 0 and 2 to reduce endless repetition. However, using a higher value may occasionally result in language mixing and a slight decrease in model performance.
+- Thinking Mode:
+- Adequate Output Length: To optimize performance on agentic tasks, we recommend allocating sufficient output length to allow the model to generate detailed and comprehensive responses. For frameworks that support separate token limits for internal reasoning and final outputs, we suggest the following configuration within the 1M context length:
+  - Reasoning Content: Set the maximum output length to 262,144 tokens.
+  - Final Response: Set the maximum output length to 131,072 tokens.
+ These settings provide the necessary capacity for complex reasoning while ensuring ample space for high-quality final deliverables.
+- Long Video Understanding: To optimize inference efficiency for plain text and images, the size parameter in the releasedvideo_preprocessor_config.json is conservatively configured. It is recommended to set thelongest_edge parameter in the video_preprocessor_config file to 469,762,048 (corresponding to 224k video tokens) to enable higher frame-rate sampling for hour-scale videos and thereby achieve superior performance. For example,{&#34;longest_edge&#34;: 469762048, &#34;shortest_edge&#34;: 4096}
+Alternatively, override the default values via engine startup parameters. For implementation details, refer to: vLLM / SGLang.
+- Video Frame Sampling: When vLLM is launched with --media-io-kwargs &#39;{&#34;video&#34;: {&#34;num_frames&#34;: -1}}&#39; , video frame sampling can be configured viaextra_body (e.g., by settingfps ). This feature is currently supported only in vLLM. By default,fps=2 anddo_sample_frames=True .# With `do_sample_frames=True`, you can customize the `fps` value to set your desired video sampling rate.
+chat_response = client.chat.completions.create(
+    model=&#34;Qwen/Qwen4-35B-A3B&#34;,
+    messages=messages,
+    extra_body={
+        &#34;mm_processor_kwargs&#34;: {&#34;fps&#34;: 2, &#34;do_sample_frames&#34;: True},
+    },
+)
+Citation
+If you find our work helpful, feel free to give us a cite.
+@techreport{qwen2026design,
+    title       = {On the Design of {Qwen3.8-Next} Architecture: Evaluation, Efficiency, and Training Stability},
+    author      = {{Qwen Team}},
+    institution = {Alibaba Group},
+    month       = {August},
+    year        = {2026}
+}
+@misc{qwen4-35ba3b,
+    title  = {{Qwen4-35B-A3B}},
+    author = {{Qwen Team}},
+    month  = {December},
+    year   = {2026},
+    url    = {https://huggingface.co/Qwen/Qwen4-35B-A3B}
+}
+- Downloads last month
+- 12</pre>
+    </details>
+  </section>
+</article>
+
+<footer><p>Data updated 2026-12-04T06:33:12Z</p></footer>
+</body>
+</html>
