@@ -55,12 +55,12 @@
     <dt>First seen</dt>
     <dd>2026-11-21T06:23:33Z</dd>
     <dt>Versions</dt>
-    <dd>2</dd>
+    <dd>3</dd>
     <dt>Notes</dt>
     <dd>Announcement post also describes a research-only variable-loop variant (TML-d24-varloop-research) released on Hugging Face and used for the monitorability experiments; Goodfire had early access for interpretability work.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20thinking-machines-inkling-2-mini-model-card&amp;body=Document%3A%20thinking-machines-inkling-2-mini-model-card%0AURL%3A%20https%3A//thinkingmachines.ai/model-card/inkling-2-mini/%0AFingerprint%3A%20dd24cbf1808f3a70d4d34d004b26b0c834f7e9eeaf1cff39a12853d01da6f045%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20thinking-machines-inkling-2-mini-model-card&amp;body=Document%3A%20thinking-machines-inkling-2-mini-model-card%0AURL%3A%20https%3A//thinkingmachines.ai/model-card/inkling-2-mini/%0AFingerprint%3A%20469f73e7f248e153f2cae870a621481366d8714112218e91918f8a304b3296f1%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -68,6 +68,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-05T06:21:33Z</td>
+          <td>text/html</td>
+          <td>225,378</td>
+          <td><code title="469f73e7f248e153f2cae870a621481366d8714112218e91918f8a304b3296f1">469f73e7f248e153</code></td>
+<td><a href="https://data.systemcards.org/raw/6f19315dac9fe6e45f4673c762573a487b6d6750acd94762a5f3ed99420b66d9.html" rel="nofollow" title="archived copy, sha256 6f19315dac9fe6e45f4673c762573a487b6d6750acd94762a5f3ed99420b66d9">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-28T06:21:32Z</td>
           <td>text/html</td>
@@ -92,7 +99,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 3 changelog entries
+    <summary>Show 4 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -130,6 +137,14 @@
           <div class="evidence">Evidence:
 <a href="https://thinkingmachines.ai/model-card/inkling-2-mini/" rel="noopener nofollow">https://thinkingmachines.ai/model-card/inkling-2-mini/</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-05T06:21:33Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-05T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://thinkingmachines.ai/model-card/inkling-2-mini/" rel="noopener nofollow">https://thinkingmachines.ai/model-card/inkling-2-mini/</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -159,8 +174,8 @@ Multimodal autoregressive looped transformer
 Architecture type
 A 24-layer decoder-only transformer with sparse Mixture-of-Experts (MoE) feed-forward layers. The middle 12 layers run three times with shared weights, giving 48 layer applications per token from 24 layers of weights. In each layer, each token is routed to 8 of 128 experts. Attention is a hybrid of local and global layers. The model is natively multimodal – images are encoded via a vision transformer – with image and text inputs projected into a shared hidden space and processed jointly by the decoder.
 Parameters
-26.4B, 3.4B active
-Note: each extra pass through the looped layers adds about 1.0B effective active parameters. Since the model runs with three passes, there are 5.4B effective active parameters per token.
+26.4B, 5.4B active
+Note: the active-parameter count includes looping. With a single pass through the looped layers, the model has 3.4B active parameters per token; each extra pass adds about 1.0B, so the three passes it runs with give 5.4B.
 Numerics support
 NVFP4 and MXFP8
 Input modalities
@@ -187,7 +202,7 @@ Given its small size, it is possible to run this checkpoint on local AI compute 
 Required software
 Running the model directly on your own hardware requires an inference deployment framework:
 - For Apple silicon: Ollama, Exo Labs
-- For NVIDIA: SGLang, vLLM, Unsloth, NVIDIA Dynamo, Tokenspeed, along with all of their respective dependency libraries.
+- For NVIDIA: SGLang, vLLM, Unsloth, NVIDIA NIM and Dynamo, Tokenspeed, along with all of their respective dependency libraries.
 - Quantized GGUF versions are available via Unsloth and llama.cpp for local inference
 - For RL fine-tuning: Miles, SkyRL, NVIDIA NeMo AutoModel
 4. Training
@@ -197,6 +212,8 @@ Data provenance
 Training data for the model was drawn from publicly available sources, acquired from third-parties, generated internally, or synthetically generated or augmented. Publicly available data includes content from the public internet and publicly accessible repositories.
 Curation methodologies
 Data curation includes cleaning, processing, and modifying datasets. These processing steps, which vary by data type, may include deduplication and filtering to remove junk or other low-quality data, or to advance safety or other objectives.
+Post-training knowledge cutoff
+September 26, 2026
 5. Evaluations
 | Looped Transformers |  |  | Non-looped Transformers |  |  |  |  |  |
 |---|---|---|---|---|---|---|---|---|
@@ -289,7 +306,7 @@ Inkling 2 Mini is a small model built to run on local hardware, and some limitat
 - Agentic reliability. When using tools, it is less reliable than larger models at following detailed instructions and project conventions. It may take destructive actions, such as deleting or overwriting files, without confirmation, and may not report the outcome of its work accurately.
 - Languages other than English. Output quality can be lower outside English. In testing in Chinese we observed clipped phrasing and mixed languages.
 - Sensitive topics. The model can respond with more caution than the situation calls for when a conversation touches on mental health.
-- Reasoning and compute. Setting reasoning effort to its minimum does not fully disable reasoning. Because the middle layers run three times, compute per token is higher than the active-parameter count alone suggests.
+- Reasoning and compute. Setting reasoning effort to its minimum does not fully disable reasoning. Because the middle layers run three times, compute per token matches 5.4B active parameters rather than the 3.4B of a single pass.
 - Local performance. Support for looped models in local runtimes is new, and speed varies by runtime and hardware.
 We recommend that downstream developers and deployers:
 - Apply appropriate human oversight and review for outputs used in high-stakes or safety-critical contexts, rather than relying on Inkling 2 Mini’s outputs without verification.
@@ -301,6 +318,6 @@ We recommend that downstream developers and deployers:
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-04T06:33:12Z</p></footer>
+<footer><p>Data updated 2026-12-05T06:25:01Z</p></footer>
 </body>
 </html>

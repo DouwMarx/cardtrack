@@ -45,10 +45,10 @@
     <dt>First seen</dt>
     <dd>2026-08-10T09:47:48Z</dd>
     <dt>Versions</dt>
-    <dd>2</dd>
+    <dd>3</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20alibaba-qwen-qwen-agentworld-35b-a3b-model-card&amp;body=Document%3A%20alibaba-qwen-qwen-agentworld-35b-a3b-model-card%0AURL%3A%20https%3A//huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B%0AFingerprint%3A%202c240102bf99e0c718c4670bdcdc058b6f7671c0e100ea945437429aca8636a7%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20alibaba-qwen-qwen-agentworld-35b-a3b-model-card&amp;body=Document%3A%20alibaba-qwen-qwen-agentworld-35b-a3b-model-card%0AURL%3A%20https%3A//huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B%0AFingerprint%3A%20842348f08e83a2784d3d72597a7e355d8c6fb1605cba5a1908e1c5470dff132d%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -56,6 +56,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-05T06:22:02Z</td>
+          <td>text/html</td>
+          <td>320,460</td>
+          <td><code title="842348f08e83a2784d3d72597a7e355d8c6fb1605cba5a1908e1c5470dff132d">842348f08e83a278</code></td>
+<td><a href="https://data.systemcards.org/raw/b407cea1d4061f52738630e6ac63fd0359fa9b03709f346ed664daad688516c1.html" rel="nofollow" title="archived copy, sha256 b407cea1d4061f52738630e6ac63fd0359fa9b03709f346ed664daad688516c1">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-10-15T06:18:29Z</td>
           <td>text/html</td>
@@ -79,7 +86,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 3 changelog entries
+    <summary>Show 4 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -116,6 +123,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B" rel="noopener nofollow">https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-05T06:22:02Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-05T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B" rel="noopener nofollow">https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -125,7 +140,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use Qwen/Qwen-AgentWorld-35B-A3B with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run Qwen/Qwen-AgentWorld-35B-A3B on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use Qwen/Qwen-AgentWorld-35B-A3B with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use Qwen/Qwen-AgentWorld-35B-A3B with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -390,7 +416,7 @@ If you find our work helpful, feel free to give us a cite.
   year={2026}
 }
 - Downloads last month
-- 7,348
+- 9,770
 Model tree for Qwen/Qwen-AgentWorld-35B-A3B
 Base model
 Qwen/Qwen3.5-35B-A3B-Base</pre>
@@ -398,6 +424,6 @@ Qwen/Qwen3.5-35B-A3B-Base</pre>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-04T06:33:12Z</p></footer>
+<footer><p>Data updated 2026-12-05T06:25:01Z</p></footer>
 </body>
 </html>

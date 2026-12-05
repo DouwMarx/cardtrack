@@ -51,12 +51,12 @@
     <dt>First seen</dt>
     <dd>2026-09-22T11:46:41Z</dd>
     <dt>Versions</dt>
-    <dd>4</dd>
+    <dd>5</dd>
     <dt>Notes</dt>
     <dd>The card cites the GLM-4.5 technical report (arXiv 2508.06471, Aug 2025, before the scope floor) rather than a GLM-4.7 report. Parent model GLM-4.7 (2025-12-22) is out of scope by date. Z.ai blog (z.ai/blog/glm-4.7) unreachable from the curation sandbox.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20zai-glm-4-7-flash-model-card&amp;body=Document%3A%20zai-glm-4-7-flash-model-card%0AURL%3A%20https%3A//huggingface.co/zai-org/GLM-4.7-Flash%0AFingerprint%3A%20f5f2b693c360137175ebf46f1d03f82b8daa93a7e22c2a3bbb7947c68a5f3d87%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20zai-glm-4-7-flash-model-card&amp;body=Document%3A%20zai-glm-4-7-flash-model-card%0AURL%3A%20https%3A//huggingface.co/zai-org/GLM-4.7-Flash%0AFingerprint%3A%20d6438b461dc05676011a22781826a042a32e21d1ef4aa0af77bebdf8fc6a9f16%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -64,6 +64,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-05T06:21:58Z</td>
+          <td>text/html</td>
+          <td>281,984</td>
+          <td><code title="d6438b461dc05676011a22781826a042a32e21d1ef4aa0af77bebdf8fc6a9f16">d6438b461dc05676</code></td>
+<td><a href="https://data.systemcards.org/raw/cde4b976b594905cf310d20922f41c7c22e9b8a1b30039517d7ac265ec33334a.html" rel="nofollow" title="archived copy, sha256 cde4b976b594905cf310d20922f41c7c22e9b8a1b30039517d7ac265ec33334a">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-29T06:17:09Z</td>
           <td>text/html</td>
@@ -101,7 +108,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 4 changelog entries
+    <summary>Show 5 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -146,6 +153,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/zai-org/GLM-4.7-Flash" rel="noopener nofollow">https://huggingface.co/zai-org/GLM-4.7-Flash</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-05T06:21:58Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-05T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/zai-org/GLM-4.7-Flash" rel="noopener nofollow">https://huggingface.co/zai-org/GLM-4.7-Flash</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -155,7 +170,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/zai-org/GLM-4.7-Flash" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use zai-org/GLM-4.7-Flash with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run zai-org/GLM-4.7-Flash on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/zai-org/GLM-4.7-Flash. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/zai-org/GLM-4.7-Flash on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/zai-org/GLM-4.7-Flash. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/zai-org/GLM-4.7-Flash. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use zai-org/GLM-4.7-Flash with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use zai-org/GLM-4.7-Flash with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -349,7 +375,7 @@ If you find our work useful in your research, please consider citing the followi
       url={https://arxiv.org/abs/2508.06471},
 }
 - Downloads last month
-- 982,726
+- 1,023,381
 Model tree for zai-org/GLM-4.7-Flash
 Spaces using zai-org/GLM-4.7-Flash 100
 Collection including zai-org/GLM-4.7-Flash
@@ -363,6 +389,6 @@ Evaluation results
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-04T06:33:12Z</p></footer>
+<footer><p>Data updated 2026-12-05T06:25:01Z</p></footer>
 </body>
 </html>

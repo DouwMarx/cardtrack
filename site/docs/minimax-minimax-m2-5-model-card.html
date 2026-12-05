@@ -50,12 +50,12 @@
     <dt>First seen</dt>
     <dd>2026-09-22T11:44:13Z</dd>
     <dt>Versions</dt>
-    <dd>8</dd>
+    <dd>9</dd>
     <dt>Notes</dt>
     <dd>Card README updated through 2026-03-10 (added GPQA/HLE and SWE-Bench Verified results); LICENSE-MODEL file added 2026-03-06 with version release date 2026-02-13. Covered in the family technical report arXiv 2605.26494.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20minimax-minimax-m2-5-model-card&amp;body=Document%3A%20minimax-minimax-m2-5-model-card%0AURL%3A%20https%3A//huggingface.co/MiniMaxAI/MiniMax-M2.5%0AFingerprint%3A%206d5ff85d375062d8dfed46bb7cacb1498c77258ebc12590c0c962e8f66179c21%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20minimax-minimax-m2-5-model-card&amp;body=Document%3A%20minimax-minimax-m2-5-model-card%0AURL%3A%20https%3A//huggingface.co/MiniMaxAI/MiniMax-M2.5%0AFingerprint%3A%20ae9aac50f369996a1bc9734c9ee2c7bf9dc955c280094787bffcdd8f622bc40f%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -63,6 +63,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-05T06:21:49Z</td>
+          <td>text/html</td>
+          <td>395,188</td>
+          <td><code title="ae9aac50f369996a1bc9734c9ee2c7bf9dc955c280094787bffcdd8f622bc40f">ae9aac50f369996a</code></td>
+<td><a href="https://data.systemcards.org/raw/78251455f03e2427bb477ea7c0ae22d4fe1004caf7e2843c6f37cd2d18661d55.html" rel="nofollow" title="archived copy, sha256 78251455f03e2427bb477ea7c0ae22d4fe1004caf7e2843c6f37cd2d18661d55">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-28T06:21:47Z</td>
           <td>text/html</td>
@@ -128,7 +135,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 8 changelog entries
+    <summary>Show 9 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -205,6 +212,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/MiniMaxAI/MiniMax-M2.5" rel="noopener nofollow">https://huggingface.co/MiniMaxAI/MiniMax-M2.5</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-05T06:21:49Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-05T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/MiniMaxAI/MiniMax-M2.5" rel="noopener nofollow">https://huggingface.co/MiniMaxAI/MiniMax-M2.5</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -214,7 +229,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/MiniMaxAI/MiniMax-M2.5" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use MiniMaxAI/MiniMax-M2.5 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run MiniMaxAI/MiniMax-M2.5 on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/MiniMaxAI/MiniMax-M2.5. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/MiniMaxAI/MiniMax-M2.5 on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/MiniMaxAI/MiniMax-M2.5. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/MiniMaxAI/MiniMax-M2.5. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use MiniMaxAI/MiniMax-M2.5 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use MiniMaxAI/MiniMax-M2.5 with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -389,22 +415,22 @@ Evaluation methods:
 - Finance Modeling: Internal benchmark. Primarily contains financial modeling problems constructed by industry experts, involving end-to-end research and analysis tasks performed via Excel tools. Each problem is scored using expert-designed rubrics. Final results are averaged over 3 runs.
 - AIME25 ~ AA-LCR: Obtained through internal testing based on the public evaluation sets and evaluation methods covered by the Artificial Analysis Intelligence Index leaderboard.
 - Downloads last month
-- 344,721
+- 185,510
 Model tree for MiniMaxAI/MiniMax-M2.5
 Spaces using MiniMaxAI/MiniMax-M2.5 100
 Collection including MiniMaxAI/MiniMax-M2.5
 Evaluation results
 - Idavidrein/gpqa · Diamond View evaluation results    leaderboard   85.2
 - SWE-bench/SWE-bench_Verified · Swe Bench Resolved View evaluation results  source leaderboard75.8 *
-- cais/hle · Hle View evaluation results      19.4
+- ScaleAI/SWE-bench_Pro · SWE Bench Pro View evaluation results    leaderboard   55.4
 - allenai/IFBench_test · Prompt Level Loose View evaluation results    leaderboard   70
 - TIGER-Lab/MMLU-Pro · Mmlu Pro View evaluation results  source  leaderboard   80.1
-- internlm/WildClawBench
-- Overall View evaluation resultssource27.1</pre>
+- mercor/apex-agents · Apex Agents View evaluation results  source leaderboard6.2 *
+- cais/hle · Hle View evaluation results      19.4</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-04T06:33:12Z</p></footer>
+<footer><p>Data updated 2026-12-05T06:25:01Z</p></footer>
 </body>
 </html>

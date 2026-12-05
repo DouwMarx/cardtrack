@@ -2149,3 +2149,17 @@ Add an `amazon` publisher (tier 2 or 1) with display_name "Amazon (AGI / Nova / 
 - Press coverage: https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips
 - Found by the 2026-12-02 agent web search; nothing was proposed because the publisher fails the allowlist check.
 
+---
+
+## 2026-12-05 — Treat the HF Jobs 'Run this model' block as page furniture
+
+**Problem.** HF model pages recently gained a "Run this model with HF Jobs" block: a heading plus four canned prompts (fine-tune, batch inference, evaluate, quantize), each embedding the repo URL. The furniture filter from a4706386 (RESOLVED row 18) does not recognise this block. Each HF card it appears on therefore mints one non-furniture version, which then sits in updated_docs.json for the agent to read and discard.
+
+**Evidence.**
+- 2026-12-04: Qwen3.8-Flash-Next v1420.
+- 2026-12-05: GLM-5.3-Flash v1457, Kimi-K2.5 v1445 and Qwen3.6-35B-A3B v1450.
+- In all four diffs the only changes are this block, download counts and leaderboard-row reshuffles.
+- Every HF row will likely churn once as the block rolls out.
+
+**Suggested change.** Add the block to the monitor's HF furniture patterns: from the line "Run this model with HF Jobs" through the line beginning "Use HF Jobs to create a 4-bit version". Also treat the "Evaluation results" leaderboard list on HF cards as furniture, if it isn't already. Reclassify the affected queued versions.
+

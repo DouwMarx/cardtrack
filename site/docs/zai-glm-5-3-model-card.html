@@ -55,12 +55,12 @@
     <dt>First seen</dt>
     <dd>2026-09-22T11:44:52Z</dd>
     <dt>Versions</dt>
-    <dd>8</dd>
+    <dd>9</dd>
     <dt>Notes</dt>
     <dd>Cyber evals (CyberGym, ExploitGym, ExploitBench) are reported as capability results, not as a safety assessment; no safety, alignment or red-team section. Custom GLM-5.3 licence, not MIT. GLM-5.3-BF16 is a dtype re-upload of this same card, not a separate document. Z.ai blog (z.ai/blog/glm-5.3) was unreachable from the curation sandbox; NVIDIA NIM co-hosted card (build.nvidia.com/z-ai/glm-5-3/modelcard) rendered empty and could not be verified. US CAISI&#39;s independent assessment of GLM-5.3 cyber capabilities is catalogued separately (us-caisi-glm-5-3-independent-eval).</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20zai-glm-5-3-model-card&amp;body=Document%3A%20zai-glm-5-3-model-card%0AURL%3A%20https%3A//huggingface.co/zai-org/GLM-5.3%0AFingerprint%3A%2075c033a777ba7d6106c60edf3c1c3f5d6a7845dd4d7fe7dcfee1f2ca5a973094%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20zai-glm-5-3-model-card&amp;body=Document%3A%20zai-glm-5-3-model-card%0AURL%3A%20https%3A//huggingface.co/zai-org/GLM-5.3%0AFingerprint%3A%20a905e90231db103fca198e8f88f32f08ea8811d13d0f648d0840b1c722f70710%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -68,6 +68,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-05T06:21:51Z</td>
+          <td>text/html</td>
+          <td>543,180</td>
+          <td><code title="a905e90231db103fca198e8f88f32f08ea8811d13d0f648d0840b1c722f70710">a905e90231db103f</code></td>
+<td><a href="https://data.systemcards.org/raw/820f70b36c47eb70365cb4c4e186d6e836588b5e2a4efdcfcfd1ab51645fb91e.html" rel="nofollow" title="archived copy, sha256 820f70b36c47eb70365cb4c4e186d6e836588b5e2a4efdcfcfd1ab51645fb91e">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-28T06:21:49Z</td>
           <td>text/html</td>
@@ -133,7 +140,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 8 changelog entries
+    <summary>Show 9 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -210,6 +217,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/zai-org/GLM-5.3" rel="noopener nofollow">https://huggingface.co/zai-org/GLM-5.3</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-05T06:21:51Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-05T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/zai-org/GLM-5.3" rel="noopener nofollow">https://huggingface.co/zai-org/GLM-5.3</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -221,7 +236,13 @@
         use the <a href="https://huggingface.co/zai-org/GLM-5.3" rel="noopener nofollow">original</a> for reading)</summary>
       <pre class="extracted" data-pagefind-body>GLM-5.3
  Collection
- 4 items • Updated  •  54
+ 4 items • Updated  •  55
+Run zai-org/GLM-5.3 on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Use HF Jobs and TRL to fine-tune https://huggingface.co/zai-org/GLM-5.3. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Use HF Jobs to run batch inference with https://huggingface.co/zai-org/GLM-5.3 on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Use HF Jobs to evaluate https://huggingface.co/zai-org/GLM-5.3. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Use HF Jobs to create a 4-bit version of https://huggingface.co/zai-org/GLM-5.3. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
 - Libraries
 -  Transformers How to use zai-org/GLM-5.3 with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -367,19 +388,18 @@ If you find GLM-5.3 useful in your research, please cite our technical report:
       url={https://arxiv.org/abs/2602.15763},
 }
 - Downloads last month
-- 862,778
-- harborframework/terminal-bench-2.1 · Terminalbench 2 1 View evaluation results leaderboard
-- collinear-ai/cwe-bench · Resolve Rate View evaluation results  source  leaderboard   44 *
-- agents-last-exam/agents-last-exam · Ale Cli Pass Rate View evaluation results    leaderboard   28.5
+- 648,319
+- google/physical-engineerings-last-exam · Overall Score View evaluation results  source  leaderboard   26.6 *
+- GeneralAnalysis/deepcve-public
+- Public Average Reward View evaluation results sourcemini-swe-agent, max reasoning effort. 142 scored attempts across 60 public tasks; each task has equal weight. December 3, 2026 release.35.23 *
+- Public Pass Rate View evaluation results sourcemini-swe-agent, max reasoning effort. 142 scored attempts across 60 public tasks; each task has equal weight. December 3, 2026 release.24.44 *
 - datacurve/deep-swe · Deep Swe View evaluation results    leaderboard   66.9
-- harborframework/terminal-bench leaderboard
-- Terminalbench 3 View evaluation results
-- Terminalbench 4 1 View evaluation resultssource
-- Terminalbench 4 View evaluation resultssourceGLM-5.3 (Max); mini-swe-agent harness, pass@1 averaged over three repeats.41.9 *</pre>
+- collinear-ai/cwe-bench · Resolve Rate View evaluation results  source  leaderboard   44 *
+- harborframework/terminal-bench leaderboard</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-04T06:33:12Z</p></footer>
+<footer><p>Data updated 2026-12-05T06:25:01Z</p></footer>
 </body>
 </html>

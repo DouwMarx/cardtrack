@@ -51,12 +51,12 @@
     <dt>First seen</dt>
     <dd>2026-09-22T11:44:53Z</dd>
     <dt>Versions</dt>
-    <dd>7</dd>
+    <dd>8</dd>
     <dt>Notes</dt>
     <dd>Benchmark numbers are embedded in an image (bench_53.png), so text extraction will not capture them. GLM-5.3-Flash-BF16 is a dtype re-upload of this same card. Z.ai blog (z.ai/blog/glm-5.3-flash) unreachable from the curation sandbox.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20zai-glm-5-3-flash-model-card&amp;body=Document%3A%20zai-glm-5-3-flash-model-card%0AURL%3A%20https%3A//huggingface.co/zai-org/GLM-5.3-Flash%0AFingerprint%3A%2010e9970b9cde096ab69b338d030be33a065dc3488f836ebc60a8e365117fda92%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20zai-glm-5-3-flash-model-card&amp;body=Document%3A%20zai-glm-5-3-flash-model-card%0AURL%3A%20https%3A//huggingface.co/zai-org/GLM-5.3-Flash%0AFingerprint%3A%20073676a6655bf52cacf3957fce6dcdfbf829eacea33839713df2965bcb1ea2e7%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -64,6 +64,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-05T06:21:52Z</td>
+          <td>text/html</td>
+          <td>847,057</td>
+          <td><code title="073676a6655bf52cacf3957fce6dcdfbf829eacea33839713df2965bcb1ea2e7">073676a6655bf52c</code></td>
+<td><a href="https://data.systemcards.org/raw/d8bfe665841ccb4863b75c7b120fda3f41b3257a6b6340ac5b3a2c296cdf60d2.html" rel="nofollow" title="archived copy, sha256 d8bfe665841ccb4863b75c7b120fda3f41b3257a6b6340ac5b3a2c296cdf60d2">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-28T06:21:50Z</td>
           <td>text/html</td>
@@ -122,7 +129,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 7 changelog entries
+    <summary>Show 8 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -191,6 +198,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/zai-org/GLM-5.3-Flash" rel="noopener nofollow">https://huggingface.co/zai-org/GLM-5.3-Flash</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-05T06:21:52Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-05T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/zai-org/GLM-5.3-Flash" rel="noopener nofollow">https://huggingface.co/zai-org/GLM-5.3-Flash</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -200,7 +215,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/zai-org/GLM-5.3-Flash" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use zai-org/GLM-5.3-Flash with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run zai-org/GLM-5.3-Flash on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/zai-org/GLM-5.3-Flash. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/zai-org/GLM-5.3-Flash on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/zai-org/GLM-5.3-Flash. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/zai-org/GLM-5.3-Flash. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use zai-org/GLM-5.3-Flash with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use zai-org/GLM-5.3-Flash with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -376,23 +402,23 @@ If you find GLM-5.3-Flash useful in your research, please cite our technical rep
       url={https://arxiv.org/abs/2602.15763},
 }
 - Downloads last month
-- 6,054,355
+- 5,656,708
 Model tree for zai-org/GLM-5.3-Flash
-Spaces using zai-org/GLM-5.3-Flash 72
+Spaces using zai-org/GLM-5.3-Flash 100
 Collection including zai-org/GLM-5.3-Flash
 Paper for zai-org/GLM-5.3-Flash
 Evaluation results
-- X-LANCE/SynthDCB leaderboard
-- Overall View evaluation results source
-- Home View evaluation results source
-- Car View evaluation results source
-- harborframework/terminal-bench-2.1 · Terminalbench 2 1 View evaluation results    leaderboard   84.3
-- datacurve/deep-swe · Deep Swe View evaluation results    leaderboard   63.4 *
-- agents-last-exam/agents-last-exam · Ale Cli Pass Rate View evaluation results leaderboard</pre>
+- google/physical-engineerings-last-exam · Overall Score leaderboard
+- Harness: Codex 0.162.1 (reasoning effort high, reasoning passed back between turns), 6-hour limit per task. Mean of 3 runs on the 29 dev tasks. Community run by Hugging Face on HF Jobs sandboxes; model served via Inference Providers (together). View evaluation results source
+- Harness: Harbor terminus-2 with a 150-turn cap, no image input and no MCP client (not the leaderboard protocol). Mean of 3 runs on the 29 dev tasks (dataset revision e0c21fa). Community run by Hugging Face on HF Jobs sandboxes; model served via Inference Providers (fireworks-ai). View evaluation results source
+- AllSpark-Research/GameAtlas leaderboard
+- Overall View evaluation resultssource
+- First Submission View evaluation resultssource
+- Image To Mesh View evaluation resultssource</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-04T06:33:12Z</p></footer>
+<footer><p>Data updated 2026-12-05T06:25:01Z</p></footer>
 </body>
 </html>

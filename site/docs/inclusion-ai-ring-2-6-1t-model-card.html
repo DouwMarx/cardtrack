@@ -45,12 +45,12 @@
     <dt>First seen</dt>
     <dd>2026-08-21T07:37:28Z</dd>
     <dt>Versions</dt>
-    <dd>10</dd>
+    <dd>11</dd>
     <dt>Notes</dt>
     <dd>MIT licence. First Ring-line document in the corpus; shares the Ling and Ring 2.6 technical report with Ling-2.6-1T and Ling-2.6-flash.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20inclusion-ai-ring-2-6-1t-model-card&amp;body=Document%3A%20inclusion-ai-ring-2-6-1t-model-card%0AURL%3A%20https%3A//huggingface.co/inclusionAI/Ring-2.6-1T%0AFingerprint%3A%20d20b5b10c21be6cdc53a3383a1ff004f977b3749c72ee83d617101e70831d393%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20inclusion-ai-ring-2-6-1t-model-card&amp;body=Document%3A%20inclusion-ai-ring-2-6-1t-model-card%0AURL%3A%20https%3A//huggingface.co/inclusionAI/Ring-2.6-1T%0AFingerprint%3A%20b82f8083c05528e5a1a62ac2182df4ded5eb8cd4ee66d66c3f224ca5c335972d%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -58,6 +58,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-05T06:21:31Z</td>
+          <td>text/html</td>
+          <td>432,041</td>
+          <td><code title="b82f8083c05528e5a1a62ac2182df4ded5eb8cd4ee66d66c3f224ca5c335972d">b82f8083c05528e5</code></td>
+<td><a href="https://data.systemcards.org/raw/0eaea9acd007760511e3d78afaa49a802006af379434c8c754bd520c4b67748a.html" rel="nofollow" title="archived copy, sha256 0eaea9acd007760511e3d78afaa49a802006af379434c8c754bd520c4b67748a">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-21T06:22:03Z</td>
           <td>text/html</td>
@@ -138,7 +145,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 11 changelog entries
+    <summary>Show 12 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -239,6 +246,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/inclusionAI/Ring-2.6-1T" rel="noopener nofollow">https://huggingface.co/inclusionAI/Ring-2.6-1T</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-05T06:21:31Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-05T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/inclusionAI/Ring-2.6-1T" rel="noopener nofollow">https://huggingface.co/inclusionAI/Ring-2.6-1T</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -248,7 +263,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/inclusionAI/Ring-2.6-1T" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use inclusionAI/Ring-2.6-1T with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run inclusionAI/Ring-2.6-1T on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/inclusionAI/Ring-2.6-1T. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/inclusionAI/Ring-2.6-1T on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/inclusionAI/Ring-2.6-1T. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/inclusionAI/Ring-2.6-1T. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use inclusionAI/Ring-2.6-1T with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use inclusionAI/Ring-2.6-1T with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -402,20 +428,20 @@ Training content summary
 The public training-content summary identifying Ring-2.6-1T is available below. Please refer to the document for its covered model versions, training-content scope, summary version, and update date.
 This summary concerns training-content disclosure; it does not replace the model’s technical documentation, usage terms, or license.
 - Downloads last month
-- 2,562
+- 2,540
 Spaces using inclusionAI/Ring-2.6-1T 4
 Collection including inclusionAI/Ring-2.6-1T
 Paper for inclusionAI/Ring-2.6-1T
 Evaluation results
 - Idavidrein/gpqa · Diamond View evaluation results    leaderboard   88.27 *
-- MathArena/aime_2026 · MathArena Aime 2026 View evaluation results    leaderboard   95.83 *
+- SWE-bench/SWE-bench_Verified · Swe Bench Resolved View evaluation results    leaderboard   74 *
 - ScaleAI/SWE-bench_Pro · SWE Bench Pro View evaluation results  source  leaderboard   53.76 *
-- claw-eval/Claw-Eval · General View evaluation results    leaderboard   63.82 *
-- SWE-bench/SWE-bench_Verified · Swe Bench Resolved View evaluation results    leaderboard   74 *</pre>
+- MathArena/aime_2026 · MathArena Aime 2026 View evaluation results    leaderboard   95.83 *
+- claw-eval/Claw-Eval · General View evaluation results    leaderboard   63.82 *</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-04T06:33:12Z</p></footer>
+<footer><p>Data updated 2026-12-05T06:25:01Z</p></footer>
 </body>
 </html>

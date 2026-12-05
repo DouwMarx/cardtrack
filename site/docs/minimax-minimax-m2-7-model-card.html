@@ -50,12 +50,12 @@
     <dt>First seen</dt>
     <dd>2026-09-22T11:44:13Z</dd>
     <dt>Versions</dt>
-    <dd>9</dd>
+    <dd>10</dd>
     <dt>Notes</dt>
     <dd>API availability preceded open weights by three weeks (announcement 2026-03-18, weights 2026-04-09). Covered in the family technical report arXiv 2605.26494.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20minimax-minimax-m2-7-model-card&amp;body=Document%3A%20minimax-minimax-m2-7-model-card%0AURL%3A%20https%3A//huggingface.co/MiniMaxAI/MiniMax-M2.7%0AFingerprint%3A%2014a357dd9390ff09749da5e545a93553dec7e3580ced44af8d09993f268559e3%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20minimax-minimax-m2-7-model-card&amp;body=Document%3A%20minimax-minimax-m2-7-model-card%0AURL%3A%20https%3A//huggingface.co/MiniMaxAI/MiniMax-M2.7%0AFingerprint%3A%20608d215d963049ba79c72f720bd2c533823d56a7626af5f03619b098a80c5dbc%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -63,6 +63,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-05T06:21:48Z</td>
+          <td>text/html</td>
+          <td>346,506</td>
+          <td><code title="608d215d963049ba79c72f720bd2c533823d56a7626af5f03619b098a80c5dbc">608d215d963049ba</code></td>
+<td><a href="https://data.systemcards.org/raw/42eedc9ba796aace66ffced526b06b68708df4c25e3ce26f6187e3a3c5fb1c99.html" rel="nofollow" title="archived copy, sha256 42eedc9ba796aace66ffced526b06b68708df4c25e3ce26f6187e3a3c5fb1c99">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-28T06:21:46Z</td>
           <td>text/html</td>
@@ -135,7 +142,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 9 changelog entries
+    <summary>Show 10 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -220,6 +227,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/MiniMaxAI/MiniMax-M2.7" rel="noopener nofollow">https://huggingface.co/MiniMaxAI/MiniMax-M2.7</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-05T06:21:48Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-05T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/MiniMaxAI/MiniMax-M2.7" rel="noopener nofollow">https://huggingface.co/MiniMaxAI/MiniMax-M2.7</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -229,7 +244,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/MiniMaxAI/MiniMax-M2.7" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use MiniMaxAI/MiniMax-M2.7 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run MiniMaxAI/MiniMax-M2.7 on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/MiniMaxAI/MiniMax-M2.7. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/MiniMaxAI/MiniMax-M2.7 on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/MiniMaxAI/MiniMax-M2.7. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/MiniMaxAI/MiniMax-M2.7. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use MiniMaxAI/MiniMax-M2.7 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use MiniMaxAI/MiniMax-M2.7 with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -351,22 +377,22 @@ Please refer to our Tool Calling Guide.
 Contact Us
 Contact us at model@minimax.io.
 - Downloads last month
-- 170,504
+- 149,673
 Model tree for MiniMaxAI/MiniMax-M2.7
 Spaces using MiniMaxAI/MiniMax-M2.7 100
 Collection including MiniMaxAI/MiniMax-M2.7
 Evaluation results
 - Idavidrein/gpqa · Diamond View evaluation results  source  leaderboard   89.8
-- MathArena/aime_2026 · MathArena Aime 2026 View evaluation results  source  leaderboard   94.2
-- cais/hle · Hle View evaluation results  source    28
+- ScaleAI/SWE-bench_Pro · SWE Bench Pro View evaluation results    leaderboard   56.2
 - TIGER-Lab/MMLU-Pro · Mmlu Pro View evaluation results  source  leaderboard   81.8
 - SWE-bench/SWE-bench_Multilingual · Swe Bench Multilingual Resolved View evaluation results    leaderboard   76.5
-- benchflow/skillsbench · Skillsbench V1 1 View evaluation results  source leaderboard34.9 *
-- internlm/WildClawBench</pre>
+- MathArena/aime_2026 · MathArena Aime 2026 View evaluation results  source  leaderboard   94.2
+- cais/hle · Hle View evaluation results  source    28
+- benchflow/skillsbench · Skillsbench V1 1 View evaluation results  source leaderboard34.9 *</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-04T06:33:12Z</p></footer>
+<footer><p>Data updated 2026-12-05T06:25:01Z</p></footer>
 </body>
 </html>

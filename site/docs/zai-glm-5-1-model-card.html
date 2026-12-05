@@ -52,12 +52,12 @@
     <dt>First seen</dt>
     <dd>2026-09-22T11:44:55Z</dd>
     <dt>Versions</dt>
-    <dd>5</dd>
+    <dd>6</dd>
     <dt>Notes</dt>
     <dd>docs.z.ai/guides/llm/glm-5.1 is API usage documentation with a benchmark summary; the HF card is the fuller primary document so it is the canonical row. GLM-5.1-FP8 is a quantised re-upload. Z.ai blog (z.ai/blog/glm-5.1) unreachable from the curation sandbox.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20zai-glm-5-1-model-card&amp;body=Document%3A%20zai-glm-5-1-model-card%0AURL%3A%20https%3A//huggingface.co/zai-org/GLM-5.1%0AFingerprint%3A%201dec7f56a77c9add7006d4ae82d72d52caba1d28ae498088b48348027529c31d%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20zai-glm-5-1-model-card&amp;body=Document%3A%20zai-glm-5-1-model-card%0AURL%3A%20https%3A//huggingface.co/zai-org/GLM-5.1%0AFingerprint%3A%20172b21f1aac126f68a58a27d4b455e72e8bc2751d1591092d478c4c563c839ad%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -65,6 +65,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-05T06:21:56Z</td>
+          <td>text/html</td>
+          <td>331,161</td>
+          <td><code title="172b21f1aac126f68a58a27d4b455e72e8bc2751d1591092d478c4c563c839ad">172b21f1aac126f6</code></td>
+<td><a href="https://data.systemcards.org/raw/3bcc86cd833b3c24289326861e1beb6eff0e8d7f92d4189c5b0b2c17125353ff.html" rel="nofollow" title="archived copy, sha256 3bcc86cd833b3c24289326861e1beb6eff0e8d7f92d4189c5b0b2c17125353ff">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-29T06:17:06Z</td>
           <td>text/html</td>
@@ -109,7 +116,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 5 changelog entries
+    <summary>Show 6 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -162,6 +169,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/zai-org/GLM-5.1" rel="noopener nofollow">https://huggingface.co/zai-org/GLM-5.1</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-05T06:21:56Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-05T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/zai-org/GLM-5.1" rel="noopener nofollow">https://huggingface.co/zai-org/GLM-5.1</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -171,7 +186,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/zai-org/GLM-5.1" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use zai-org/GLM-5.1 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run zai-org/GLM-5.1 on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/zai-org/GLM-5.1. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/zai-org/GLM-5.1 on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/zai-org/GLM-5.1. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/zai-org/GLM-5.1. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use zai-org/GLM-5.1 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use zai-org/GLM-5.1 with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -310,23 +336,23 @@ If you find GLM-5.1 or GLM-5 useful in your research, please cite our technical 
       url={https://arxiv.org/abs/2602.15763},
 }
 - Downloads last month
-- 146,422
+- 116,855
 Model tree for zai-org/GLM-5.1
 Spaces using zai-org/GLM-5.1 85
 Collection including zai-org/GLM-5.1
 Paper for zai-org/GLM-5.1
 Evaluation results
 - Idavidrein/gpqa · Diamond View evaluation results    leaderboard   86.2
+- ScaleAI/SWE-bench_Pro · SWE Bench Pro View evaluation results    leaderboard   58.4 *
 - MathArena/aime_2026 · MathArena Aime 2026 View evaluation results    leaderboard   95.3
-- actava/chi-bench leaderboard
-- Chi Bench View evaluation results source
-- Prior Authorization View evaluation results source
-- Utilization Management View evaluation results source
-- MathArena/hmmt_feb_2026 · MathArena Hmmt Feb 2026 View evaluation results    leaderboard   82.6</pre>
+- MathArena/hmmt_feb_2026 · MathArena Hmmt Feb 2026 View evaluation results    leaderboard   82.6
+- claw-eval/Claw-Eval leaderboard
+- General View evaluation resultssourcePass³% | N=3 | 161 tasks62.7 *
+- Multi Turn View evaluation resultssourcePass³% | N=3 | 38 tasks60.5 *</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-04T06:33:12Z</p></footer>
+<footer><p>Data updated 2026-12-05T06:25:01Z</p></footer>
 </body>
 </html>

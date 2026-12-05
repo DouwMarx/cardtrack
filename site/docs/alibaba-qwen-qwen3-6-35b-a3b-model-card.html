@@ -45,10 +45,10 @@
     <dt>First seen</dt>
     <dd>2026-08-10T09:47:43Z</dd>
     <dt>Versions</dt>
-    <dd>14</dd>
+    <dd>15</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20alibaba-qwen-qwen3-6-35b-a3b-model-card&amp;body=Document%3A%20alibaba-qwen-qwen3-6-35b-a3b-model-card%0AURL%3A%20https%3A//huggingface.co/Qwen/Qwen3.6-35B-A3B%0AFingerprint%3A%20fe73fec95c837c365c9f7291a893a20f16f30f3658a26c185faf7c2f972f1c4a%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20alibaba-qwen-qwen3-6-35b-a3b-model-card&amp;body=Document%3A%20alibaba-qwen-qwen3-6-35b-a3b-model-card%0AURL%3A%20https%3A//huggingface.co/Qwen/Qwen3.6-35B-A3B%0AFingerprint%3A%20a80a10aee13b5db22ec59096680b8fd8897ffd03317174d4956548ba5f866380%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -56,6 +56,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-05T06:21:43Z</td>
+          <td>text/html</td>
+          <td>684,931</td>
+          <td><code title="a80a10aee13b5db22ec59096680b8fd8897ffd03317174d4956548ba5f866380">a80a10aee13b5db2</code></td>
+<td><a href="https://data.systemcards.org/raw/74c169afd3770004c1f086f6010c1616ec4583a02a96b65997f2091b53508035.html" rel="nofollow" title="archived copy, sha256 74c169afd3770004c1f086f6010c1616ec4583a02a96b65997f2091b53508035">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-28T06:21:41Z</td>
           <td>text/html</td>
@@ -165,7 +172,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 17 changelog entries
+    <summary>Show 18 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -314,6 +321,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/Qwen/Qwen3.6-35B-A3B" rel="noopener nofollow">https://huggingface.co/Qwen/Qwen3.6-35B-A3B</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-05T06:21:43Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-05T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/Qwen/Qwen3.6-35B-A3B" rel="noopener nofollow">https://huggingface.co/Qwen/Qwen3.6-35B-A3B</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -323,7 +338,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/Qwen/Qwen3.6-35B-A3B" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use Qwen/Qwen3.6-35B-A3B with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run Qwen/Qwen3.6-35B-A3B on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/Qwen/Qwen3.6-35B-A3B. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/Qwen/Qwen3.6-35B-A3B on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/Qwen/Qwen3.6-35B-A3B. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/Qwen/Qwen3.6-35B-A3B. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use Qwen/Qwen3.6-35B-A3B with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use Qwen/Qwen3.6-35B-A3B with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -887,22 +913,22 @@ If you find our work helpful, feel free to give us a cite.
     year = {2026}
 }
 - Downloads last month
-- 2,970,956
+- 3,084,036
 Model tree for Qwen/Qwen3.6-35B-A3B
 Spaces using Qwen/Qwen3.6-35B-A3B 100
 Collection including Qwen/Qwen3.6-35B-A3B
 Evaluation results
 - Idavidrein/gpqa · Diamond View evaluation results    leaderboard   86
-- MathArena/aime_2026 · MathArena Aime 2026 View evaluation results    leaderboard   92.7
-- MMMU/MMMU_Pro · Mmmu Pro Vision View evaluation results leaderboard
-- facebook/multiloko leaderboard
-- Em Arabic View evaluation results source0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q819.2 *
-- Contains Arabic View evaluation results source0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q821.2 *
-- Em Bengali View evaluation results source0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q816.4 *</pre>
+- ScaleAI/SWE-bench_Pro · SWE Bench Pro View evaluation results    leaderboard   49.5
+- SWE-bench/SWE-bench_Verified · Swe Bench Resolved View evaluation results    leaderboard   73.4
+- TIGER-Lab/MMLU-Pro · Mmlu Pro View evaluation results    leaderboard   85.2
+- llamaindex/ExtractBench leaderboard
+- Mean View evaluation resultssource
+- Short View evaluation resultssource</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-04T06:33:12Z</p></footer>
+<footer><p>Data updated 2026-12-05T06:25:01Z</p></footer>
 </body>
 </html>
