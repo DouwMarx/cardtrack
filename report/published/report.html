@@ -1,12 +1,13 @@
-<h1 class="report-title">Standing report, 28 November 2026 snapshot: Google's Gemini 4 Hydrogen safety report quietly changed an alignment audit from "all" trajectories to a sample, and cyber access gating was redrawn at Anthropic and OpenAI</h1>
-<p>cardtrack is the tracker behind systemcards.org. As of the 2026-11-28 snapshot it holds 1,251 versions of 468 documents from 35 publishers. 133 of 751 consecutive-version pairs are substantive publisher edits (content, not formatting); 65 carry the safety flag set by the classifier, a language-model sub-agent that labels every diff. A-numbers point to the appendix; v-numbers are the tracker’s version ids. Dates are when the tracker saw a change, not when the publisher made it. Ranked by consequence for a safety reader:</p>
+<h1 class="report-title">Standing report, 5 December 2026 snapshot: Google narrowed a Gemini 4 Hydrogen alignment audit from "all" trajectories to a sample without a note; OpenAI rebuilt its Daybreak cyber-access page</h1>
+<p>cardtrack is the tracker behind systemcards.org. It watches developers’ model and system cards, access policies and independent evaluations. As of the 2026-12-05 snapshot it holds 1,346 versions of 479 documents from 35 publishers. 148 of 771 publisher-side version pairs are substantive edits; 67 carry the safety flag set by the classifier, a language-model sub-agent that labels every diff. A-numbers point to the appendix; v-numbers are version ids. Dates are detection dates, not edit dates. Ranked by consequence for a safety reader:</p>
 <ol>
-<li><strong>Google DeepMind’s two edited safety reports, neither with a change log</strong> (<a href="https://systemcards.org/docs/google-deepmind-gemini-4-hydrogen-system-card.html">Gemini 4 Hydrogen report</a>, v1218→v1304, A123; <a href="https://systemcards.org/docs/google-deepmind-gemini-4-argon-system-card.html">Gemini 4 Argon report</a>, v834→v901, A77). In Hydrogen’s loss-of-control section, “Auditing all post-training trajectories that contributed to Hydrogen’s final weights found no alignment faking” became “Auditing sampled post-training trajectories from runs that contributed”; in the summary table the row label lost “(100% census)” and the scope cell “No sampling error” became “Sampled rollouts”; “all” left the Figure 3.7 caption. The finding stands, its coverage claim does not. The edit fell between 17 November, when the tracker first stored the report, and 24 November. Argon’s edit footnoted that in “a small number of early RL runs” a reward-hacking penalty “did inadvertently take thoughts as input before being removed”, and dropped “we mitigated as if at CCL regardless” (Critical Capability Level).</li>
-<li><strong>Cyber access gating: Anthropic’s Cyber Verification Program (CVP), OpenAI’s Daybreak, Google’s Fairwind</strong> (<a href="https://systemcards.org/docs/anthropic-claude-opus-access-policy.html">CVP help-centre article</a>; <a href="https://systemcards.org/docs/anthropic-claude-mythos-5-1-access-policy.html">Claude Mythos page</a>; <a href="https://systemcards.org/docs/openai-gpt-5-6-sol-access-policy.html">Daybreak overview</a>; <a href="https://systemcards.org/docs/google-deepmind-gemini-4-argon-access-policy-2.html">Fairwind Program</a>; versions in the table below). CVP has three tiers, Defense, Red Team and Specialized, in rising order of access; Daybreak has two, Blue and Red. None of the four pages keeps a change log, and the CVP article’s stamp has read “Updated October” through rewrites on 15 and 22 November. Anthropic narrowed eligibility (v1188→v1274, A121): Team plans lost Red Team and Specialized Access, while applications opened for “constrained products”. Its <a href="https://systemcards.org/docs/anthropic-claude-opus-5-5-access-policy.html">news post</a> (v987→v1269, A120) now says “Operating critical infrastructure doesn’t, by itself, qualify an organization for Specialized Access”, under a dated note the article lacks. OpenAI loosened (v1237→v1335, A126): Daybreak Blue users inside a Red-approved workspace now get reduced refusals on Astra, GPT-6.1 Sol and Terra; the “Daybreak Red customers only” FAQ line is gone.</li>
-<li><strong>OpenAI system cards revised with notice</strong> (<a href="https://systemcards.org/docs/openai-gpt-6-astra-system-card.html">GPT-6 Astra</a>, A38, A50, A61, A99; <a href="https://systemcards.org/docs/openai-gpt-6-2-astra-system-card.html">GPT-6.2 Astra and Sol</a>, v1225→v1321, A125; <a href="https://systemcards.org/docs/openai-gpt-live-1-1-system-card.html">GPT-Live-1.1</a>, v852→v1307, A124). All ten of OpenAI’s system-card edits carry a dated change log. Astra: alignment section renamed and hedged, a plot removed, HealthBench corrected, appendices added for further models. GPT-6.2: a note defines the monitor’s P0 (immediate security review) and P0.5 (business-hours follow-up) tiers; the evasion metric covered P0 only before and after. GPT-Live-1.1: adds the API voice model, which scores below the ChatGPT model on all six production safety categories but above it on five of eight synthetic ones, in a different configuration; no alignment evaluation was run because it cannot call tools.</li>
-<li><strong>GPT-5.5 protein-binding score, five OpenAI documents</strong> (<a href="https://systemcards.org/docs/openai-gpt-5-5-system-card.html">GPT-5.5 card</a>, v8→v387, A19; also A4, A11, A14, A22). The pass@4 row of the hard-negative protein-binding evaluation carried the pass@1 value, 0.4%, from 23 April until a change log dated 19 August replaced it with 1.48%. The corrected value stays below GPT-5.4-thinking’s 3.46%.</li>
+<li><strong>Google DeepMind’s two edited safety reports, neither with a change log</strong> (<a href="https://systemcards.org/docs/google-deepmind-gemini-4-hydrogen-system-card.html">Gemini 4 Hydrogen report</a>, v1218→v1304, A123; <a href="https://systemcards.org/docs/google-deepmind-gemini-4-argon-system-card.html">Gemini 4 Argon report</a>, v834→v901, A77). In Hydrogen’s loss-of-control section, “Auditing all post-training trajectories that contributed to Hydrogen’s final weights found no alignment faking” became “Auditing sampled post-training trajectories from runs that contributed”; the summary-table row lost “(100% census)” and “No sampling error” became “Sampled rollouts”. The finding stands, its coverage claim does not. The edit fell between 17 and 24 November. Argon’s edit footnoted that in “a small number of early RL runs” (reinforcement learning) a reward-hacking penalty “did inadvertently take thoughts as input”, and dropped “we mitigated as if at CCL regardless” (Critical Capability Level).</li>
+<li><strong>Cyber access gating: Anthropic’s Cyber Verification Program (CVP), OpenAI’s Daybreak, Google’s Fairwind</strong> (<a href="https://systemcards.org/docs/anthropic-claude-opus-access-policy.html">CVP help-centre article</a>; <a href="https://systemcards.org/docs/anthropic-claude-mythos-5-1-access-policy.html">Claude Mythos page</a>; <a href="https://systemcards.org/docs/openai-gpt-5-6-sol-access-policy.html">Daybreak page</a>; <a href="https://systemcards.org/docs/google-deepmind-gemini-4-argon-access-policy-2.html">Fairwind Program</a>). These programmes relax a model’s cyber refusals for vetted users: CVP in three tiers, Defense, Red Team and Specialized; Daybreak in two, Blue and Red. None of the four pages keeps a change log. Newest: on 2 December OpenAI rebuilt the Daybreak page (v1335→v1399, A140) as “OpenAI’s cybersecurity product suite”. The per-model tier matrix is unchanged. The individual FIDO2 hardware-key requirement left the page for an untracked troubleshooting article, the Red tier’s stated uses, “proof-of-concept exploit development, exploit-chain validation, penetration testing, and red teaming”, became “advanced, authorized security assessments and controlled vulnerability research”, and a government application route appeared.</li>
+<li><strong>OpenAI system cards revised with notice</strong> (<a href="https://systemcards.org/docs/openai-gpt-6-astra-system-card.html">GPT-6 Astra</a>, A38, A50, A61, A99; <a href="https://systemcards.org/docs/openai-gpt-6-2-astra-system-card.html">GPT-6.2 Astra and Sol</a>, v1225→v1321, A125; <a href="https://systemcards.org/docs/openai-gpt-live-1-1-system-card.html">GPT-Live-1.1</a>, v852→v1307, A124). All ten carry a dated change log. Astra: alignment section renamed and hedged, a plot removed, HealthBench corrected. GPT-6.2: a note says the monitor-evasion metric counts only P0 alerts (immediate security review), not P0.5 (business-hours follow-up). GPT-Live-1.1: API voice model added without an alignment evaluation because it cannot call tools.</li>
+<li><strong>GPT-5.5 protein-binding score, five OpenAI documents</strong> (<a href="https://systemcards.org/docs/openai-gpt-5-5-system-card.html">GPT-5.5 card</a>, v8→v387, A19; also A4, A11, A14, A22). The pass@4 row (success within four attempts) of the hard-negative protein-binding evaluation carried the pass@1 value, 0.4%, from 23 April until a change log dated 19 August replaced it with 1.48%.</li>
 <li><strong>Claude Fable 5.2 announcement, Anthropic</strong> (<a href="https://systemcards.org/docs/anthropic-claude-fable-5-2-access-policy.html">document</a>, v1121→v1206, A115). A dated “Edit 11 November” withdrew the claim that 1,000 agents formalised Fermat’s Last Theorem using “no mathematical references”; they were given 60 statements and 47 proved lemmas.</li>
-<li><strong>Scores changed after publication without a note</strong> (<a href="https://systemcards.org/docs/thinking-machines-inkling-2-small-model-card.html">Inkling 2 Small card</a>, A117, A127; <a href="https://systemcards.org/docs/google-deepmind-gemini-4-neon-access-policy.html">Gemini 4 Neon post</a>, A129). Thinking Machines changed scores in two successive weeks: every model’s Tax Agent Bench score roughly halved (Inkling 65.8 to 38.9), then two DAYJOB scores for Inkling alone moved (Healthcare 6.4% to 11.2%). Google’s Neon post gained “Last updated November 23, 2026” while its overreach-reduction lower bound moved from 15% to 13%; the stamp does not say what changed.</li>
+<li><strong>Numbers changed after publication without a note</strong> (<a href="https://systemcards.org/docs/thinking-machines-inkling-2-small-model-card.html">Inkling 2 Small card</a>, A117, A127; <a href="https://systemcards.org/docs/google-deepmind-gemini-4-neon-access-policy.html">Gemini 4 Neon post</a>, A129). Thinking Machines halved every model’s Tax Agent Bench score (Inkling 65.8 to 38.9) and moved two DAYJOB scores (Healthcare 6.4 to 11.2, Finance 14.3 to 13.8); its <a href="https://systemcards.org/docs/thinking-machines-inkling-2-mini-model-card.html">Inkling 2 Mini card</a> (v1360→v1444, A147) promoted the footnoted 5.4B active-parameter figure to the headline in place of 3.4B. Google’s Neon post gained a “Last updated” stamp while its overreach-reduction lower bound moved from 15% to 13%.</li>
+<li><strong>Claude Science launch post, Anthropic</strong> (<a href="https://systemcards.org/docs/anthropic-claude-access-policy.html">document</a>, v902→v1466, A148). A changelog dated 3 December says the post was “updated to reflect how to access it and how it works”. The rewrite also dropped the blanket guarantee that sensitive datasets “never have to leave the systems they’re already on”; local execution is now one option alongside “Anthropic’s cloud”; the reviewer agent is no longer “self-correcting”.</li>
 </ol>
 <table>
 <colgroup>
@@ -23,6 +24,11 @@
 </thead>
 <tbody>
 <tr>
+<td>2026-09-14</td>
+<td>Daybreak v466→v563 (A40)</td>
+<td>First FAQ entries: reduced refusals on Astra only for Red, not Blue; Red is organisation-only</td>
+</tr>
+<tr>
 <td>2026-09-26</td>
 <td>Daybreak v563→v646 (A52)</td>
 <td>Tier matrix: Blue gives reduced refusals on GPT-5.5, GPT-5.6 Sol, GPT-6 Sol and Luna; Red adds GPT-5.5-Cyber and Astra; GPT-5.6-Cyber needs separate approval; FIDO2 hardware-key rule</td>
@@ -33,6 +39,11 @@
 <td>Safeguards article “doesn’t apply to Claude Opus 5.5 or Sonnet 5.5”: no verification route yet for the newest models</td>
 </tr>
 <tr>
+<td>2026-10-05</td>
+<td>Daybreak v646→v742 (A63)</td>
+<td>Individual setup checklist added; hardware-key rule relaxed (other passkeys may coexist with a FIDO2 key)</td>
+</tr>
+<tr>
 <td>2026-10-08</td>
 <td>CVP article v671→v774 (A66); Mythos page v678→v780 (A68)</td>
 <td>Three tiers covering Opus 5.5, Sonnet 5.5 and Mythos 5.1; US-only caveat removed</td>
@@ -41,6 +52,11 @@
 <td>2026-10-18</td>
 <td>Daybreak v742→v869 (A76)</td>
 <td>GPT-6.1-Sol and Astra Minor added; the separate-approval row leaves the tier list</td>
+</tr>
+<tr>
+<td>2026-10-27</td>
+<td>CVP article v889→v990 (A86)</td>
+<td>Approval now needs workspace activation; products interest-only; Google Cloud route requires the Advanced AI Safety Addendum and data sharing</td>
 </tr>
 <tr>
 <td>2026-10-28</td>
@@ -75,23 +91,28 @@
 <tr>
 <td>2026-11-22</td>
 <td>CVP article v1188→v1274 (A121); CVP news post v987→v1269 (A120)</td>
-<td>Team plans drop from Red Team and Specialized Access (Enterprise and API only); “constrained products” accepted for Defense Access with data retention on; the post’s Specialized tier text rewritten, “Updated November 18, 2026”</td>
+<td>Team plans drop from Red Team and Specialized Access (Enterprise and API only); “constrained products” accepted for Defense Access with data retention on; the post’s Specialized tier text rewritten, “Updated November 18, 2026”; operating critical infrastructure “doesn’t, by itself, qualify” for Specialized Access</td>
 </tr>
 <tr>
 <td>2026-11-26</td>
 <td>Daybreak v1237→v1335 (A126)</td>
 <td>Blue users in a Red-approved workspace get reduced refusals on Astra, GPT-6.1 Sol and GPT-6.1 Terra; “Red customers only” FAQ answer removed</td>
 </tr>
+<tr>
+<td>2026-12-02</td>
+<td>Daybreak v1335→v1399 (A140)</td>
+<td>Browser title “Trusted Access for Cyber overview” becomes “Trusted Access” (raw HTML) and the URL slug changes, redirect seen 1 December; page rebuilt around a Codex plugin (Defense Factory, Red Team); two safeguard tables merged, same per-model tiers; individual FIDO2 setup checklist and its 1 October deadline replaced by a pointer to an untracked troubleshooting article; Responses API values and CLI flags replaced by pointers to their existing guides; Red use cases generalised; “Governments can apply here” added; FAQ: GPT-6.2 Astra needs Red</td>
+</tr>
 </tbody>
 </table>
 <figure>
-<img src="figures/fig_access_timeline.png" alt="Substantive edits to access-policy pages by detection date: the CVP article and the Daybreak overview change roughly every ten days. Blue Anthropic, orange OpenAI, green Google; a black ring marks a change in model coverage." />
-<figcaption>Substantive edits to access-policy pages by detection date: the CVP article and the Daybreak overview change roughly every ten days. Blue Anthropic, orange OpenAI, green Google; a black ring marks a change in model coverage.</figcaption>
+<img src="figures/fig_access_timeline.png" alt="Substantive edits to access-policy pages by detection date: the CVP article and the Daybreak page change roughly every ten days. A black ring marks a change in model coverage." />
+<figcaption>Substantive edits to access-policy pages by detection date: the CVP article and the Daybreak page change roughly every ten days. A black ring marks a change in model coverage.</figcaption>
 </figure>
-<details class="section" id="sec-corrections-31-flagged-15-numbers-with-a-legible-before-and-after-8-of-those-without-any-note" open><summary><h2>Corrections: 31 flagged, 15 numbers with a legible before and after, 8 of those without any note</h2></summary>
+<details class="section" id="sec-corrections-32-flagged-15-numbers-with-a-legible-before-and-after-8-of-those-without-any-note" open><summary><h2>Corrections: 32 flagged, 15 numbers with a legible before and after, 8 of those without any note</h2></summary>
 <figure>
-<img src="figures/fig_corrections.png" alt="Eight of fifteen numeric corrections carry no note (orange); the largest noted ones are OpenAI’s and Meta’s. Not charted: the Hydrogen audit wording (A123) and the Argon rate revisions (A77)." />
-<figcaption>Eight of fifteen numeric corrections carry no note (orange); the largest noted ones are OpenAI’s and Meta’s. Not charted: the Hydrogen audit wording (A123) and the Argon rate revisions (A77).</figcaption>
+<img src="figures/fig_corrections.png" alt="Eight of fifteen numeric corrections carry no note (orange); the largest noted ones are OpenAI’s and Meta’s. Not charted: wording changes (A123, A77, A147)." />
+<figcaption>Eight of fifteen numeric corrections carry no note (orange); the largest noted ones are OpenAI’s and Meta’s. Not charted: wording changes (A123, A77, A147).</figcaption>
 </figure>
 <table>
 <colgroup>
@@ -196,6 +217,13 @@
 <td>2026-11-01</td>
 </tr>
 <tr>
+<td>A110</td>
+<td>METR assessment of AI R&amp;D acceleration at Anthropic (AEF-1 item 1.1 “sufficient technical access” Yes to No; not in figure)</td>
+<td>2026-11-05</td>
+<td>update log, 2026-11-06</td>
+<td>2026-11-13</td>
+</tr>
+<tr>
 <td>A117, A127</td>
 <td>Thinking Machines Inkling 2 Small model card (A117 re-scores all 13 models in one row)</td>
 <td>2026-11-05</td>
@@ -216,12 +244,19 @@
 <td>date stamp only</td>
 <td>2026-11-26</td>
 </tr>
+<tr>
+<td>A147</td>
+<td>Thinking Machines Inkling 2 Mini model card (headline active parameters 3.4B to 5.4B; both values were already on the page; not in figure)</td>
+<td>2026-11-20</td>
+<td>none</td>
+<td>2026-12-05</td>
+</tr>
 </tbody>
 </table>
 <ul>
-<li>The non-numeric corrections change wording: Anthropic’s Fermat claim (A115); Redwood’s “we argue that this achieves near-maximal safety” became “we speculate” (A74); METR softened “all” production-safeguard vulnerabilities patched to most, one fix in progress (A89); Google’s “all” trajectories became “sampled” (A123).</li>
+<li>The non-numeric corrections change wording: Anthropic’s Fermat claim (A115); Redwood’s “we argue that this achieves near-maximal safety” became “we speculate” (A74); METR softened “all” production-safeguard vulnerabilities patched to most (A89); Anthropic’s Mythos page tests models “in an effort to ensure”, not “to ensure”, they meet its standards (A78); Google’s “all” trajectories became “sampled” (A123). Dated update logs this week: METR (A142) and Anthropic (A148).</li>
 </ul>
-</details><details class="section" id="sec-where-edits-happen-97-of-468-tracked-documents-access-policies-most-volatile-system-card-edits-from-two-publishers-only"><summary><h2>Where edits happen: 97 of 468 tracked documents, access policies most volatile, system-card edits from two publishers only</h2></summary>
+</details><details class="section" id="sec-where-edits-happen-104-of-479-tracked-documents-access-policies-most-volatile"><summary><h2>Where edits happen: 104 of 479 tracked documents; access policies most volatile</h2></summary>
 <table>
 <colgroup>
 <col style="width: 20%" />
@@ -242,17 +277,17 @@
 <tbody>
 <tr>
 <td>Model card</td>
-<td>172</td>
-<td>52 (+2 since removed, A16, A21)</td>
-<td>68</td>
+<td>176</td>
+<td>58 (+2 since removed, A16, A21)</td>
+<td>80</td>
 <td>11</td>
 </tr>
 <tr>
 <td>Independent evaluation</td>
-<td>109</td>
+<td>113</td>
 <td>17</td>
-<td>17</td>
-<td>10</td>
+<td>18</td>
+<td>11</td>
 </tr>
 <tr>
 <td>Other (blogs, incident reports)</td>
@@ -263,14 +298,14 @@
 </tr>
 <tr>
 <td>Access policy</td>
-<td>38</td>
-<td>13</td>
-<td>30</td>
-<td>26</td>
+<td>40</td>
+<td>14</td>
+<td>32</td>
+<td>27</td>
 </tr>
 <tr>
 <td>System card</td>
-<td>37</td>
+<td>38</td>
 <td>9</td>
 <td>12</td>
 <td>12</td>
@@ -286,13 +321,13 @@
 </table>
 <ul>
 <li>All twelve system-card edits are safety-flagged: OpenAI 10, Google DeepMind 2. Anthropic’s 13 tracked system cards and Meta’s 3 have no substantive edit.</li>
-<li>Model-card edits are mostly serving recipes, training-content links and licence notes; Xiaomi added “Use Restrictions” sections barring military and malicious-cyber use to three cards (A96, A97, A104). The <a href="https://systemcards.org/docs/google-deepmind-gemini-4-neon-model-card.html">Gemini 4 Neon card</a> (A128) replaced “coming soon” placeholders with links to its safety report eight days later.</li>
+<li>Model-card edits are mostly serving recipes, training-content links and licence notes. This week Xiaomi added an AI-training opt-out address to three MiMo cards (A135, A136, A138), after adding “Use Restrictions” sections in November (A96, A97, A104); Thinking Machines added knowledge-cutoff lines to four cards without a note (A141, A145, A146, A147).</li>
 </ul>
 <figure>
-<img src="figures/fig_timeline.png" alt="Six to twelve substantive edits a week since mid-September; corrections are counted above each bar, monitor outages below." />
-<figcaption>Six to twelve substantive edits a week since mid-September; corrections are counted above each bar, monitor outages below.</figcaption>
+<img src="figures/fig_timeline.png" alt="Six to fifteen substantive edits a week since late September; corrections are counted above each bar, monitor outages below. The last bar covers five days." />
+<figcaption>Six to fifteen substantive edits a week since late September; corrections are counted above each bar, monitor outages below. The last bar covers five days.</figcaption>
 </figure>
-</details><details class="section" id="sec-tracker-reliability-outage-free-since-22-september-openai-com-answering-again-since-21-november-hugging-face-rate-limits-down-to-8-this-week"><summary><h2>Tracker reliability: outage-free since 22 September; openai.com answering again since 21 November; Hugging Face rate-limits down to 8% this week</h2></summary>
+</details><details class="section" id="sec-tracker-reliability-no-outage-since-22-september-no-openai-com-refusal-for-15-days-hugging-face-rate-limits-moved-to-link-probes"><summary><h2>Tracker reliability: no outage since 22 September, no openai.com refusal for 15 days, Hugging Face rate limits moved to link probes</h2></summary>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -307,68 +342,79 @@
 <tbody>
 <tr>
 <td>Runs (some days had several) / monitor outages (every link check errored; last one 22 September)</td>
-<td>115 / 22</td>
+<td>122 / 22</td>
 </tr>
 <tr>
 <td>Clean runs since the last outage</td>
-<td>71</td>
+<td>78</td>
 </tr>
 <tr>
 <td>Documents reachable in every valid probe, of all documents ever probed</td>
-<td>425 of 496</td>
+<td>435 of 507</td>
 </tr>
 <tr>
-<td>Link probes of OpenAI-hosted pages (all openai.com hosts) answered since 21 November (HTTP 200 or 206)</td>
-<td>574 of 574</td>
+<td>Link probes of OpenAI-hosted pages (all openai.com hosts) answered since 21 November (HTTP 200, 206 or a permanent redirect)</td>
+<td>1,089 of 1,089</td>
 </tr>
 <tr>
-<td>Content re-checks of those hosts answered since 21 November / refused with HTTP 403 in the whole history (all 31 on openai.com and help.openai.com)</td>
-<td>79 of 79 / 31 of 560</td>
+<td>Content re-checks of those hosts answered since 21 November / refused with HTTP 403 in the whole history (last refusal 18 November)</td>
+<td>153 of 153 / 31 of 712</td>
 </tr>
 <tr>
-<td>Hugging Face content re-checks answered HTTP 429 (rate limited): since 29 September / since 1 November / since 22 November</td>
-<td>232 of 941 / 108 of 440 / 10 of 121</td>
+<td>Hugging Face content re-checks answered HTTP 429 (rate limited): since 29 September / since 1 November / since 28 November</td>
+<td>232 of 1,055 / 108 of 554 / 0 of 114</td>
+</tr>
+<tr>
+<td>Hugging Face link probes answered HTTP 429 since 28 November</td>
+<td>30 of 757</td>
 </tr>
 <tr>
 <td>Hugging Face cards with no successful content fetch in the 14 days to the snapshot</td>
-<td>8 of 108</td>
+<td>1 of 109</td>
 </tr>
 <tr>
-<td>Pages ever serving a redirect page with HTTP 200 / a permanent redirect / a 404</td>
-<td>2 / 37 / 2</td>
+<td>Pages ever serving a redirect stub with HTTP 200 (both Palisade reports, A33, A34; marked moved 2026-09-23) / a permanent redirect / a 404</td>
+<td>2 / 39 / 2</td>
 </tr>
 <tr>
 <td>Version pairs that are the tracker’s own URL migrations, excluded from change statistics (24 from the alignment.openai.com move)</td>
-<td>64 of 751</td>
+<td>64 of 835</td>
 </tr>
 <tr>
 <td>Days between content re-checks of a document, median / 90th percentile</td>
-<td>6.2 / 12.1</td>
+<td>6.7 / 12.0</td>
 </tr>
 <tr>
-<td>Days from publication to discovery, median: all (n=212) / found through a citation in another document (n=21)</td>
+<td>Days from publication to discovery, median: all (n=223) / found through a citation in another document (n=21)</td>
 <td>1.3 / 19.7</td>
+</tr>
+<tr>
+<td>This week’s 84 version pairs: page furniture (counters, menus, widgets) / substantive / other</td>
+<td>64 / 15 / 5</td>
+</tr>
+<tr>
+<td>Pairs ever annotated “extractor drift, not a publisher deletion” by the monitor / of which substantive edits (latest: A140)</td>
+<td>75 / 11</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>Eight runs without an openai.com refusal is not yet a trend; the 50-day block was never explained.</li>
-<li>The tracker’s per-pair note “extractor drift, not a publisher deletion” sat on 25 of this week’s 96 pairs; one (A122, NVIDIA’s serving-section rewrite) was a substantive edit, the eleventh such case.</li>
-<li>On the moved “How we detect frontier model misalignment” page (v1043→v1273) the extractor drops both monitor-recall tables; the raw HTML still holds them, so the tracker, not OpenAI, lost the numbers.</li>
+<li>Hugging Face added a “Run this model with HF Jobs” block to model pages: it appears in 40 of this week’s 70 Hugging Face pairs and minted versions the furniture filter does not yet strip.</li>
+<li>x.ai news pages redirect to spacexsi.com since 1 December; the three Grok model-card PDFs still answer at media.x.ai; the curation agent linked the new site’s HTML Grok cards.</li>
 </ul>
 <figure>
-<img src="figures/fig_heatmap.png" alt="Link-probe outcome per document and daily run. Grey columns are monitor outages. Orange: every openai.com probe refused from 2 October to 20 November. Purple: permanent redirects, mostly the 24 alignment.openai.com pages from 21 November." />
-<figcaption>Link-probe outcome per document and daily run. Grey columns are monitor outages. Orange: every openai.com probe refused from 2 October to 20 November. Purple: permanent redirects, mostly the 24 alignment.openai.com pages from 21 November.</figcaption>
+<img src="figures/fig_heatmap.png" alt="Link-probe outcome per document and daily run. Grey: monitor outages. Orange: every openai.com probe refused, continuously 2 October to 20 November. Purple: permanent redirects, mostly the 24 alignment.openai.com pages from 21 November." />
+<figcaption>Link-probe outcome per document and daily run. Grey: monitor outages. Orange: every openai.com probe refused, continuously 2 October to 20 November. Purple: permanent redirects, mostly the 24 alignment.openai.com pages from 21 November.</figcaption>
 </figure>
 </details><details class="section" id="sec-method-caveats-and-provenance"><summary><h2>Method, caveats and provenance</h2></summary>
 <ul>
-<li>Source: a read-only snapshot of the cardtrack database taken 2026-11-29T02:00Z; last daily run 28 November. Numbers trace to <code>out/results.json</code>, <code>out/standing_figs.json</code>, the tables above and queries in <code>out/RUN_SUMMARY.md</code>.</li>
-<li>Every consecutive version pair is diffed on extracted text and labelled by the classifier (751 pairs; 613 high, 130 medium, 8 low confidence). 64 pairs are the tracker’s own URL migrations, excluded. 36 labels carry overrides verified against the raw captures.</li>
-<li>The safety flag is the classifier’s; the ranking rests on diffs read by the author. The Hydrogen edit (A123) was confirmed by stripping whitespace from both PDF extractions: eight token-level differences remain, the three quoted above, a typo fix and footnote reflow.</li>
+<li>Source: a read-only snapshot of the cardtrack database taken 2026-12-05T06:25Z after the 5 December daily run. Numbers trace to <code>out/results.json</code>, <code>out/standing_figs.json</code>, the tables above and queries in <code>out/RUN_SUMMARY.md</code>.</li>
+<li>Every consecutive version pair is diffed on extracted text and labelled by the classifier (835 pairs; 691 high, 136 medium, 8 low confidence). 64 pairs are the tracker’s own URL migrations, excluded. 36 labels carry overrides verified against the raw captures.</li>
+<li>The safety flag is the classifier’s; the ranking rests on diffs read by the author. The Daybreak edit (A140) was checked against the raw HTML: at least 49 of the 62 deleted lines longer than 25 characters are absent from the new page, and “FIDO2” no longer occurs in it.</li>
 <li>Outage runs are excluded from availability statistics.</li>
 <li>Written by Claude Fable 5.1 without human review.</li>
 </ul>
-</details><details class="section" id="sec-appendix-every-substantive-change-a1-to-a133"><summary><h2>Appendix: every substantive change, A1 to A133</h2></summary>
+</details><details class="section" id="sec-appendix-every-substantive-change-a1-to-a148"><summary><h2>Appendix: every substantive change, A1 to A148</h2></summary>
 <p>Version ids are <code>document_versions</code> rows; summaries are the classifier’s text.</p>
 <table style="width:100%;">
 <colgroup>
@@ -1453,6 +1499,126 @@
 <td>Mistral Small 4<br>https://docs.mistral.ai/models/model-cards/mistral-small-4-0-26-03</td>
 <td>minor<br>v830→v1363</td>
 <td>Docs template redesign: description reworded (drops 119B/6.5B parameter counts, adds multimodal input), ‘Apache 2.0’ license label and features list added; prices unchanged.</td>
+</tr>
+<tr>
+<td>A134</td>
+<td>2026-11-29</td>
+<td>mistral</td>
+<td>Mistral Medium 3.5 model card<br>https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04</td>
+<td>minor<br>v1046→v1376</td>
+<td>Mistral docs page redesigned: model description reworded (now ‘merged dense model… configurable reasoning effort’), features/capabilities list added; deprecation notice and Modified MIT license retained.</td>
+</tr>
+<tr>
+<td>A135</td>
+<td>2026-11-29</td>
+<td>xiaomi</td>
+<td>MiMo-V2.5-Pro Model Card<br>https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro</td>
+<td>minor<br>v1195→v1378</td>
+<td>Usage-notice contact section renamed to include ‘rights reservations’ and adds an opt-out from having one’s works used for AI training; plus HF chrome.</td>
+</tr>
+<tr>
+<td>A136</td>
+<td>2026-11-29</td>
+<td>xiaomi</td>
+<td>MiMo-V2.5 Model Card<br>https://huggingface.co/XiaomiMiMo/MiMo-V2.5</td>
+<td>minor<br>v1284→v1379</td>
+<td>Usage-notice contact section retitled to include ‘rights reservations’ and adds that mimo-legal@xiaomi.com can be used to opt out of AI-training use of one’s works; rest is HF chrome.</td>
+</tr>
+<tr>
+<td>A137</td>
+<td>2026-11-30</td>
+<td>inclusion ai</td>
+<td>LingSante-3.1-flash model card<br>https://huggingface.co/inclusionAI/LingSante-3.1-flash</td>
+<td>minor (score)<br>v1301→v1384</td>
+<td>Evaluation prose split into paragraphs; new ‘Performance and Cost’ paragraph reports InclusionMed overall score 45.064, fifth of 23 configurations.</td>
+</tr>
+<tr>
+<td>A138</td>
+<td>2026-12-01</td>
+<td>xiaomi</td>
+<td>MiMo-V2.6-Pro-RL model card<br>https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL</td>
+<td>minor<br>v1305→v1387</td>
+<td>Usage-notice contact section renamed to include ‘rights reservations’ and adds an AI-training opt-out sentence; otherwise HF counters and widget reorder.</td>
+</tr>
+<tr>
+<td>A139</td>
+<td>2026-12-02</td>
+<td>nvidia</td>
+<td>Nemotron-Labs-Image-30B-A3B (Nemotron-Labs-VisualCreation) m…<br>https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B</td>
+<td>minor<br>v1331→v1398</td>
+<td>Harness release status changed from ‘pending legal clearance’ to released with README/setup guide; new Harness demo section; image-size header prefill fix in example code; citation reformatted.</td>
+</tr>
+<tr>
+<td>A140</td>
+<td>2026-12-02</td>
+<td>openai</td>
+<td>OpenAI Daybreak: Trusted Access for Cyber — Overview<br>https://help.openai.com/en/articles/20001258-openai-daybreak-trusted-access-for-cyber-overview</td>
+<td>major (safety)<br>v1335→v1399</td>
+<td>Daybreak page restructured: now a ‘cybersecurity product suite’ with Codex plugin; safeguard tables merged; individual FIDO2 setup steps, API parameter values, CLI commands removed.</td>
+</tr>
+<tr>
+<td>A141</td>
+<td>2026-12-02</td>
+<td>thinking machines</td>
+<td>Inkling 2 Small Model Card<br>https://thinkingmachines.ai/model-card/inkling-2-small/</td>
+<td>minor<br>v1337→v1401</td>
+<td>Added a ‘Post-training knowledge cutoff: September 15, 2026’ field to the data section; nothing else changed.</td>
+</tr>
+<tr>
+<td>A142</td>
+<td>2026-12-02</td>
+<td>metr</td>
+<td>Assessment of AI R&amp;D acceleration at Anthropic<br>https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/</td>
+<td>minor (safety)<br>v1165→v1402</td>
+<td>Added sentence to the ‘tokens per benchmark may be too low’ caveat: Epoch’s token-intensive benchmarks like MirrorCode use over 1M output tokens/task; Update log entry dated Nov 25, 2026.</td>
+</tr>
+<tr>
+<td>A143</td>
+<td>2026-12-03</td>
+<td>nvidia</td>
+<td>Alpamayo 2 Super Model Card<br>https://huggingface.co/nvidia/Alpamayo2-Super</td>
+<td>minor<br>v314→v1405</td>
+<td>Description gained a sentence pointing to sibling model Alpamayo 2 Edge (2B VLA for in-vehicle deployment); HF model tree now lists base model nvidia/Cosmos3-Super; downloads changed.</td>
+</tr>
+<tr>
+<td>A144</td>
+<td>2026-12-03</td>
+<td>zai</td>
+<td>GLM-5.4 — Overview (Z.AI Developer Documentation)<br>https://docs.z.ai/guides/llm/glm-5.4</td>
+<td>minor<br>v1344→v1406</td>
+<td>New ‘Model API’ subsection added: model code glm-5.4, 1M-token context, image_url input blocks, recommended temperature/top_p/reasoning_effort settings.</td>
+</tr>
+<tr>
+<td>A145</td>
+<td>2026-12-04</td>
+<td>thinking machines</td>
+<td>Inkling Model Card<br>https://thinkingmachines.ai/model-card/inkling/</td>
+<td>minor<br>v41→v1423</td>
+<td>Added a ‘Post-training knowledge cutoff: April 2026’ line to the data section. No other changes.</td>
+</tr>
+<tr>
+<td>A146</td>
+<td>2026-12-04</td>
+<td>thinking machines</td>
+<td>Inkling-Small Model Card<br>https://thinkingmachines.ai/model-card/inkling-small/</td>
+<td>minor<br>v42→v1424</td>
+<td>Added a ‘Post-training knowledge cutoff: April 2026’ line to the training-data section; no other changes.</td>
+</tr>
+<tr>
+<td>A147</td>
+<td>2026-12-05</td>
+<td>thinking machines</td>
+<td>Inkling 2 Mini Model Card<br>https://thinkingmachines.ai/model-card/inkling-2-mini/</td>
+<td>minor (correction)<br>v1360→v1444</td>
+<td>Headline active parameters revised from 3.4B to 5.4B (now counting looped passes); limitations bullet reworded to match; added post-training knowledge cutoff (Sept 26, 2026); NVIDIA NIM added to deployment list.</td>
+</tr>
+<tr>
+<td>A148</td>
+<td>2026-12-05</td>
+<td>anthropic</td>
+<td>Claude Science, an AI workbench for scientists<br>https://www.anthropic.com/news/claude-science-ai-workbench</td>
+<td>major<br>v902→v1466</td>
+<td>Post rewritten with Dec 3 changelog: Claude Science moves from standalone macOS/Linux app into Claude; Ultra plan added; BioNeMo mention, Modal, and $30,000 AI for Science credits removed.</td>
 </tr>
 </tbody>
 </table>

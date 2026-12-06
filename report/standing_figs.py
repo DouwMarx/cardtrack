@@ -77,7 +77,7 @@ ax.text(-0.9, -2.4, "outage runs:", ha="right", va="center", fontsize=6.5, color
 ax.set_ylim(-3.2, max(o + s for o, s in zip(oth, saf)) + 2.5)
 ax.set_yticks(range(0, max(o + s for o, s in zip(oth, saf)) + 3, 3))
 ax.set_xticks(list(x))
-ax.set_xticklabels([w.strftime("%d %b") for w in weeks], rotation=0, fontsize=6.5)
+ax.set_xticklabels([w.strftime("%d %b") if i % 2 == 0 else "" for i, w in enumerate(weeks)], rotation=0, fontsize=6.5)
 ax.set_xlabel("detection week (Monday)")
 ax.set_ylabel("substantive edits detected")
 ax.plot([], [], marker="$1$", ls="", color=PAL["orange"], label="of which corrections (count above bar)")
@@ -103,6 +103,8 @@ CORR = [
     ("A117", "Thinking Machines Inkling 2 Small card", "Tax Agent Bench, Inkling 2 Small (%; whole 13-model row re-run)", 65.8, 38.9, False),
     ("A127", "Thinking Machines Inkling 2 Small card", "DAYJOB Healthcare, Inkling 2 Small (%)", 6.4, 11.2, False),
     ("A129", "Google Gemini 4 Neon announcement", "overreach reduction, lower bound (%)", 15, 13, False),
+    # A147 (Inkling 2 Mini, headline active parameters 3.4B -> 5.4B) is deliberately not charted: both values
+    # were already on the page (the 5.4B figure sat in a footnote), so it is a restatement, not a correction.
 ]
 CORR.sort(key=lambda t: abs(100 * (t[4] - t[3]) / t[3]), reverse=True)
 fig, ax = plt.subplots(figsize=(6.8, 3.0))
@@ -176,10 +178,21 @@ for i, slug in enumerate(page_order):
         big = r["category"] == "content_major"
         ax.scatter([x], [i], s=46 if big else 18, color=col, marker="o" if big else "o",
                    edgecolor=INK if "model_scope_change" in r["flags"] else "none", linewidths=0.9, zorder=3)
+# Row labels use the names the report text uses for the pages it discusses most.
+SHORT = {
+    "anthropic-claude-opus-access-policy": "CVP help-centre article",
+    "anthropic-claude-opus-5-5-access-policy": "CVP news post",
+    "anthropic-claude-mythos-5-1-access-policy": "Claude Mythos page",
+    "openai-gpt-5-6-sol-access-policy": "Daybreak page",
+    "google-deepmind-gemini-4-argon-access-policy-2": "Fairwind Program",
+    "anthropic-claude-access-policy": "Claude Science post",
+    "anthropic-claude-fable-5-2-access-policy": "Fable 5.2 announcement",
+    "google-deepmind-gemini-4-neon-access-policy": "Gemini 4 Neon post",
+}
 labels = []
 for slug in page_order:
-    t = pages[slug][0]["title"]
-    labels.append(pages[slug][0]["publisher"].replace("_", " ") + ": " + (t if len(t) <= 44 else t[:42].rstrip() + "…"))
+    t = SHORT.get(slug, pages[slug][0]["title"])
+    labels.append(pages[slug][0]["publisher"].replace("_", " ") + ": " + (t if len(t) <= 40 else t[:38].rstrip() + "…"))
 ax.set_yticks(range(len(page_order)))
 ax.set_yticklabels(labels, fontsize=6.5)
 ax.invert_yaxis()
@@ -190,7 +203,10 @@ ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
 ax.set_xlabel("detection date, 2026")
 ax.grid(axis="y", visible=False)
 from matplotlib.lines import Line2D  # noqa: E402
-ax.legend(handles=[Line2D([], [], ls="", marker="o", ms=7, color=GREY, label="major edit"),
+ax.legend(handles=[Line2D([], [], ls="", marker="o", ms=6, color=PUB_COL["anthropic"], label="Anthropic"),
+                   Line2D([], [], ls="", marker="o", ms=6, color=PUB_COL["openai"], label="OpenAI"),
+                   Line2D([], [], ls="", marker="o", ms=6, color=PUB_COL["google_deepmind"], label="Google DeepMind"),
+                   Line2D([], [], ls="", marker="o", ms=7, color=GREY, label="major edit"),
                    Line2D([], [], ls="", marker="o", ms=4.5, color=GREY, label="minor edit"),
                    Line2D([], [], ls="", marker="o", ms=7, color="none", markeredgecolor=INK, label="model coverage changed")],
           loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3, handlelength=1.2)

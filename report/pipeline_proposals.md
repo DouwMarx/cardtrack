@@ -485,3 +485,52 @@ the day at the same request count; in the reverse order it mints furniture faste
   11.2, no note) and A129 (Gemini 4 Neon overreach lower bound 15 to 13, date stamp only). `out/scratch/rawcheck_1129.py`
   is this run's raw-capture check. The edition title no longer lists the GPT-5.5 protein-binding correction (it is
   lead item 4); the word cap forced the cut.
+
+## 16. Additions from 2026-12-06 (standing report, snapshot 2026-12-05T06:25Z)
+
+- **Drift annotation wrong on the only pair that carried it this week.** openai-gpt-5-6-sol-access-policy v1335 to
+  v1399 was annotated "Extractor drift: 2 line(s) missing from the extracted text are still present in the raw
+  capture; not a publisher deletion". `out/scratch/rawcheck_1206.py`: 49 of the 62 deleted lines longer than 25
+  characters are absent from the new raw HTML by the lenient fragment test (61 by a strict whole-line test), "FIDO2" no longer occurs anywhere on the page, and the `<title>` changed
+  from "Trusted Access for Cyber overview" to "Trusted Access". Eleventh substantive publisher pair with the note (75 pairs ever
+  carried it; the twelfth, anthropic-claude-opus-4-6-other-6 v888, is overridden to extraction noise; A140 in the report), the third time on this page. Same proposal as sections 7 to 15: emit the note only
+  when the dropped lines are the whole diff and every dropped line is in the new raw.
+- **Hugging Face "Run this model with HF Jobs" block.** 40 of this week's 70 Hugging Face pairs show a new
+  11-line block ("Run this model with HF Jobs ... Fine-tune on my dataset ... Quantize for lower memory use") plus
+  "- Inference / - HuggingChat" menu lines; all 40 were furniture, and 64 of the week's 84 pairs were furniture overall.
+  friction.jsonl noted the same on 2026-11-30 and 2026-12-05. Proposal: add the block to the fingerprint ignore
+  patterns (anchor on "Run this model with HF Jobs" through the last "Run `hf jobs --help` first" line) before the
+  rest of the Hugging Face corpus rolls over; at the 15% rotation the remaining ~40 cards will mint a version each
+  over the next week.
+- **Same-article slug renames are marked `moved`.** help.openai.com renamed the Daybreak article's slug with its title
+  (article id 20001258 unchanged) and the monitor set status `moved` on 2026-12-01, as it did for the
+  support.claude.com CVP article on 2026-10-07. analyze.py already treats both as slug renames (`n_slug_rename_moves`
+  = 2) so the pairs count as publisher edits, but the document rows now say `moved` for live pages and the heatmap
+  paints them purple. Proposal: when the redirect target differs only in the slug after a numeric article id, update
+  canonical_url in place and keep the status `active`.
+- **x.ai became spacexsi.com.** x.ai/news/biosafety-at-the-frontier permanently redirects to
+  spacexsi.com/news/biosafety-at-the-frontier (first seen 2026-12-01; marked moved); the three Grok model-card PDFs
+  still answer at media.x.ai. The curation agent recorded HTML editions of the Grok 4.5, 4.6 and 4.7 cards at
+  spacexsi.com/safety/model-cards/ as `web_version` related URLs. config/sources.yaml still lists x.ai/news and
+  x.ai/safety as the xai indexes; both should be checked for redirects and spacexsi.com/safety added, otherwise new
+  Grok cards will arrive by web search only.
+- **Rate limiting moved from content re-checks to link probes.** Hugging Face answered HTTP 429 to 0 of 114
+  content re-checks since 28 November but to 30 of 757 link probes (the Range GET); 1 of 109 cards had no successful
+  content fetch in the 14 days before the snapshot (8 of 108 last week). The Phase A agent escalated Hy4, Hy4-flash
+  and two ERNIE cards as blocked on 429 streaks of up to 6 while its own fetch got HTTP 200 each day. The Retry-After
+  proposal (sections 12 and 13) stands; the escalation rule should also require the content re-check to fail.
+- **Two OpenAI access-policy posts and MedGemma 2 reached the corpus by web search only** (friction 2026-12-04): the
+  AWS re:Invent partnership post (GPT-6 Cyber on Bedrock), "Daybreak models are now available on AWS" (published
+  2026-08-11, found 2026-12-04) and the MedGemma 2 card on developers.google.com, none of them on a watched index.
+  Proposal: add openai.com/index (full listing, not the top of page) and developers.google.com/health-ai-developer-
+  foundations to the index set.
+- **Extraction now captures the Fable 5.1 testimonial carousel.** anthropic-claude-fable-5-1-access-policy v676 to
+  v1463 adds 22 quote lines that the earlier extraction rendered as "1 of 22"; both raw captures contain the quotes
+  (`rawcheck_1206.py`), so the sub-agent's `extraction_noise` label is right. The same carousel exists on the Fable 5.2
+  page; expect one more such pair.
+- **openai.com answered every probe for 15 runs (21 November to 5 December)**: 1,089 of 1,089 link probes and 153
+  of 153 content re-checks. Still no per-fetch client or exit-address record (sections 7 and 12).
+- **Batch packing** was even this week: 84 pairs in 9 batches sized 6, 9, 9, 10, 9, 11, 11, 9, 10.
+- **Report-runner note.** `standing_figs.py` corrections list gained A147 (Inkling 2 Mini headline active parameters
+  3.4B to 5.4B, footnote value promoted, no note) and `fig_timeline` now labels every second week. The lead gained item
+  7 (Claude Science data-locality wording, dated changelog) and the Daybreak rewrite joined item 2 and the cyber table.
