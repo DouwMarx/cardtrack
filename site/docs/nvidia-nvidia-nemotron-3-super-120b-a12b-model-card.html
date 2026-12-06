@@ -45,10 +45,10 @@
     <dt>First seen</dt>
     <dd>2026-08-09T20:32:42Z</dd>
     <dt>Versions</dt>
-    <dd>12</dd>
+    <dd>13</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-nvidia-nemotron-3-super-120b-a12b-model-card&amp;body=Document%3A%20nvidia-nvidia-nemotron-3-super-120b-a12b-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16%0AFingerprint%3A%2084639368dd7534c9ac04cd4e69282b586aa7cc9b138a37a7473ec8e2328fd846%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-nvidia-nemotron-3-super-120b-a12b-model-card&amp;body=Document%3A%20nvidia-nvidia-nemotron-3-super-120b-a12b-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16%0AFingerprint%3A%20c7b00b7b8028c36e4a965650428af27ce5c2240c59b2f1d0227158628e2b999d%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -56,6 +56,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-06T06:22:30Z</td>
+          <td>text/html</td>
+          <td>537,281</td>
+          <td><code title="c7b00b7b8028c36e4a965650428af27ce5c2240c59b2f1d0227158628e2b999d">c7b00b7b8028c36e</code></td>
+<td><a href="https://data.systemcards.org/raw/f07e97b7571d49c4102530cd9f307f351524016512da0a55e99ee62b325d9e71.html" rel="nofollow" title="archived copy, sha256 f07e97b7571d49c4102530cd9f307f351524016512da0a55e99ee62b325d9e71">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-29T06:17:27Z</td>
           <td>text/html</td>
@@ -150,7 +157,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 15 changelog entries
+    <summary>Show 16 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -284,6 +291,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16" rel="noopener nofollow">https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-06T06:22:30Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-06T06:20Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16" rel="noopener nofollow">https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -293,7 +308,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16 on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16 on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16 with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -962,9 +988,9 @@ Citation
   note   = {White Paper}
 }
 - Downloads last month
-- 609,484
+- 655,350
 Model tree for nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
-Spaces using nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16 11
+Spaces using nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16 12
 Collection including nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
 Papers for nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
 NVIDIA Nemotron 3: Efficient and Open Intelligence
@@ -976,15 +1002,15 @@ Evaluation results
 - Idavidrein/gpqa · Diamond leaderboard
 - default View evaluation results79.23
 - With tools View evaluation results82.7 *
-- MathArena/aime_2026 · MathArena Aime 2026 View evaluation results  source  leaderboard   90
 - SWE-bench/SWE-bench_Verified · Swe Bench Resolved leaderboard
 - OpenHands harness View evaluation results60.47 *
 - OpenCode harness View evaluation results59.2 *
-- Codex harness View evaluation results53.73 *</pre>
+- Codex harness View evaluation results53.73 *
+- TIGER-Lab/MMLU-Pro · Mmlu Pro View evaluation results    leaderboard   83.73</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-05T06:25:01Z</p></footer>
+<footer><p>Data updated 2026-12-06T06:25:03Z</p></footer>
 </body>
 </html>
