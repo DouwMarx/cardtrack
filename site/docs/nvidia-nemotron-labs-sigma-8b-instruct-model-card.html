@@ -49,12 +49,12 @@
     <dt>First seen</dt>
     <dd>2026-11-17T06:25:17Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
     <dt>Notes</dt>
     <dd>Family row; sibling cards at nvidia/Nemotron-Labs-Sigma-{3B,8B}[-instruct]. Distill variants (nfe2/4/8/16, distill-spec) deliberately not catalogued.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-nemotron-labs-sigma-8b-instruct-model-card&amp;body=Document%3A%20nvidia-nemotron-labs-sigma-8b-instruct-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct%0AFingerprint%3A%2099baaea47a01478b1c836ddca813f64246050e3679019696ab44d1390ebad314%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-nemotron-labs-sigma-8b-instruct-model-card&amp;body=Document%3A%20nvidia-nemotron-labs-sigma-8b-instruct-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct%0AFingerprint%3A%203ad9bf5d1b6735ee09db972992058bab2c2c8ccfde93858d63d24e08468f0016%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -62,6 +62,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-07T06:22:37Z</td>
+          <td>text/html</td>
+          <td>319,626</td>
+          <td><code title="3ad9bf5d1b6735ee09db972992058bab2c2c8ccfde93858d63d24e08468f0016">3ad9bf5d1b6735ee</code></td>
+<td><a href="https://data.systemcards.org/raw/5b0ef01eaee0c577a540510cbb1450aefe1cd2664887eaffdf00aa8a29747463.html" rel="nofollow" title="archived copy, sha256 5b0ef01eaee0c577a540510cbb1450aefe1cd2664887eaffdf00aa8a29747463">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-17T06:25:17Z</td>
           <td>text/html</td>
@@ -78,7 +85,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -99,6 +106,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct" rel="noopener nofollow">https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct</a> · <a href="https://arxiv.org/abs/2610.02665" rel="noopener nofollow">https://arxiv.org/abs/2610.02665</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-07T06:22:37Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-07T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct" rel="noopener nofollow">https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -108,7 +123,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use nvidia/Nemotron-Labs-Sigma-8B-instruct with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run nvidia/Nemotron-Labs-Sigma-8B-instruct on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use nvidia/Nemotron-Labs-Sigma-8B-instruct with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use nvidia/Nemotron-Labs-Sigma-8B-instruct with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -313,11 +339,11 @@ Citations
   url         = {https://arxiv.org/abs/2610.02665}
 }
 - Downloads last month
-- 22</pre>
+- 2,188</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-06T06:25:03Z</p></footer>
+<footer><p>Data updated 2026-12-07T06:27:02Z</p></footer>
 </body>
 </html>

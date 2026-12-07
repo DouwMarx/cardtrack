@@ -45,10 +45,10 @@
     <dt>First seen</dt>
     <dd>2026-08-09T20:47:48Z</dd>
     <dt>Versions</dt>
-    <dd>9</dd>
+    <dd>10</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20tencent-hunyuan-hy3-preview-model-card&amp;body=Document%3A%20tencent-hunyuan-hy3-preview-model-card%0AURL%3A%20https%3A//huggingface.co/tencent/Hy3-preview%0AFingerprint%3A%203e92d29ff538259e594df87ab052ee40f6c4be38fc6365b44c2c166c28a952ef%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20tencent-hunyuan-hy3-preview-model-card&amp;body=Document%3A%20tencent-hunyuan-hy3-preview-model-card%0AURL%3A%20https%3A//huggingface.co/tencent/Hy3-preview%0AFingerprint%3A%2054ff39c1b20736187c988282d515399878c8e20baaeb02b8f505af56d5ff7b42%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -56,6 +56,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-07T06:22:34Z</td>
+          <td>text/html</td>
+          <td>333,434</td>
+          <td><code title="54ff39c1b20736187c988282d515399878c8e20baaeb02b8f505af56d5ff7b42">54ff39c1b2073618</code></td>
+<td><a href="https://data.systemcards.org/raw/c500c77ba333168615916693b6f43f1e83db8ecd298fe8e39fcca9d4eff279a7.html" rel="nofollow" title="archived copy, sha256 c500c77ba333168615916693b6f43f1e83db8ecd298fe8e39fcca9d4eff279a7">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-24T06:22:49Z</td>
           <td>text/html</td>
@@ -130,7 +137,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 13 changelog entries
+    <summary>Show 14 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -245,6 +252,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/tencent/Hy3-preview" rel="noopener nofollow">https://huggingface.co/tencent/Hy3-preview</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-07T06:22:34Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-07T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/tencent/Hy3-preview" rel="noopener nofollow">https://huggingface.co/tencent/Hy3-preview</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -254,7 +269,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/tencent/Hy3-preview" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use tencent/Hy3-preview with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run tencent/Hy3-preview on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/tencent/Hy3-preview. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/tencent/Hy3-preview on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/tencent/Hy3-preview. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/tencent/Hy3-preview. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use tencent/Hy3-preview with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use tencent/Hy3-preview with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -474,19 +500,19 @@ If you would like to leave a message for our R&amp;D and product teams, welcome 
 📧 hunyuan_opensource@tencent.com
 Hy3 preview is developed by the Tencent Hy Team.
 - Downloads last month
-- 114,454
+- 150,649
 Model tree for tencent/Hy3-preview
-Spaces using tencent/Hy3-preview 16
+Spaces using tencent/Hy3-preview 15
 Collection including tencent/Hy3-preview
 Evaluation results
 - Idavidrein/gpqa · Diamond View evaluation results    leaderboard   87.2
-- cais/hle · Hle View evaluation results      30 *
 - SWE-bench/SWE-bench_Verified · Swe Bench Resolved View evaluation results    leaderboard   74.4
+- cais/hle · Hle View evaluation results      30 *
 - harborframework/terminal-bench-2.0 · Terminalbench 2 View evaluation results    leaderboard   54.4</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-06T06:25:03Z</p></footer>
+<footer><p>Data updated 2026-12-07T06:27:02Z</p></footer>
 </body>
 </html>

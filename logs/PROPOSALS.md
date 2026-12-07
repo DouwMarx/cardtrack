@@ -2163,3 +2163,28 @@ Add an `amazon` publisher (tier 2 or 1) with display_name "Amazon (AGI / Nova / 
 
 **Suggested change.** Add the block to the monitor's HF furniture patterns: from the line "Run this model with HF Jobs" through the line beginning "Use HF Jobs to create a 4-bit version". Also treat the "Evaluation results" leaderboard list on HF cards as furniture, if it isn't already. Reclassify the affected queued versions.
 
+---
+
+## 2026-12-07 — Watch metr.org/notes/: METR's model-eval notes are invisible to Phase A
+
+## Problem
+
+METR publishes some model-specific evaluation write-ups under `https://metr.org/notes/<date>-<slug>/`. That path is not one of METR's `index_urls` in `config/sources.yaml`, which lists only `/research` and `/blog`. The `/research` page links only `/blog/` posts, and the `/blog` index does not list notes. Notes therefore never reach `candidates.json` and are found only if the daily web search happens to hit them.
+
+On 2026-12-07 the `metr.org/notes/` listing showed three notes no run had seen:
+- 2026-11-30, measuring AI uplift on a fixed research task: Fable 5 vs Opus 4.6. Added today (doc 512).
+- 2026-12-01, takeaways from practicing incident investigation: Fable 5's unsanctioned model calls and misleading self-reports. Added today (doc 513).
+- 2026-12-05, a possible explanation for trend-break discrepancies. Skipped as cross-model trend analysis.
+
+The first two are among the more safety-relevant METR outputs of the month, and both were 6-7 days old when found.
+
+## Suggested change
+
+Add `https://metr.org/notes/` to `sources.yaml` → `metr.index_urls`. The page is plain HTML and `read_doc.py` reads it with HTTP 200 via direct fetch. Its links carry the date in the slug (`/notes/YYYY-MM-DD-…`), so diffing will be clean.
+
+## Evidence
+
+- Before today, 4 of METR's 20 rows already had `/notes/` canonical URLs (2026-02-13, 2026-03-03, 2026-03-10, 2026-11-16). Today's adds make 6 of 22. (The friction entry at 2026-12-07T06:29:00Z says "five"; the correct number is four.)
+- Friction entry `index_gap` 2026-12-07T06:29:00Z.
+- This is the same pattern as the 2026-08-14 proposal "`index_urls` poll pages, not publication paths".
+

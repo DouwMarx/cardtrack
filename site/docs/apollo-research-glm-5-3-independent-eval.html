@@ -48,10 +48,10 @@
     <dt>First seen</dt>
     <dd>2026-10-16T06:20:32Z</dd>
     <dt>Versions</dt>
-    <dd>3</dd>
+    <dd>4</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20apollo-research-glm-5-3-independent-eval&amp;body=Document%3A%20apollo-research-glm-5-3-independent-eval%0AURL%3A%20https%3A//www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3%0AFingerprint%3A%2036ad93fbfed78c57e5e3df589296f0ed8ca9f1ab05f79005ce5ec77af77f6c12%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20apollo-research-glm-5-3-independent-eval&amp;body=Document%3A%20apollo-research-glm-5-3-independent-eval%0AURL%3A%20https%3A//www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3%0AFingerprint%3A%20108fa50d6d953ffa7526a54ba0a460f4b4887c207909c3eb74d9390433e7596d%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -59,6 +59,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-07T06:22:45Z</td>
+          <td>text/html</td>
+          <td>239,601</td>
+          <td><code title="108fa50d6d953ffa7526a54ba0a460f4b4887c207909c3eb74d9390433e7596d">108fa50d6d953ffa</code></td>
+<td><a href="https://data.systemcards.org/raw/03438e8eea195b6f3dffd90ab43da1e78e78ae782389468f0e31b083f05686e1.html" rel="nofollow" title="archived copy, sha256 03438e8eea195b6f3dffd90ab43da1e78e78ae782389468f0e31b083f05686e1">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-24T06:23:08Z</td>
           <td>text/html</td>
@@ -89,7 +96,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 3 changelog entries
+    <summary>Show 4 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -122,6 +129,14 @@
         <span class="ts">2026-11-24T06:23:08Z</span>
         <strong>new_version</strong>
         <span class="run">run 2026-11-24T06:20Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3" rel="noopener nofollow">https://www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-07T06:22:45Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-07T06:18Z-local · monitor · lead: monitor</span>
           <div class="just">Content fingerprint changed on scheduled re-fetch</div>
           <div class="evidence">Evidence:
 <a href="https://www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3" rel="noopener nofollow">https://www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3</a>          </div>
@@ -218,12 +233,12 @@ Acknowledgments
 Many thanks to Alexander Meinke, Bronson Schoen, Charlotte Stix, Alex Lloyd, Theodore Ehrenborg, Marius Hobbhahn, Dylan Bowman, Mia Hopman, Joschka Braun, Scott Steinhardt, Teun van der Weij, and Katie Rimey for their feedback and suggestions.
 Citation
 @misc{apollo2026updateawarereasoning,
-title = {{GLM-5.3 Sometimes Considers How Train-Time Actions Shape Future Behavior}},
-author = {H{\o}jmark, Axel and Newman, Ezra},
-year = {2026},
-month = oct,
-howpublished = {Apollo Research Blog},
-url = https://www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3
+  title        = {{GLM-5.3 Sometimes Considers How Train-Time Actions Shape Future Behavior}},
+  author       = {H{\o}jmark, Axel and Newman, Ezra},
+  year         = {2026},
+  month        = oct,
+  howpublished = {Apollo Research Blog},
+  url          = https://www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3
 }
 Appendix: How often does update-aware reasoning happen?
 Using model graders, we estimate that the model verbalizes this reasoning in about 1 to 2 of every 1,000 rollouts. It is unclear whether the model graders we used detect all instances of update-aware reasoning, so this rate is likely an underestimate. The reasoning we have observed is also only a few sentences long, in transcripts that run from thousands to over a hundred thousand tokens. It is currently unclear how much the model&#39;s actions are conditioned on this reasoning, as compared to other motivations.
@@ -247,6 +262,14 @@ Share this article
 Copy as Markdown
 oUR FINDINGS
 More papers
+03 December 2026
+Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition
+Why do some model traits become more common during RL training, and which training pressures drive these changes? Identifying the training pressures that make misaligned traits more common is crucial to develop principled interventions that address the root cause.
+Papers &amp; Reports
+03 December 2026
+Toward a science of RL Dynamics
+In this blog post, we argue for a science of RL dynamics as a crucial pillar in AI safety to enable principled mitigations that remain robust for future RL training.
+Papers &amp; Reports
 21 July 2026
 Measuring Reward-Seeking via Contrastive Belief Updates
 Visible forms of misbehavior are dropping in frontier models. Does that mean the models are becoming aligned, or are they just getting better at doing whatever they believe their grader rewards? Our paper finds that production reinforcement learning increases reward-seeking.
@@ -254,15 +277,11 @@ Science of Scheming
 05 July 2026
 We need 3rd party Training-Run Assessments
 Training-Run Assessments conducted by a 3rd party should become a standard part of frontier AI safety.
-Science of Scheming
-17 September 2025
-Stress Testing Deliberative Alignment for Anti-Scheming Training
-We partnered with OpenAI to assess frontier language models for early signs of scheming — covertly pursuing misaligned goals — in controlled stress-tests (non-typical environments), and studied a training method that can significantly reduce (but not eliminate) these behaviors. Our results are complicated by models’ increasing ability to recognize our evaluation environments as tests of their alignment.
 Science of Scheming</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-06T06:25:03Z</p></footer>
+<footer><p>Data updated 2026-12-07T06:27:02Z</p></footer>
 </body>
 </html>

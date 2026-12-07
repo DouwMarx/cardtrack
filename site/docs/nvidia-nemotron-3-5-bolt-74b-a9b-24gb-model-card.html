@@ -50,10 +50,10 @@
     <dt>First seen</dt>
     <dd>2026-10-16T06:22:22Z</dd>
     <dt>Versions</dt>
-    <dd>2</dd>
+    <dd>3</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-nemotron-3-5-bolt-74b-a9b-24gb-model-card&amp;body=Document%3A%20nvidia-nemotron-3-5-bolt-74b-a9b-24gb-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB%0AFingerprint%3A%206ea2b8174899e9ac4b3add00d8e6a25b3e90e45007cab6421104b7e0d4f3c1eb%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-nemotron-3-5-bolt-74b-a9b-24gb-model-card&amp;body=Document%3A%20nvidia-nemotron-3-5-bolt-74b-a9b-24gb-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB%0AFingerprint%3A%20ebb5d8dbb32743e8fe5fe05b7edb093c2ffcb30e0f209c70282a622783afe2c0%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -61,6 +61,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-07T06:22:49Z</td>
+          <td>text/html</td>
+          <td>498,370</td>
+          <td><code title="ebb5d8dbb32743e8fe5fe05b7edb093c2ffcb30e0f209c70282a622783afe2c0">ebb5d8dbb32743e8</code></td>
+<td><a href="https://data.systemcards.org/raw/a80015a1929e0a4113d57c9c5174eb782568d2a3059635823ed5e3cc0481f719.html" rel="nofollow" title="archived copy, sha256 a80015a1929e0a4113d57c9c5174eb782568d2a3059635823ed5e3cc0481f719">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-10-29T06:26:25Z</td>
           <td>text/html</td>
@@ -84,7 +91,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 2 changelog entries
+    <summary>Show 3 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -113,6 +120,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB" rel="noopener nofollow">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-07T06:22:49Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-07T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB" rel="noopener nofollow">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -122,7 +137,16 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Instructions to use nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -739,11 +763,11 @@ We advise against circumvention of any provided safety guardrails contained in t
 For more detailed information on ethical considerations for this model, please see the Model Card++ Bias, Explainability, Safety &amp; Security, and Privacy Subcards.
 Please report model quality, risk, security vulnerabilities or NVIDIA AI Concerns here.
 - Downloads last month
-- 11,715</pre>
+- 69,169</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-06T06:25:03Z</p></footer>
+<footer><p>Data updated 2026-12-07T06:27:02Z</p></footer>
 </body>
 </html>

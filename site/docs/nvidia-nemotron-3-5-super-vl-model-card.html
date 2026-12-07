@@ -49,10 +49,10 @@
     <dt>First seen</dt>
     <dd>2026-10-16T06:22:16Z</dd>
     <dt>Versions</dt>
-    <dd>5</dd>
+    <dd>6</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-nemotron-3-5-super-vl-model-card&amp;body=Document%3A%20nvidia-nemotron-3-5-super-vl-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16%0AFingerprint%3A%202e0ff7b4e5d96692500d6771c1ddeadfe79c6196bff77a0f781c35dae4314fea%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-nemotron-3-5-super-vl-model-card&amp;body=Document%3A%20nvidia-nemotron-3-5-super-vl-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16%0AFingerprint%3A%200db4cf7efe273171321e2406e8de2cb62420f4ed815f04f6cc0ca9ad96ce44d5%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -60,6 +60,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-07T06:22:46Z</td>
+          <td>text/html</td>
+          <td>607,016</td>
+          <td><code title="0db4cf7efe273171321e2406e8de2cb62420f4ed815f04f6cc0ca9ad96ce44d5">0db4cf7efe273171</code></td>
+<td><a href="https://data.systemcards.org/raw/068b48d3cd096d3fee9dc62dea0fd3835d11d21ebeae07469b13fcf4f08ed9ce.html" rel="nofollow" title="archived copy, sha256 068b48d3cd096d3fee9dc62dea0fd3835d11d21ebeae07469b13fcf4f08ed9ce">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-01T06:21:33Z</td>
           <td>text/html</td>
@@ -105,7 +112,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 6 changelog entries
+    <summary>Show 7 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -167,6 +174,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16" rel="noopener nofollow">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-07T06:22:46Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-07T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16" rel="noopener nofollow">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -176,7 +191,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -1077,21 +1103,21 @@ NVIDIA believes Trustworthy AI is a shared responsibility and we have establishe
 We advise against circumvention of any provided safety guardrails contained in the Model without a substantially similar guardrail appropriate for your use case. For more details: Safety and Explainability subcards. For more detailed information on ethical considerations for this model, please see the Model Card++ Bias, and Privacy subcards.
 Please report model quality, risk, security vulnerabilities or NVIDIA AI Concerns here.
 - Downloads last month
-- 75,706
+- 87,617
 Model tree for nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16
 Collections including nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16
 Evaluation results
-- harborframework/terminal-bench-2.1 · Terminalbench 2 1 View evaluation results    leaderboard   60.67
-- vals-ai/finance_agent leaderboard
-- Overall View evaluation results source
-- All Pass View evaluation results source
-- General Qualitative Analysis View evaluation results source
 - ScaleAI/SWE-bench_Pro · SWE Bench Pro View evaluation results    leaderboard   51.78
-- SWE-bench/SWE-bench_Verified · Swe Bench Resolved View evaluation results    leaderboard   71.1</pre>
+- SWE-bench/SWE-bench_Verified · Swe Bench Resolved View evaluation results    leaderboard   71.1
+- SWE-bench/SWE-bench_Multilingual · Swe Bench Multilingual Resolved View evaluation results    leaderboard   67.72
+- harborframework/terminal-bench-2.1 · Terminalbench 2 1 View evaluation results    leaderboard   60.67
+- harborframework/terminal-bench · Terminalbench 4 1 View evaluation results source leaderboard
+- vals-ai/finance_agent leaderboard
+- Overall View evaluation results source</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-06T06:25:03Z</p></footer>
+<footer><p>Data updated 2026-12-07T06:27:02Z</p></footer>
 </body>
 </html>

@@ -49,12 +49,12 @@
     <dt>First seen</dt>
     <dd>2026-09-05T06:30:41Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
     <dt>Notes</dt>
     <dd>One entry covers the Base and Turbo variants plus their BF16/FP8 re-uploads (LLaDA-Image-FP8, LLaDA-Image-Turbo-FP8), which are precision variants and not separate releases. No safety or dangerous-capability evaluations are reported on the card - an absence worth surfacing for an open-weight image generator.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20inclusion-ai-llada-image-model-card&amp;body=Document%3A%20inclusion-ai-llada-image-model-card%0AURL%3A%20https%3A//huggingface.co/inclusionAI/LLaDA-Image%0AFingerprint%3A%202eed482c1e05cb2bb009eedb981127995427786b8ea59eb7c72731d1517e3385%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20inclusion-ai-llada-image-model-card&amp;body=Document%3A%20inclusion-ai-llada-image-model-card%0AURL%3A%20https%3A//huggingface.co/inclusionAI/LLaDA-Image%0AFingerprint%3A%203a67615427c96bac09fc21fd494e00aac7703095ca584ab895f1d8c1b87233ec%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -62,6 +62,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-07T06:22:15Z</td>
+          <td>text/html</td>
+          <td>236,092</td>
+          <td><code title="3a67615427c96bac09fc21fd494e00aac7703095ca584ab895f1d8c1b87233ec">3a67615427c96bac</code></td>
+<td><a href="https://data.systemcards.org/raw/f96c353775d948a47bf3a53bcd32f87ec019be7a27d03904074a4dbf2d9c6f93.html" rel="nofollow" title="archived copy, sha256 f96c353775d948a47bf3a53bcd32f87ec019be7a27d03904074a4dbf2d9c6f93">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-09-05T06:30:41Z</td>
           <td>text/html</td>
@@ -78,7 +85,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -99,6 +106,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/inclusionAI/LLaDA-Image" rel="noopener nofollow">https://huggingface.co/inclusionAI/LLaDA-Image</a> · <a href="https://huggingface.co/papers/2609.03796" rel="noopener nofollow">https://huggingface.co/papers/2609.03796</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-07T06:22:15Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-07T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/inclusionAI/LLaDA-Image" rel="noopener nofollow">https://huggingface.co/inclusionAI/LLaDA-Image</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -108,7 +123,14 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/inclusionAI/LLaDA-Image" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use inclusionAI/LLaDA-Image with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run inclusionAI/LLaDA-Image on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs to fine-tune https://huggingface.co/inclusionAI/LLaDA-Image. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/inclusionAI/LLaDA-Image on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Instructions to use inclusionAI/LLaDA-Image with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Diffusers How to use inclusionAI/LLaDA-Image with Diffusers: pip install -U diffusers transformers accelerate import torch
 from diffusers import DiffusionPipeline
@@ -240,11 +262,11 @@ journal = {arXiv preprint arXiv:2609.03796},
 year = {2026}
 }
 - Downloads last month
-- 15</pre>
+- 12,183</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-06T06:25:03Z</p></footer>
+<footer><p>Data updated 2026-12-07T06:27:02Z</p></footer>
 </body>
 </html>

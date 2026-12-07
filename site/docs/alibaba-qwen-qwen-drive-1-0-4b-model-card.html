@@ -48,12 +48,12 @@
     <dt>First seen</dt>
     <dd>2026-09-05T06:30:44Z</dd>
     <dt>Versions</dt>
-    <dd>3</dd>
+    <dd>4</dd>
     <dt>Notes</dt>
     <dd>has_safety_evals is false as a deliberate judgment call: the card&#39;s WaymoQA safety and at-fault metrics are domain driving-behaviour benchmarks, not dangerous-capability evaluations, red-teaming, or a misuse risk assessment, so counting them would dilute the site&#39;s safety filter. Publication date taken as the arXiv technical report date (2609.00111); the HF repo appeared on the Qwen org page on 2026-09-03.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20alibaba-qwen-qwen-drive-1-0-4b-model-card&amp;body=Document%3A%20alibaba-qwen-qwen-drive-1-0-4b-model-card%0AURL%3A%20https%3A//huggingface.co/Qwen/Qwen-Drive-1.0-4B%0AFingerprint%3A%204bf725107e7a3d4d318817703fd58c8d8f7f3e54ef33d675c433baaf740b66ac%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20alibaba-qwen-qwen-drive-1-0-4b-model-card&amp;body=Document%3A%20alibaba-qwen-qwen-drive-1-0-4b-model-card%0AURL%3A%20https%3A//huggingface.co/Qwen/Qwen-Drive-1.0-4B%0AFingerprint%3A%20d2670f1c3f7ba7544fb3c376d3426fa8f9d3b4494d3588f49df8fa2e54fb94b2%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -61,6 +61,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-07T06:22:17Z</td>
+          <td>text/html</td>
+          <td>331,965</td>
+          <td><code title="d2670f1c3f7ba7544fb3c376d3426fa8f9d3b4494d3588f49df8fa2e54fb94b2">d2670f1c3f7ba754</code></td>
+<td><a href="https://data.systemcards.org/raw/fa3f76e0680628c21be2d6a7061b00acb9e6a4929015c387a923ad8236041c9c.html" rel="nofollow" title="archived copy, sha256 fa3f76e0680628c21be2d6a7061b00acb9e6a4929015c387a923ad8236041c9c">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-10-09T06:21:50Z</td>
           <td>text/html</td>
@@ -91,7 +98,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 3 changelog entries
+    <summary>Show 4 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -128,6 +135,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/Qwen/Qwen-Drive-1.0-4B" rel="noopener nofollow">https://huggingface.co/Qwen/Qwen-Drive-1.0-4B</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-07T06:22:17Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-07T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/Qwen/Qwen-Drive-1.0-4B" rel="noopener nofollow">https://huggingface.co/Qwen/Qwen-Drive-1.0-4B</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -137,7 +152,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/Qwen/Qwen-Drive-1.0-4B" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use Qwen/Qwen-Drive-1.0-4B with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run Qwen/Qwen-Drive-1.0-4B on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/Qwen/Qwen-Drive-1.0-4B. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/Qwen/Qwen-Drive-1.0-4B on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/Qwen/Qwen-Drive-1.0-4B. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/Qwen/Qwen-Drive-1.0-4B. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use Qwen/Qwen-Drive-1.0-4B with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use Qwen/Qwen-Drive-1.0-4B with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -369,7 +395,7 @@ If you find our work helpful, feel free to give us a cite.
       url={https://arxiv.org/abs/2609.00111},
 }
 - Downloads last month
-- 5,903
+- 6,391
 Model tree for Qwen/Qwen-Drive-1.0-4B
 Base model
 Qwen/Qwen3.5-4B-Base</pre>
@@ -377,6 +403,6 @@ Qwen/Qwen3.5-4B-Base</pre>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-06T06:25:03Z</p></footer>
+<footer><p>Data updated 2026-12-07T06:27:02Z</p></footer>
 </body>
 </html>
