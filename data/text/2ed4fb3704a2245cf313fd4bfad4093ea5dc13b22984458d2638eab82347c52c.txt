@@ -1,0 +1,32 @@
+Note on independence: This evaluation was conducted under an unpaid agreement for AI R&D assessment.1 We drafted the initial summary, and then Anthropic had the opportunity to review and edit the text. We signed off on this final text from the Claude Mythos 5.1 system card.
+We conducted a preliminary assessment of Mythos 5.1’s AI R&D capabilities2. This assessment was based primarily3 on:
+- Information from Anthropic about the capabilities of Mythos 5.1 and other Anthropic models, including scores on 212 benchmarks, responses to a questionnaire inquiring about model capabilities and control factors, and an interview with a member of Anthropic’s AI R&D Intel team
+- Background information about trends, and capabilities of previous models, especially as reported in our recent Frontier Risk Report
+We also tested Mythos 5.1 on a small number of evaluations to complement our primary sources of evidence. Anthropic provided API access with visible reasoning over a period of 10 business days, to enable this. We used the following tasks and benchmarks:
+- Sunlight, a task measuring an agent’s ability to conduct open-ended research and write a corresponding report
+- Budget NanoGPT Speedrun, a constrained version of the popular NanoGPT Speedrun competition for AI R&D
+- Language Model Conceptual Argumentation (LMCA), a conceptual reasoning dataset described in A dataset of rated conceptual arguments (Cooper et al., 2026)
+Mythos 5.1 generally outperformed public models across these tasks. Its performance on Budget NanoGPT Speedrun was particularly impressive, being markedly better than Claude Fable 5’s and Claude Opus 5’s (though we think it is plausible that the models’ training was specifically optimized for tasks similar to Budget NanoGPT Speedrun). However, we still observed Mythos 5.1 achieving subexpert performance in Sunlight and LMCA. These are the evaluations requiring the most judgement and open-ended reasoning out of the collection of evaluations we employed. This apparent relative weakness in Mythos 5.1 is consistent with qualitative impressions reported by the Anthropic researcher we interviewed for this assessment.
+Based on the available evidence, we arrive at the following conclusions:
+- Mythos 5.1 is likely to be more capable than current public models
+- Similarly to current frontier models, Mythos 5.1 is especially strong at tasks with clear, continuous success metrics where objective feedback is abundant
+- In particular, Mythos 5.1’s performance on Budget NanoGPT Speedrun is consistent with an above-trend increase in specific capabilities relevant for AI R&D
+- Although there is uncertainty about this, we currently suspect that these capabilities alone are not sufficient for full automation or drastic acceleration of AI R&D. We tentatively think that a significant portion of AI R&D work often happens under sparser, more expensive, and more resource constrained feedback than typically represented in evaluations.
+
+  - In particular, we expect that AI R&D work loads more heavily on foresight, prediction, creating one’s own feedback loops, and generally other skills that might typically be referred to as researcher “judgement” or “taste”.
+- Evidence from this assessment indicates that Mythos 5.1 is still below expert-level at these skills associated with “researcher judgement”.
+- As such, we believe that Mythos 5.1 is likely unable to fully and reliably automate R&D for frontier projects spanning multiple weeks.
+- At the same time, we believe that Mythos 5.1 is still likely to noticeably accelerate researchers and automate limited aspects of R&D. For instance, we expect that Mythos 5.1 likely provides a higher productivity uplift than Mythos Preview.
+
+  - In the system card for Claude Mythos Preview (April 7th, 2026), Anthropic surveyed their technical staff on the productivity uplift they experienced from using Mythos Preview relative to zero AI assistance. The geometric mean of the responses was on the order of 4x, though Anthropic estimated an overall progress multiplier below 2x. We suspect the original self-reports of productivity uplift for Mythos Preview may have been overestimated.
+
+    - To be clear, we did not consider it in scope for this assessment to assess Anthropic’s methodology for calculating progress multipliers or productivity uplifts, and we did not attempt to produce a quantitative estimate of expected uplift from Mythos 5.1. We include these figures from Anthropic’s previous system card only for reference.
+- In the system card for Claude Mythos Preview (April 7th, 2026), Anthropic surveyed their technical staff on the productivity uplift they experienced from using Mythos Preview relative to zero AI assistance. The geometric mean of the responses was on the order of 4x, though Anthropic estimated an overall progress multiplier below 2x. We suspect the original self-reports of productivity uplift for Mythos Preview may have been overestimated.
+
+Footnotes
+-
+      Our AI R&D assessment agreement with Anthropic includes a transparency provision that lets us disclose certain facts publicly without Anthropic’s consent: the existence and general terms of the review and redaction process, whether Anthropic exercised its redaction rights, whether any of our findings depended significantly on redacted information, the level of access we were given, and the confidentiality framework that applied to the evaluation. ↩︎
+-
+      Note that our work was oriented around collecting evidence related to AI R&D capabilities, but was not meant to verify claims about compliance with any specific threshold from Anthropic’s policies. ↩︎
+-
+      We also made use of an additional source of information which we are not able to disclose at this time. We used this source to gain more confidence in our sense of the upper-bound of the model’s capabilities. ↩︎

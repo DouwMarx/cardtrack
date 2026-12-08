@@ -48,12 +48,12 @@
     <dt>First seen</dt>
     <dd>2026-08-19T06:27:55Z</dd>
     <dt>Versions</dt>
-    <dd>12</dd>
+    <dd>13</dd>
     <dt>Notes</dt>
     <dd>Apache-2.0. No safety section, red-teaming or risk assessment anywhere in 95 KB of card text. The Qwen3.5 generation shipped eight post-trained sizes, each with its own HF card: 397B-A17B (this row), 122B-A10B, 35B-A3B, 27B, 9B, 4B, 2B, 0.8B, plus -Base and FP8/GPTQ variants. Whether the siblings warrant their own rows or belong in this row&#39;s model_names is genuinely ambiguous under the family rule, so it is raised in logs/PROPOSALS.md (2026-08-19) for the backfill workstream rather than decided here. Blog: https://qwen.ai/blog?id=qwen3.5</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20alibaba-qwen-qwen3-5-397b-a17b-model-card&amp;body=Document%3A%20alibaba-qwen-qwen3-5-397b-a17b-model-card%0AURL%3A%20https%3A//huggingface.co/Qwen/Qwen3.5-397B-A17B%0AFingerprint%3A%20932f4f587fbe0c1287dba43c02bb2ba72f9f5721c10d2bb02d201abca71244df%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20alibaba-qwen-qwen3-5-397b-a17b-model-card&amp;body=Document%3A%20alibaba-qwen-qwen3-5-397b-a17b-model-card%0AURL%3A%20https%3A//huggingface.co/Qwen/Qwen3.5-397B-A17B%0AFingerprint%3A%20f10da7a4dcfb9e3cee52e05580e3890807ef02a32c6795bac260c7f43265cc61%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -61,6 +61,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-08T06:21:39Z</td>
+          <td>text/html</td>
+          <td>673,985</td>
+          <td><code title="f10da7a4dcfb9e3cee52e05580e3890807ef02a32c6795bac260c7f43265cc61">f10da7a4dcfb9e3c</code></td>
+<td><a href="https://data.systemcards.org/raw/f186b636fc2353e01e5257833d9dc583b7c39331382c6c41865f968967ed388e.html" rel="nofollow" title="archived copy, sha256 f186b636fc2353e01e5257833d9dc583b7c39331382c6c41865f968967ed388e">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-02T06:21:37Z</td>
           <td>text/html</td>
@@ -156,7 +163,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 15 changelog entries
+    <summary>Show 16 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -287,6 +294,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/Qwen/Qwen3.5-397B-A17B" rel="noopener nofollow">https://huggingface.co/Qwen/Qwen3.5-397B-A17B</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-08T06:21:39Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-08T06:16Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/Qwen/Qwen3.5-397B-A17B" rel="noopener nofollow">https://huggingface.co/Qwen/Qwen3.5-397B-A17B</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -296,7 +311,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/Qwen/Qwen3.5-397B-A17B" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use Qwen/Qwen3.5-397B-A17B with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run Qwen/Qwen3.5-397B-A17B on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/Qwen/Qwen3.5-397B-A17B. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/Qwen/Qwen3.5-397B-A17B on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/Qwen/Qwen3.5-397B-A17B. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/Qwen/Qwen3.5-397B-A17B. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use Qwen/Qwen3.5-397B-A17B with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use Qwen/Qwen3.5-397B-A17B with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -872,21 +898,23 @@ If you find our work helpful, feel free to give us a cite.
     url    = {https://qwen.ai/blog?id=qwen3.5}
 }
 - Downloads last month
-- 137,913
+- 140,189
 Model tree for Qwen/Qwen3.5-397B-A17B
 Spaces using Qwen/Qwen3.5-397B-A17B 100
 Collection including Qwen/Qwen3.5-397B-A17B
 Evaluation results
 - Idavidrein/gpqa · Diamond View evaluation results    leaderboard   88.4
-- Delores-Lin/MDPBench leaderboard
-- Overall View evaluation resultssource
-- Digital View evaluation resultssource
-- Photographed View evaluation resultssource
-- allenai/IFBench_test · Prompt Level Loose View evaluation results    leaderboard   76.5</pre>
+- SWE-bench/SWE-bench_Verified · Swe Bench Resolved View evaluation results    leaderboard   76.4
+- allenai/IFBench_test · Prompt Level Loose View evaluation results    leaderboard   76.5
+- SWE-bench/SWE-bench_Multilingual · Swe Bench Multilingual Resolved View evaluation results    leaderboard   69.3
+- MME-Benchmarks/Video-MME-v2 · Video Mme V2 leaderboard
+- 512 frames View evaluation resultssource
+- 64 frames View evaluation resultssource
+- mercor/apex-agents · Apex Agents View evaluation results  source leaderboard13.6 *</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-07T06:27:02Z</p></footer>
+<footer><p>Data updated 2026-12-08T06:24:28Z</p></footer>
 </body>
 </html>

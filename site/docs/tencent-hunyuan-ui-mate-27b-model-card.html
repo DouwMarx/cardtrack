@@ -48,12 +48,12 @@
     <dt>First seen</dt>
     <dd>2026-08-18T07:29:52Z</dd>
     <dt>Versions</dt>
-    <dd>3</dd>
+    <dd>4</dd>
     <dt>Notes</dt>
     <dd>Family release: UI-Mate-9B is the same card content at https://huggingface.co/tencent/UI-Mate-9B (created 2026-08-14T04:55Z, one entry per the size-variant rule). Repo createdAt 2026-08-14T04:55:07Z, lastModified 2026-08-17T00:19Z per the HF API.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20tencent-hunyuan-ui-mate-27b-model-card&amp;body=Document%3A%20tencent-hunyuan-ui-mate-27b-model-card%0AURL%3A%20https%3A//huggingface.co/tencent/UI-Mate-27B%0AFingerprint%3A%20aa1890a5806dbe47e34556aa89f8dfcd93a926d365f7b5ba63d3eb3d45d96eb4%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20tencent-hunyuan-ui-mate-27b-model-card&amp;body=Document%3A%20tencent-hunyuan-ui-mate-27b-model-card%0AURL%3A%20https%3A//huggingface.co/tencent/UI-Mate-27B%0AFingerprint%3A%2009ee6a6ad52002918bf30e78c202502d7bafb8a218e03d07f30c54d01f92ec9e%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -61,6 +61,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-08T06:21:35Z</td>
+          <td>text/html</td>
+          <td>258,747</td>
+          <td><code title="09ee6a6ad52002918bf30e78c202502d7bafb8a218e03d07f30c54d01f92ec9e">09ee6a6ad5200291</code></td>
+<td><a href="https://data.systemcards.org/raw/f23f51ee8770e09a5396bc71f05879462b62d0a4408e9c77adc32c767ed507e2.html" rel="nofollow" title="archived copy, sha256 f23f51ee8770e09a5396bc71f05879462b62d0a4408e9c77adc32c767ed507e2">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-10-11T06:18:35Z</td>
           <td>text/html</td>
@@ -92,7 +99,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 6 changelog entries
+    <summary>Show 7 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -151,6 +158,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/tencent/UI-Mate-27B" rel="noopener nofollow">https://huggingface.co/tencent/UI-Mate-27B</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-08T06:21:35Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-08T06:16Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/tencent/UI-Mate-27B" rel="noopener nofollow">https://huggingface.co/tencent/UI-Mate-27B</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -160,7 +175,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/tencent/UI-Mate-27B" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use tencent/UI-Mate-27B with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run tencent/UI-Mate-27B on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/tencent/UI-Mate-27B. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/tencent/UI-Mate-27B on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/tencent/UI-Mate-27B. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/tencent/UI-Mate-27B. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use tencent/UI-Mate-27B with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use tencent/UI-Mate-27B with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -392,11 +418,11 @@ Citation
   year          = {2026},
 }
 - Downloads last month
-- 767</pre>
+- 479</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-07T06:27:02Z</p></footer>
+<footer><p>Data updated 2026-12-08T06:24:28Z</p></footer>
 </body>
 </html>

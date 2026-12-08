@@ -1,0 +1,132 @@
+🤗 Hugging Face | 🤖 ModelScope | 🐙 Computrix
+Introduction
+We introduce Ling-3.2-flash, a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token. It supports text, image, and video inputs in a 1M-token context window. On DeepSWE, Ling-3.2-flash solves 72.1% of multi-step engineering tasks in existing codebases, up from 59.7% for Ling-3.1-flash-1019. It also completes 19.1% of the terminal-based scientific workflows on Terminal-Bench-Science 0.1, more than four times the earlier model’s 4.3% pass rate. Its overall Artificial Analysis Intelligence Index v5.0.2 score rises from 30 to 33.
+Ling-3.2-flash is also stronger at working with long professional documents. On GDP.pdf, it meets every requirement of a task nearly twice as often as its predecessor, with the all-pass rate rising from 12.6% to 24.8%. Extracting text, tables, and formulas from document pages is another strength. It scores 92.1 on OmniDocBench 1.5, the highest of the seven models in our comparison. On AA-Briefcase v1.1, where agents turn source files into spreadsheets, presentations, and memos, Ling-3.2-flash earns an Elo rating of 1,534, compared with 1,448 for GLM-5.3-Flash (max effort).
+Model Overview
+The model summary information and architecture diagram are as follows:
+| Architecture | Hybrid-linear MoE |
+|---|---|
+| Parameter Scale | Total 560B, Activated 25B |
+| Transformer Layers | 63 KDA + 9 Gated MLA (7:1) |
+| Number of Dense Layers | 4 |
+| Number of Routed Experts | 512 |
+| Number of Shared Experts | 1 |
+| Number of Activated Experts | 8 |
+| Attention Heads | 64 |
+| Hidden Size | 4096 |
+| Expert Intermediate Size | 1280 |
+| Dense Intermediate Size | 10240 |
+| Vocabulary Size | 157184 |
+Quickstart
+Multi-token prediction (MTP) is disabled by default during inference, but the checkpoint still includes the MTP weights.
+SGLang
+The hardware- and recipe-specific launch matrix (FP8 × Low-Latency / High-Throughput), with a live command generator and verified configurations, lives in the SGLang cookbook:
+Cookbook: https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.2-flash
+Install SGLang
+docker pull lmsysorg/sglang:ling-3.2-flash
+Run Inference
+Recommended recipe with 1M context (YaRN), on 8× 141GB-class GPUs (H20-3e / H200) or 4-GPU Blackwell nodes (B300 / GB300):
+docker run --rm --gpus all --ipc=host --shm-size 32g \
+  -p 30000:30000 \
+  -e HF_TOKEN=<your-hf-token> \
+  lmsysorg/sglang:ling-3.2-flash \
+  env SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1 \
+  python3 -m sglang.launch_server \
+    --model-path inclusionAI/Ling-3.2-flash \
+    --tp 8 \
+    --context-length 1048576 \
+    --json-model-override-args '{"text_config":{"max_position_embeddings":1048576,"rope_parameters":{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":262144,"partial_rotary_factor":0.5,"rope_theta":6000000,"mscale":1,"mscale_all_dim":0,"mrope_section":[8,12,12],"video_rope":true}}}' \
+    --trust-remote-code \
+    --reasoning-parser auto \
+    --tool-call-parser auto \
+    --host 0.0.0.0 \
+    --port 30000
+On 80GB cards (H100 / H800), scale out to --tp 8. The reasoning and tool-call parsers resolve automatically to ling3 from the chat template; you can also set them explicitly with --reasoning-parser ling3 --tool-call-parser ling3.
+Client
+Thinking is enabled by default by the chat template; disable it per request with "chat_template_kwargs": {"enable_thinking": false}. Recommended sampling: temperature=1.0, top_p=0.95, top_k=20 (per generation_config.json).
+curl -s http://localhost:30000/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "inclusionAI/Ling-3.2-flash",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {"type": "image_url", "image_url": {"url": "https://example.com/image.png"}},
+          {"type": "text", "text": "Describe this image in one sentence."}
+        ]
+      }
+    ],
+    "stream": true,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  }'
+Video input uses {"type": "video_url", "video_url": {"url": "..."}} in the same message shape.
+vLLM
+Environment Preparation
+pip install uv
+uv venv ~/my_ling_env
+source ~/my_ling_env/bin/activate
+git clone https://github.com/vllm-project/vllm.git
+cd vllm
+VLLM_USE_PRECOMPILED=1 uv pip install --editable . --torch-backend=auto
+Run Inference
+Server
+vllm serve "$MODEL_PATH" \
+    --port "$PORT" \
+    --trust-remote-code \
+    --served-model-name auto \
+    --tensor-parallel-size 8 \
+    --gpu-memory-utilization 0.85 \
+    --enable-prefix-caching \
+    --enable-auto-tool-choice \
+    --tool-call-parser ling3 \
+    --reasoning-parser ling3 \
+    --hf-overrides '{
+      "text_config": {
+        "max_position_embeddings": 1048576,
+        "rope_parameters": {
+          "rope_type": "yarn",
+          "factor": 4.0,
+          "original_max_position_embeddings": 262144,
+          "rope_theta": 6000000,
+          "partial_rotary_factor": 0.5,
+          "mrope_section": [8, 12, 12],
+          "mscale": 1.0,
+          "mscale_all_dim": 0.0
+        }
+      }
+    }' \
+    --max-model-len 1048576
+Client
+Thinking is enabled by default by the chat template; disable it per request with "chat_template_kwargs": {"enable_thinking": false}. Recommended sampling: temperature=1.0, top_p=0.95, top_k=20 (per generation_config.json).
+curl -s http://${MASTER_IP}:${PORT}/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "auto",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {"type": "image_url", "image_url": {"url": "https://example.com/image.png"}},
+          {"type": "text", "text": "Describe this image in one sentence."}
+        ]
+      }
+    ],
+    "stream": true,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  }'
+Video input uses {"type": "video_url", "video_url": {"url": "..."}} in the same message shape.
+- Downloads last month
+- 3
+Model tree for inclusionAI/Ling-3.2-flash
+Spaces using inclusionAI/Ling-3.2-flash 6
+Collection including inclusionAI/Ling-3.2-flash
+Evaluation results
+- datacurve/deep-swe · Deep Swe View evaluation results    leaderboard   72.1
+- harborframework/terminal-bench-science · Terminalbenchscience 0 1 View evaluation results leaderboard
+- agents-last-exam/agents-last-exam · Overall Pass Rate View evaluation results leaderboard
+- benchflow/skillsbench · Skillsbench V1 1 View evaluation results leaderboard
