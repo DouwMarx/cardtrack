@@ -45,10 +45,10 @@
     <dt>First seen</dt>
     <dd>2026-08-09T21:01:44Z</dd>
     <dt>Versions</dt>
-    <dd>2</dd>
+    <dd>3</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20tencent-hunyuan-hy-embodied-0-5-mot-2b-model-card&amp;body=Document%3A%20tencent-hunyuan-hy-embodied-0-5-mot-2b-model-card%0AURL%3A%20https%3A//huggingface.co/tencent/HY-Embodied-0.5%0AFingerprint%3A%20ed9f1049fe86f0a95c8a24a1b4aa0fa2c9bce795ff276b39f6ab95871731147c%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20tencent-hunyuan-hy-embodied-0-5-mot-2b-model-card&amp;body=Document%3A%20tencent-hunyuan-hy-embodied-0-5-mot-2b-model-card%0AURL%3A%20https%3A//huggingface.co/tencent/HY-Embodied-0.5%0AFingerprint%3A%2069dcd4b521155a6ac7ef553dc783c847e026a7d701c31e8bc421542f7e595f1a%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -56,6 +56,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-09T06:23:04Z</td>
+          <td>text/html</td>
+          <td>280,377</td>
+          <td><code title="69dcd4b521155a6ac7ef553dc783c847e026a7d701c31e8bc421542f7e595f1a">69dcd4b521155a6a</code></td>
+<td><a href="https://data.systemcards.org/raw/51e02dea1d99fb5402a1c054b6435502bd4d8008feba3b1b3b63b7a44990d194.html" rel="nofollow" title="archived copy, sha256 51e02dea1d99fb5402a1c054b6435502bd4d8008feba3b1b3b63b7a44990d194">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-10-12T06:21:40Z</td>
           <td>text/html</td>
@@ -79,7 +86,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 4 changelog entries
+    <summary>Show 5 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -124,6 +131,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/tencent/HY-Embodied-0.5" rel="noopener nofollow">https://huggingface.co/tencent/HY-Embodied-0.5</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-09T06:23:04Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-09T06:20Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/tencent/HY-Embodied-0.5" rel="noopener nofollow">https://huggingface.co/tencent/HY-Embodied-0.5</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -133,7 +148,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/tencent/HY-Embodied-0.5" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use tencent/HY-Embodied-0.5 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run tencent/HY-Embodied-0.5 on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/tencent/HY-Embodied-0.5. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/tencent/HY-Embodied-0.5 on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/tencent/HY-Embodied-0.5. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/tencent/HY-Embodied-0.5. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use tencent/HY-Embodied-0.5 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use tencent/HY-Embodied-0.5 with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -451,11 +477,11 @@ If you find it useful for your research and applications, please cite our paper 
 🙏 Acknowledgements
 We thank the Hugging Face community for their support and the open-source contributions that made this implementation possible.
 - Downloads last month
-- 347</pre>
+- 526</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-08T06:24:28Z</p></footer>
+<footer><p>Data updated 2026-12-09T06:27:47Z</p></footer>
 </body>
 </html>
