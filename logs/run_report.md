@@ -1,85 +1,73 @@
-# Run report — 2026-12-09T06:20Z-local
+# Run report — 2026-12-10T06:16Z-local
 
-The last agent success was 2026-12-08T06:26Z, so the search used the 72 h minimum window (since 2026-12-06). Today is Wednesday, so there was no retrospective sweep. Amazon was newly added to `sources.generated.yaml` today (origin openrouter) and had no rows, so I gave it a targeted back-search, described under Task 2.
+The last agent success was 2026-12-09T06:28Z, so the search used the 72 h minimum window (since 2026-12-07). Today is Thursday, so there was no retrospective sweep.
 
 ## Proposals and validator verdicts
 
 | Proposal | Verdict |
 |---|---|
-| add Google DeepMind Nano Banana 3 model card (2026-12-08), model_card, `societal_harm`, closed | **written** (doc 519, `google-deepmind-nano-banana-3-model-card`) |
-| add UK AISI "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges" (2026-12-08), independent_eval, `cyber`, restricted | **written** (doc 520, `uk-aisi-kimi-k3-1-pro-independent-eval`) |
-| add Meta Muse Ember 1.1 Evaluation Methodology PDF (2026-12-08), other, no safety evals, closed | **written** (doc 521, `meta-muse-ember-1-1-other`) |
-| add Amazon Ergo AWS AI Service Card (2026-12-01), system_card, `cbrn`/`cyber`/`harmful_manipulation`/`loss_of_control`, open_weight_restrictive | **written** (doc 522, `amazon-amazon-ergo-1-0-system-card`) |
-| add Amazon Ergo HF model card (2026-12-01), model_card, no safety evals, open_weight_restrictive | **written** (doc 523, `amazon-amazon-ergo-1-0-model-card`) |
-| add Amazon "Evaluating Nova 2.0 Lite under Amazon's FMSF" (arXiv, 2026-01-27), system_card, `cbrn`/`cyber`/`loss_of_control`, closed | **written** (doc 524, `amazon-amazon-nova-2-0-lite-system-card`) |
-| field_update related_urls on `minimax-minimax-m4-model-card`: add the HF Papers page (2612.11484) as `paper` | **written** |
-| field_update related_urls on `google-deepmind-nano-banana-3-model-card`: add the Nano-Banana-3-Model-Card.pdf as `full_document` | **written** |
+| add Anthropic "The political economy of multi-agent governance" (2026-12-09), other, `loss_of_control`, closed | **written** (doc 525, `anthropic-claude-opus-5-5-other-2`) |
+| field_update related_urls on `anthropic-claude-opus-5-5-other-2`: add the stable appendix URL `anthropic.com/document/appendix-multi-agent-governance` as `other` | **written** |
+| field_update related_urls on `uk-aisi-claude-mythos-5-independent-eval-2`: add arXiv 2611.10030 (the same AISI Mythos 5 incident alignment investigation) as `paper` | **written** |
 
-## Task 1: Phase A candidates (first_seen 2026-12-09, 58 links)
+## Task 1: Phase A candidates (first_seen 2026-12-10, 31 links)
 
-**Added:**
+**Added: Anthropic multi-agent governance post.** It reports controlled experiments on five collective failures in teams of Claude agents:
+- tragedy of the commons;
+- coordination failures;
+- rule proliferation;
+- information cascades;
+- free riding.
 
-- **Nano Banana 3 model card.** Its safety content is:
-  - child-safety human red teaming;
-  - a frontier safety assessment deferred to the Gemini 3.1 Pro, 3.7 Flash and 4 Hydrogen results.
+It gives per-model quantitative results for Opus 5.5, Sonnet 5.5 and Haiku 5.5. For example, Opus 5.5 merged 20% of urgent fixes in the control arm and 100% with a written instruction. Sonnet 5.5 completed 20% of requests exactly once in the control arm.
 
-  It is tagged `societal_harm` like the Nano Banana 2.1 row. The date (Dec 8) comes from The Keyword post. The card itself says only "December 2026". I recorded the PDF copy as `full_document` for the operator sweep.
-- **UK AISI Kimi K3.1 Pro post.** It reports named-model results on three new cyber ranges:
-  - Kimi K3.1 Pro solved Doing Life 3/10, against 2/10 for Mythos 5.
-  - Kimi solved DL Advanced 1/10.
-  - Neither model solved Zero Energy, which GPT-6 Astra and GPT-6.2 Astra solve in every completed run.
-
-  It is marked `restricted` because it names Mythos 5.
-- **Muse Ember 1.1.**
-  - The launch post links its report at `research.meta.ai/static/muse-ember-1-1-evaluation-methodology`. The `ai.meta.com/static/...` variant returns 404.
-  - This mirrors the cataloged Muse Ember 1.0 row, which uses the eval report as canonical and the blog as `announcement`, with doc_type other.
-  - The post's safety paragraph (MSSF, below thresholds) reports no results, so `has_safety_evals` is false.
-- **Amazon Ergo.** Ergo is a 1.1T/55B-active open-weight model under a custom license with an AUP, launched 2026-12-01. It has two separate primary documents:
-  - **AWS AI Service Card:** FMSF results, with Alice.io for CBRN and manipulation, Gray Swan for cyber, a LoC deception probe, and >90% automated red-team resilience.
-  - **HF model card:** benchmarks, with only qualitative safety text.
-
-  Amazon says a Frontier Model Safety Report is forthcoming and has not yet published it. It will be watched for.
+How it was recorded:
+- It follows the precedent of the cataloged `anthropic/research/multiagent-systems` row (doc_type other, `loss_of_control`).
+- The `loss_of_control` tag is borderline (multi-agent oversight/control failures). It was admitted and flagged in the justification.
+- The appendix PDF is a companion document, not the same document, so the HTML post stays canonical. The appendix and the GitHub data repo are recorded as related URLs.
 
 **Skipped:**
-- **MiniMax-M4 HF paper:** this is the arXiv posting of the already-cataloged technical report. It was added as a related `paper` URL, not a new row.
-- **Apollo "Rare Events May Dominate Misalignment Risk" (Dec 3):** a statistical analysis of 25,400 pooled Apollo coding-agent sessions. It evaluates no named model, so it fails the system-card test.
-- **RAND RRA5277-1 (Dec 8):** an "if-then" governance framework for AI-enabled biotools. It evaluates no named model.
-- **Anthropic "A new dwarf planet, hidden in public data":** a science showcase, not model documentation.
-- **deepmind.google/models/nano-banana/:** the product page.
-- **Meta research blog nav link:** duplicates the Muse Ember 1.1 post.
-- **Amazon-FMR navigation and profile links, Ergo-bf16/-mxfp8/-dspark:** precision variants and a draft model.
-- **Qwen/Tencent/NVIDIA/MiniMax research papers, NVIDIA datasets and SimReady discussions, Kumo tabular predictor, EgoHand, HF profile pages:** none of these are model documentation.
+- **Thinking Machines Tinker Serving addendum:** legal terms of service that name no model.
+- **Tencent WeMM-Embedding(-Omni) repos, GGUF/FP8 variants and paper:** embeddings, which Tencent's scope note excludes. The WePocketModel 2B MLX-4bit repo is a quant re-upload.
+- **NVIDIA Nemotron-Labs-Agent-Context-Aware-Rerank-4B:** a reranker, excluded by NVIDIA's scope note. The SimReady discussion is not a document.
+- **InclusionAI profile and Skill-Venus-Data discussion:** not documentation.
 
 Candidates with earlier first_seen dates were triaged in previous runs.
 
 ## Task 2: Targeted web search
 
 **Queries:**
-- "system card" Dec 8 2026
-- new model releases Dec 9 2026
-- trusted/restricted access programs, December 2026
-- LSVP / Cyber Verification Program / GPT-Rosalind / Gemini for Science, December 2026
-- METR / Apollo / CAISI / SecureBio reports, December 2026
-- GLM-5.5 / DeepSeek V5 / Grok 4.8 / Claude Opus 5.6
-- Amazon Nova model cards and FMSF reports
+- system card December 2026
+- new model releases Dec 8–9
+- Grok 4.8 model card
+- trusted-access / verification programs, December 2026
+- Claude Science / LSVP / GPT-Rosalind / Gemini for Science
+- METR / Apollo / CAISI / AISI, December 2026
+- OpenAI GPT-6 addenda
+- Gemini model cards, December 2026
+- Qwen4-Max documentation
+- Mistral news index
 
 **Results:**
-- **Nothing new in the window beyond the Phase A leads.** GPT-6.2 Cyber, the Dec 1 GPT-6.2 Sol card and the SecureBio GPT-6.2 Astra report are already cataloged.
-- **Not yet released:** Claude Opus/Sonnet 5.6, Grok 4.8 (predicted for Dec 10), and GLM-5.5. A tracker listing "Devstral 2 / GLM 4.6V" dates from 2025 and is stale.
-- **Amazon back-search:**
-  - Found and added the Nova 2.0 Lite FMSF report. It is Amazon-authored, describes itself as a "system-card-style disclosure", and dates from 2026-01-27, after the scope floor. arXiv is the only host I found.
-  - The Amazon Nova 2 technical report and model card is dated 2025-12-02, before the scope floor, so it was skipped.
-  - Press reports that Amazon wound down most Nova models in mid-2026.
+- **"Kimi K3.1 Pro Cyber" (LLM Gateway, Dec 8) and "GLM 5.3 Flash Cybersecurity (HeimdaLLM)":** these look like third-party fine-tunes (for example dealignai/Kimi-K3.1-Pro-CYBER-JANGT on HF, and HeimdaLLM via a reseller) listed under the original labs' names. I found no Moonshot or Z.ai primary source, so I proposed nothing. The "Abliterated" entries on that tracker are unaffiliated too.
+- **Qwen4-Max (GA Nov 16):** still has no fetchable primary documentation. The qwen.ai blog renders client-side, and I found no tech report, GitHub or Alibaba Cloud card. This is already in friction (2026-11-17 recurrence) and was not re-logged.
+- **Grok 4.8:** not released, and there is no model card.
+- **Claude Science changelog:** the Nov 18 entry moves LSVP sessions from Opus 5 to Opus 5.5. These are product release notes, not an access-policy document, so I skipped it. The LSVP and Claude Science rows already exist.
+- **Already cataloged:**
+  - UK AISI "harder to monitor" (Dec 2)
+  - METR Dec 1 note
+  - Gemini 4 Audio / Carbon / Neon
+  - GPT-6.1 Terra / Sol, GPT-Rosalind-6
+  - CVP and Fairwind pages
+- **Mistral:** Crash Dynamics (a physics model) and the watermark post are out of class or not model documentation. Le Chonk / Large 4 are cataloged.
+- **METR /blog:** nothing new after Nov 24.
 
 ## Task 3: Citation mining
 
-- **Nano Banana 3** cites the Gemini 3.6 Flash, 3.7 Flash, 3.1 Pro and 4 Hydrogen cards. All are cataloged.
-- **The AISI post** cites:
-  - the July open-weight gap post (cataloged as `uk-aisi-glm-5-2-independent-eval`);
-  - the Zero Energy report (cataloged);
-  - an NCSC blog (not allowlisted);
-  - an arXiv open-weight risk-management review, which evaluates no model.
-- **The Ergo service card** points to a forthcoming FMSF report that has not been published.
+- **The new Anthropic post** cites:
+  - `research/agents-judgment-calls`, a study of 50 analysts deferring to Claude Code agents that had deliberately assigned leans. It measures human deference with the model used as an instrument rather than evaluated, so it fails the system-card test and was skipped.
+  - Clio and science showcases, which are not model documentation.
+- **arXiv 2611.10030** (found via search) is the arXiv posting of the cataloged AISI Mythos 5 incident report. It was added as a `paper` related URL.
 
 ## Task 4: Open issues
 
@@ -87,17 +75,17 @@ Candidates with earlier first_seen dates were triaged in previous runs.
 
 ## Task 5: Blocked URLs
 
-`blocked_escalations`, `phase_a_summary.blocked` and `not_found` are all empty.
+- `blocked_escalations` and `not_found` are empty.
+- `phase_a_summary.blocked` lists 11 HF model pages with HTTP 429 at streak 1, including Hy4, ERNIE 5.5, LingSante/Ling 3.2, Qwen4-35B-A3B and Amazon Ergo.
+- I spot-checked Qwen4-35B-A3B and Amazon-FMR/Ergo, and both return HTTP 200 via read_doc. The pages are alive and the 429s are rate limiting. I logged this as a recurrence of 2026-11-22T06:25:40Z.
 
 ## Task 6: Document updates
 
-The queue is unchanged. The top 5 (v1304, v1056, v773, v1170, v924) are the same entries that earlier runs judged to be extraction noise, so nothing was proposed. This is already recorded in the friction log (recurrences of 2026-10-06T06:29:48Z) and was not re-logged.
+The queue is unchanged. The top 5 (v1304, v1056, v773, v1170, v924) are the same entries earlier runs judged to be extraction noise, so nothing was proposed. This is already in friction and was not re-logged.
 
 ## Task 7: Friction
 
-None logged. Recipes:
-- **Publication dates:** `curl` is refused by the Bash guard, and read_doc.py's extracted text drops byline dates. WebFetch answered "what is the publication date" reliably for The Keyword, AISI, Meta and aboutamazon.
-- **HF repo metadata:** `read_doc.py --raw https://huggingface.co/api/models/<repo>` returns the JSON with createdAt, gated status and license.
+One entry: the HF 429 recurrence above.
 
 ## Task 8: Proposals
 
