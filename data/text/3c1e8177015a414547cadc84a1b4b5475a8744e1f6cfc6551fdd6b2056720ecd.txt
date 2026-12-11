@@ -1,0 +1,26 @@
+Step 5 is StepFun’s latest flagship model for agentic work. It completes complex tasks with fewer tokens and at lower cost, and performs well in software engineering, knowledge work, web design, 3D scenes, and interactive apps. It also advances scientific reasoning, cybersecurity, and AI research tasks. Step 5 accepts text, image, and video input and has a 1M-token context window. Read the blog →
+Model details
+Capabilities
+Coding and software engineering
+Writes, debugs, and tests code across languages, using tools to make and verify changes.
+Web design and interactive applications
+Builds landing pages, data visualizations, 3D scenes, and interactive prototypes in a requested visual style.
+Agentic workflows
+Uses tools from your application to research, process documents, and carry long tasks such as reports through to completion.
+Long-context and multimodal analysis
+Works across long documents, images, and video in one 1M-token context for cross-document Q&A, chart analysis, and video summaries.
+Image and video input
+See the Quickstart for image and video request examples. For complete limits, see Image understanding best practices and Video understanding best practices.
+Supported features
+Set reasoning effort with
+reasoning_effort (Chat Completions), output_config.effort (Messages), or reasoning.effort (Responses).
+Get started
+Step 5 supports the Chat Completions, Messages, and Responses APIs.
+Quickstart
+See text, image, and video request examples.
+Chat Completions API
+OpenAI-compatible endpoint. Full request and response reference.
+Messages API
+Anthropic-compatible endpoint.
+Responses API
+OpenAI Responses-compatible endpoint.
