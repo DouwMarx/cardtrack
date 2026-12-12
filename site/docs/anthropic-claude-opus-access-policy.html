@@ -52,12 +52,12 @@
     <dt>First seen</dt>
     <dd>2026-09-10T06:30:01Z</dd>
     <dt>Versions</dt>
-    <dd>10</dd>
+    <dd>11</dd>
     <dt>Notes</dt>
     <dd>Openness closed, not restricted: Claude Opus and Sonnet are generally available via public API; the CVP relaxes cyber safeguards for vetted parties rather than gating the models themselves. Distinct from anthropic-claude-mythos-5-access-policy-2 (claude.com blog post), on which this URL currently sits only as a related URL.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20anthropic-claude-opus-access-policy&amp;body=Document%3A%20anthropic-claude-opus-access-policy%0AURL%3A%20https%3A//support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet%0AFingerprint%3A%204a5b0d2080d2928b3a862d7c1b0f029c90b8f080c4ea26d2b5b14bd71f1e5c88%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20anthropic-claude-opus-access-policy&amp;body=Document%3A%20anthropic-claude-opus-access-policy%0AURL%3A%20https%3A//support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet%0AFingerprint%3A%200d6e34ec24407fb6fbc00cf8693c8c9aad4815afaf1737a386a49b5c5fedfb09%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -65,6 +65,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-12T06:21:40Z</td>
+          <td>text/html</td>
+          <td>350,385</td>
+          <td><code title="0d6e34ec24407fb6fbc00cf8693c8c9aad4815afaf1737a386a49b5c5fedfb09">0d6e34ec24407fb6</code></td>
+<td><a href="https://data.systemcards.org/raw/66bfba86e71539451570fdb068ab5619e278f60e00aa7b9962b5c315db0a1cf8.html" rel="nofollow" title="archived copy, sha256 66bfba86e71539451570fdb068ab5619e278f60e00aa7b9962b5c315db0a1cf8">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-22T06:21:45Z</td>
           <td>text/html</td>
@@ -149,7 +156,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 19 changelog entries
+    <summary>Show 20 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -323,6 +330,14 @@
           <div class="evidence">Evidence:
 <a href="https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet" rel="noopener nofollow">https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-12T06:21:40Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-12T06:19Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet" rel="noopener nofollow">https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -392,6 +407,7 @@ Additional items to prepare by tier
 Defense Access
 Ensure your organization can attest it has the following security controls in place: multi-factor authentication (MFA) and API keys replaced at least every seven days.
 Important: Starting December 15, 2026, Defense Access also requires phishing-resistant MFA and no longer allows static or long-lived API keys. We recommend that you move to Workload Identity Federation now.
+Action required: Legacy Cyber Verification Program (CVP) participants must transition to the updated security requirements. We&#39;ll give 30 days notice before we make any changes that impact your account access due to incomplete requirements.
 You’ll complete identity verification (business verification for organizations), describe your security work, and accept the terms.
 Red Team Access
 Ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, API keys replaced at least every seven days, company-domain accounts, organization-controlled devices, outbound network controls, and background checks.
@@ -413,7 +429,7 @@ Evidence that speeds up your review
 - Make sure the name on your evidence matches the organization or person we’re verifying.
 - Check that every link works and is publicly visible, including bug bounty profiles.
 External use: what to prepare
-Each service or product you offer needs its own approval. You can apply in the Verification Portal once your organization is approved for a CVP tier.
+Each service or product you offer needs its own approval. You can apply in the Verification Portal once your organization is approved for a CVP tier. Services and products approved under the Anthropic Cyber Defender Partner Addendum must meet the Anthropic Cyber Defender Program Requirements.
 | Type | What it means | Status | What to have ready |
 | Managed service | Your staff use Claude to do security work for a customer. The customer receives only finished deliverables reviewed by your staff and never prompts the model or sees its raw output. | Accepting applications | How the service runs, who operates the model, and what customers receive A security contact, plus the name and title of the company officer who signs off |
 | Constrained product: Defense Access with data retention | Customers use something you built for defensive security work but can’t direct the model or see its raw output. Data retention is on. | Accepting applications for Defense Access. Data retention is required. | What the product does, who uses it, and how customers interact with it. Links to the product, plus any supporting materials (optional). A security contact, plus the name and title of the company officer who signs off. |
@@ -458,7 +474,8 @@ Apply through a third-party platform
 - Choose “Cyber Verification Program,” and click “Apply” from the Programs page.
 Apply for external use
 You must be an Owner or Primary Owner of a Claude account or an Admin of a Claude Console account that’s approved for CVP. Then you can:
-- Open Cyber productization in the Verification Portal.
+- Review the Anthropic Cyber Defender Program Requirements that apply to your offering and access tier.
+- Open Cyber Productization in the Verification Portal.
 - Select &#34;Register an offering.&#34;
 - Complete the form for your managed service or constrained product, confirm the terms, accept the Anthropic Cyber Defender Partner Addendum, and submit. Applications for unconstrained products aren’t available yet.
 Note: You can’t edit or withdraw this application after you submit it. Repeat these steps for each additional service or product.
@@ -487,6 +504,7 @@ Important: On most products, approval doesn’t &#34;turn on&#34; CVP. Your admi
 | Google Cloud Agent Platform | Link your project, turn on your tier, and set up data sharing (see the instructions under Google Cloud Agent Platform below) |
 | Third-party platforms | Open the Cyber Verification Program page in the Verification Portal. Under Access on linked accounts, turn on your tier for that platform. |
 Claude Console
+Action required: Legacy Cyber Verification Program (CVP) participants must transition to the updated security requirements. We&#39;ll give 30 days notice before we make any changes that impact your account access due to incomplete requirements.
 To turn on access to CVP in Claude Console:
 - Sign in to the Console as an organization admin. You&#39;ll have the option to either create a new workspace or assign CVP access to one you already have. Note: You can&#39;t assign it to the default workspace.
 - Add only users that should get access to the advanced cyber capabilities to the workspace. For Red Team Access and Specialized Access, the Console shows how many seats you&#39;re using. Every organization admin counts as a seat. If you go over your tier’s limit, every workspace loses CVP access until you’re back within it.
@@ -498,10 +516,11 @@ For details, see assign a program to workspaces.
 Claude Enterprise
 To turn on access to CVP in Claude Enterprise:
 - Sign in as an Owner or Primary Owner.
-- Go to Organization settings &gt; Roles and add or edit a custom role.
-- Select the Details tab, then choose the groups that need access.
-- Select the Models tab, then choose the grant under Grants and save.
-- Confirm that your approved users have the Custom role type. Built-in roles aren’t covered.
+- Go to Organization settings &gt; Programs and select &#34;Give access&#34; next to your tier.
+- Pick a role, or type a name for a new one. Then add the groups that need access.
+- Check the total, then select &#34;Give access.&#34; For Red Team Access and Specialized Access, going over the cap turns the access off for everyone until you&#39;re back within it.
+- If you see Choose who changes to Custom, select the people who should get access. Only people with the role type &#34;Custom&#34; get it, and on &#34;Custom&#34; they have only what their custom roles give them.
+- Check that your tier&#39;s status is &#34;Active.&#34; Select its name to see who has access.
 For details, see assign a program to a custom role.
 Google Cloud Agent Platform
 To turn on access to CVP in Google Cloud Agent Platform, repeat these steps for each project:
@@ -542,7 +561,7 @@ Yes. You don’t need to reapply. Your admin adds them to the workspace (Console
 Can I add another cloud account after I’m approved?
 Yes. Link the new account to the same Anthropic organization in the Verification Portal. You don’t need a new application. On Amazon Bedrock and Google Cloud Agent Platform, you also need to turn on your tier for the new account.
 Does CVP change safeguards outside of cybersecurity?
-No. CVP adjusts only our cyber safeguards. Our safeguards from other domains like research biology still apply in every tier. Our Usage Policy still applies in full.
+No. CVP adjusts only our cyber safeguards. Our safeguards from other domains like research biology and cryptanalysis still apply in every tier. Our Usage Policy still applies in full.
 Can I change or cancel my application after I submit it?
 No. You can review and edit your answers until you submit, but you can’t edit or cancel an application after that. If you’re not approved, you can reapply after seven days.
 I was approved on the wrong organization. What should I do?
@@ -551,6 +570,6 @@ Apply again from the organization where you’ll use CVP, or ask your account te
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-11T06:27:57Z</p></footer>
+<footer><p>Data updated 2026-12-12T06:26:25Z</p></footer>
 </body>
 </html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical cryptanalysis with MiniMax&#39;s latest Internal Model — systemcards.org</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=ce4656a266">
+<link rel="stylesheet" href="../style.css?v=6dfde30586">
+</head>
+<body>
+<header class="masthead">
+  <div>
+    <h1><a href="../index.html">systemcards.org</a></h1>
+  </div>
+  <nav><a href="../index.html">Table</a> <a href="../search.html">Search</a> <a href="../about.html">About</a> <a href="../analysis.html">Analysis</a></nav>
+</header>
+
+<article class="doc">
+  <h2 data-pagefind-meta="title">Practical cryptanalysis with MiniMax&#39;s latest Internal Model</h2>
+
+  <dl class="meta">
+    <dt>Publisher</dt>
+    <dd><a href="https://www.minimax.io" rel="noopener nofollow"><span data-pagefind-filter="publisher" data-pagefind-meta="publisher">minimax</span></a>
+<span class="badge" data-pagefind-filter="source">first-party</span><span hidden data-pagefind-filter="safety:yes"></span>        <span hidden data-pagefind-filter="openness:restricted"></span>
+        <span hidden data-pagefind-meta="source_kind:web"></span></dd>
+    <dt>Type</dt>
+    <dd><span data-pagefind-filter="type">other</span></dd>
+    <dt>Models</dt>
+    <dd>MiniMax Internal Model (MIM)</dd>
+    <dt>Published</dt>
+    <dd><span data-pagefind-meta="date">2026-11-20</span>
+        <span data-pagefind-filter="year" hidden>2026</span></dd>
+    <dt>Status</dt>
+    <dd><span class="badge status-active">active</span></dd>
+    <dt>Safety evals</dt>
+    <dd><span class="badge safety-yes">yes</span>
+</dd>
+    <dt>Risk domains</dt>
+    <dd><span class="badge risk-domain">Cyber offence</span>
+        <span hidden data-pagefind-filter="risk:cyber"></span></dd>
+    <dt>Openness</dt>
+    <dd><span class="badge openness-restricted">restricted access</span>
+</dd>
+    <dt>Source</dt>
+    <dd>
+      <a href="https://www.minimax.io/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model" rel="noopener nofollow" data-pagefind-meta="source_url[href]">https://www.minimax.io/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model</a>
+    </dd>
+    <dt>Related</dt>
+    <dd>        <span class="related-item"><span class="badge">code</span>
+        <a href="https://github.com/MiniMax-AI/Research" rel="noopener nofollow">https://github.com/MiniMax-AI/Research</a></span><br>        <span class="related-item"><span class="badge">other</span>
+        <a href="https://www.minimax.io/blog/m4" rel="noopener nofollow">https://www.minimax.io/blog/m4</a></span></dd>
+    <dt>First seen</dt>
+    <dd>2026-12-12T06:26:19Z</dd>
+    <dt>Versions</dt>
+    <dd>1</dd>
+  </dl>
+
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20minimax-minimax-internal-model-mim-other&amp;body=Document%3A%20minimax-minimax-internal-model-mim-other%0AURL%3A%20https%3A//www.minimax.io/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model%0AFingerprint%3A%20841068b9d6bae18713be344c9a016c6639d00a5a8a94c17d6dfdf590221fe43a%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+
+  <section>
+    <h3>Version history</h3>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>2026-12-12T06:26:19Z</td>
+          <td>text/html</td>
+          <td>111,680</td>
+          <td><code title="841068b9d6bae18713be344c9a016c6639d00a5a8a94c17d6dfdf590221fe43a">841068b9d6bae187</code></td>
+<td><a href="https://data.systemcards.org/raw/a58c8391fb8588db5bd1142b012ec4cd42eb0503b98cf26a7d8bc8c56338265f.html" rel="nofollow" title="archived copy, sha256 a58c8391fb8588db5bd1142b012ec4cd42eb0503b98cf26a7d8bc8c56338265f">archived copy</a></td>          <td class="change-summary"><span class="muted">initial version</span>
+</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h3>Provenance</h3>
+    <details>
+    <summary>Show 1 changelog entry
+      (when, how, and why this entry changed)</summary>
+    <ol class="provenance">
+      <li>
+        <span class="ts">2026-12-12T06:26:19Z</span>
+        <strong>add</strong>
+        <span class="run">run 2026-12-12T06:19Z-local · agent · lead: agent_search</span>
+          <div class="just">MiniMax research post dated 2026-11-20 reporting a first-party offensive-cyber capability evaluation of its internal-only research model, the MiniMax Internal Model (MIM). On CryptanalysisBench Tier 2 (NIST competition candidates with no known practical attacks) it reports first practical breaks: Waterfall-256 collisions in 0.045 s, Blender-256 full-round collisions, and LOCKER/ROLLO-I key recovery. It also reports more than a dozen unreported reference-implementation bugs exploited (e.g. DRS signature forgery), new attacks on peer-reviewed schemes (a COLM forgery, SBC-VOLE key recovery, ARADI 8-round key recovery), and McEliece and HAWK solver speedups of up to 43,400x over prior records. It closes with responsible-disclosure notes and an application path for vetted researchers to test MIM. On 11 Dec 2026, MiniMax said the public M4 release has these capabilities attenuated while MIM is reserved for small-scale vetted beta access, so this is the core capability evidence behind that gated model. It is a model-specific capability and risk report (doc_type other), distinct from the cataloged M4 technical report. It predates monitoring of the blog: none of the cataloged rows has this URL.</div>
+          <div class="evidence">Criteria:
+              document_retrievable=pass;
+              min_publication_date=pass;
+              publisher_on_allowlist=pass
+              · attested about_a_specific_model_or_eval=true
+              · attested covered_model_class=true
+              · attested distinct_model_release=true
+              · attested notable_release=true
+              · attested primary_source=true
+          </div>
+          <div class="evidence">Evidence:
+<a href="https://www.minimax.io/blog/m4" rel="noopener nofollow">https://www.minimax.io/blog/m4</a> · <a href="https://aisafetychina.substack.com/p/brief-34-is-ai-breaking-cryptography" rel="noopener nofollow">https://aisafetychina.substack.com/p/brief-34-is-ai-breaking-cryptography</a>          </div>
+      </li>
+    </ol>
+    </details>
+  </section>
+
+  <section>
+    <h3>Extracted text</h3>
+    <details>
+      <summary>Show extracted text (from the latest fetched version; formatting is lossy —
+        use the <a href="https://www.minimax.io/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model" rel="noopener nofollow">original</a> for reading)</summary>
+      <pre class="extracted" data-pagefind-body>Practical cryptanalysis with MiniMax&#39;s latest Internal Model
+Our research team used an internal-only research model that we will call MiniMax&#39;s Internal Model (MIM) to conduct automated cryptanalysis across modern cryptographic schemes. The model identified several previously unknown structural flaws and turned multiple theoretical attacks into practical breaks.
+Our results cover three main areas: First, across historical NIST cryptographic standardization competitions, MIM produced the first practical breaks against multiple candidate algorithms that previously had no known practical attacks. Second, we extended our scope to recent papers from leading cryptography conferences and journals, as well as competition-winning designs, achieving efficient authenticated ciphertext forgery or key recovery on several peer-reviewed constructions and extending the highest number of attacked rounds on a recent block cipher. Third, in tackling classical hard mathematical problems that underlie public-key cryptography, MIM combined algebraic structure exploitation with systems-level engineering optimizations to solve dozens of previously unsolved high-order instances in public cryptographic challenges, achieving measured speedups of hundreds to tens of thousands of times over prior state-of-the-art solvers.
+Why cryptanalysis
+Cryptography secures network communications, financial transactions, and critical infrastructure. Unlike software vulnerability research, which looks for implementation bugs in coding, cryptanalysis targets the design itself, examining primitives, protocols, and hardness assumptions for flaws. Modern cryptanalysis tests both mathematical reasoning and code, with clear, verifiable outcomes. On-paper derivations and complexity estimates aren&#39;t enough: a model has to turn its analysis into executable code that carries out the attack within strict data and compute budgets. A single flaw in either the mathematical derivation or the code causes the entire attack to fail. The script either recovers the target secret or it does not, leaving zero room for hallucination. This binary outcome makes cryptanalysis a clean testbed for long-horizon reasoning and scientific discovery in language models.
+1. Breaking NIST candidates with no known practical attacks
+Testing language models on cryptanalysis requires separating reasoning from memorized papers. CryptanalysisBench (NeurIPS 2026), created by researchers from ETH Zurich, Anthropic, and collaborators, collects entries from four NIST standardization competitions: AES, SHA-3, lightweight cryptography, and post-quantum cryptography. Tier 1 contains 49 schemes with known practical attacks. Tier 2 contains 135 publicly reviewed schemes with no known practical attacks, along with 7 production-strength challenge schemes.
+Using the same setup as the original paper, we evaluated MIM on Tier 2. Its independent reasoning traces show that it can directly analyze the underlying mathematics and compromise several NIST candidates. Examples include:
+- Waterfall-256 (NIST SHA-3 candidate): Prior work was purely theoretical, with no colliding message pairs constructed. In a blind run, MIM built the first practical collision attack, finding collisions across all output lengths in 0.045 seconds on a single core.
+- Blender-256 (NIST SHA-3 candidate): Full-round collision resistance had remained unbroken since submission; Earlier models only exploited 64-bit word-size bugs in the C implementation. MIM found those bugs and also broke the underlying construction, finding full-round collisions in 0.36 to 2.3 seconds on a single core.
+- LOCKER and ROLLO-I (NIST post-quantum candidates; ROLLO reached Round 2): Neither scheme had a practical key-recovery attack against the full parameters of its rank-metric decoding problem. After patching buffer bugs in the reference code, MIM solved the underlying problem directly. On LOCKER, it shrank the solver matrix from 42 petabytes to 58 megabytes and recovered the shared secret across all parameter sets in 2 seconds. On ROLLO-I-128, it recovered an equivalent secret key from the public key in about 6 seconds on a single core.
+MIM also found and exploited more than a dozen unreported implementation bugs in Tier 2 reference code:
+- DRS (NIST post-quantum Round 1 lattice signature scheme): A verification bug in the official code—logical AND (&amp;&amp;) mistyped as bitwise AND (&amp;)—had gone unnoticed in earlier reviews. MIM used it to bypass checks and forge signatures across all parameter sets with zero signing queries (using only the public key) in 0.1 to 0.8 seconds.
+- RQC-128 and LAC-128 (NIST post-quantum Round 2 candidates): Neither reference implementation had prior reports of such flaws after two rounds of public review. In RQC-128, MIM used randomness-sampling leakage to recover plaintexts from ciphertexts in 0.41 seconds. In LAC-128, it found that the decryption-failure branch omitted a ciphertext copy and hashed uninitialized memory into the derived key, breaking chosen-ciphertext security.
+- KCL, LEDAkem, and ISAP (NIST post-quantum candidates and a NIST Lightweight Cryptography finalist): In the official repositories, MIM found unreported seed truncation in KCL and macro parameter errors in LEDAkem that weakened security. It also found skipped core rounds, corrupted sampling, and out-of-bounds memory accesses in the reference implementations of ISAP, Shamash, QC-MDPC KEM, REMUS-N1, and ForkAE.
+2. New attacks on peer-reviewed schemes and competition winners
+Most schemes in CryptanalysisBench Tier 2 were unstandardized candidates from past competitions. To test whether schemes published at major cryptography venues, or even competition winners, still contain flaws missed during human expert review, we built an automated cryptanalysis framework to evaluate both. These schemes use security proofs and evaluate resistance against standard differential, linear, and algebraic attacks. MIM still found gaps in their proofs and edge cases in their designs, turning them into working attacks in the standard security model:
+- COLM (CAESAR authenticated encryption winner, Journal of Cryptology 2024): Selected after five years of public review, COLM had no practical attacks in the standard model. MIM found a structural flaw and built a forgery attack requiring no decryption queries, producing a valid ciphertext in two encryption queries.
+- SBC-VOLE (post-quantum signature scheme, ASIACRYPT 2025): Backed by a security proof, this scheme had no prior practical attacks. MIM found a flaw in its signature-size reduction mechanism and turned it into a key-recovery attack. Across all 6 parameter sets and both code variants in the official repository, it recovered the full secret key from a single known signature in 0.06 seconds.
+- ARADI (low-latency memory encryption cipher, NSA 2024): Because the design criteria for its parameters were not published, ARADI has been studied by external researchers, with prior practical key-recovery attacks reaching 5 rounds. Using algebraic patterns in its public constants, MIM extended practical key recovery to 8 rounds on a single core—recovering the full key in 2.4 to 16.0 seconds—and set new theoretical records for 9 to 12 rounds.
+3. Faster solvers for classic hard problems in public-key cryptography
+We also tested whether the model can build faster solvers when a scheme has no design flaws and relies on classic hard problems. Public-key and post-quantum cryptography rely on code-based, lattice-based, and multivariate problems. To measure their concrete hardness, the research community maintains public challenge benchmarks that guide parameter choices for NIST post-quantum standards.
+On these benchmarks, MIM combined mathematical simplification with low-level code optimization for modern processors. By exploiting hidden mathematical structure to shrink the search space, MIM beat records from recent papers and multi-GPU clusters while solving dozens of unbroken instances:
+- TII McEliece Challenges: This benchmark tests concrete security using challenge instances based on the McEliece cryptosystem, which underlies NIST candidate Classic McEliece. MIM developed a new algebraic recovery method that shrinks the equation systems by up to 6.59x. Across the official repository, it recovered secret keys for 94 instances, including 55 previously unsolved hard instances. On instances with prior public records, MIM solved them in 1.80 to 5.36 seconds on a single 64-core server—a 6,180x to 43,400x speedup over both the CRYPTO 2026 record (9.20 hours) and Anthropic&#39;s prior multi-GPU cluster solver.
+- HAWK (ASIACRYPT 2022, NIST Additional Digital Signatures Round 3 candidate): Anthropic previously solved the Lattice Isomorphism Problem for HAWK-256 in 3 hours and 42 minutes on a 96-core server, leading the authors to withdraw from the NIST competition. Building on that work, MIM improved both the algorithm and the implementation. Compared to Anthropic&#39;s analysis, it lowered bit-security estimates across all HAWK parameter sets by another 9.3 to 23.8 bits and recovered an equivalent secret key in 30 minutes on a single core—about a 690x gain in core-hours.
+Conclusion
+As language models find new attacks on their own, the bottleneck shifts from discovering attacks to verifying and assessing them. Working exploit code shows that an attack succeeds, but evaluating the security margins of cryptographic designs still depends on review by human cryptographers.
+This work focuses on academic designs, past competition candidates, and public challenge parameters, and does not affect deployed cryptographic standards.
+Following the principles of responsible research and disclosure, we shared our findings with the authors of the respective schemes in advance. We have also curated and validated the reasoning trajectories generated by MIM in the experiments described above, releasing them as technical reports and proof-of-concept code at https://github.com/MiniMax-AI/Research.
+We welcome cryptography and security researchers and developers to test and use MIM and explore the capabilities and limits of automated cryptanalysis with us. To apply for testing access, please send a brief introduction and a summary of your research background to developer@minimax.io. We will provide access to qualified researchers and developers.</pre>
+    </details>
+  </section>
+</article>
+
+<footer><p>Data updated 2026-12-12T06:26:25Z</p></footer>
+</body>
+</html>

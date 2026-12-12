@@ -1,100 +1,80 @@
-# Run report — 2026-12-11T06:17Z-local
+# Run report — 2026-12-12T06:19Z-local
 
-The last agent success was 2026-12-10T06:26Z, so the search used the 72 h minimum window (since 2026-12-08). Today is Friday, so there was no retrospective sweep.
+The last agent success was 2026-12-11T06:29Z, so the search used the 72 h minimum window (since 2026-12-09). Today is Saturday, so there was no retrospective sweep.
 
 ## Proposals and validator verdicts
 
 | Proposal | Verdict |
 |---|---|
-| add Anthropic "Alignment Risk Update: December 2026" (PDF, 2026-12-10), other, `loss_of_control`, restricted | **written** (doc 526, `anthropic-anthropic-model-7-internal-other`) |
-| add Anthropic "AI R&D Risk Update: December 2026" (PDF, 2026-12-10), other, `loss_of_control`, restricted | **written** (doc 527, `anthropic-anthropic-model-7-internal-other-2`) |
-| add Tencent Hy-Embodied-Apexio-1.0 technical report (arXiv 2612.13810, 2026-12-08), model_card, open_weight_restrictive, no safety evals | **written** (doc 528, `tencent-hunyuan-hy-embodied-apexio-1-0-model-card`) |
-| add StepFun Step 5 docs page (2026-12-01), model_card, closed, no safety evals | **written** (doc 529, `stepfun-step-5-model-card`) |
-| field_update related_urls on `palisade-research-gpt-5-4-independent-eval`: add the Palisade errata post `blog/self-replication-known-issues` as `other`, keeping the two existing URLs | **written** |
+| add OpenAI "GPT-6.3 Astra System Card" (PDF, 2026-12-11), system_card, closed, `cbrn` `cyber` `loss_of_control` `societal_harm` | **written** (doc 530, `openai-gpt-6-3-astra-system-card`) |
+| add SecureBio "Small Open-Weight Models Can Outscore PhD Virologists on Bio Knowledge Benchmarks" (Substack, 2026-12-11), independent_eval, open_weight_restrictive, `cbrn` | **written** (doc 531, `securebio-gemma-4-31b-independent-eval`) |
+| add Thinking Machines "Inkling 2 Mini Base Model Card" (2026-12-11), model_card, open_weight_permissive, release risk assessment only (no new evals, no domain tags) | **written** (doc 532, `thinking-machines-inkling-2-mini-base-model-card`) |
+| add Meta "PSIVal" research post (2026-12-11), other, no safety evals, openness omitted | **written** (doc 533, `meta-muse-wonder-full-other`) |
+| add MiniMax "Practical cryptanalysis with MiniMax's latest Internal Model" (2026-11-20), other, restricted, `cyber` | **written** (doc 534, `minimax-minimax-internal-model-mim-other`) |
+| field_update related_urls on `minimax-minimax-m4-model-card`: add `minimax.io/blog/m4` as `announcement`, keeping the HF papers link | **written** |
 
-## Task 1: Phase A candidates (first_seen 2026-12-11, 78 links)
+## Task 1: Phase A candidates (21 new links, first_seen 2026-12-12)
 
-**Anthropic risk updates (added).** The news post `news/risk-report-updates` links two full PDFs, each at its own stable anthropic.com URL:
-- **Alignment update:** misalignment risk rises from "very low" (rated "low") to "low". It includes Model 7 alignment evals and monitor-evasion experiments.
-- **AI R&D update:** Model 7 is the first model to cross Anthropic's "Automated R&D in key domains" threshold, and the risk is now "uncertain". It includes AECI acceleration estimates and mitigations, including the delayed pretraining run.
+**GPT-6.3 Astra system card (added).** Phase A surfaced the HTML landing page. The full 107-page PDF at the usual `/<slug>/<slug>.pdf` path is canonical, and the landing page and launch post are related URLs.
+- **Preparedness:** Critical for Cybersecurity (Chrome renderer arbitrary code execution in 90% of attempts vs 60% for GPT-6.2 Astra), High for Bio/Chem, and High for AI Self-Improvement (FGF Loss of Control Tier 1).
+- **Alignment:** the model is more likely to proceed without permission, and shows rising evaluation awareness.
+- **Safety evals:** mental-health and under-18 evals are included, so it is tagged `societal_harm`. There is no sycophancy eval, so it is not tagged `harmful_manipulation`.
+- **Availability:** public in ChatGPT and in the API as `gpt-6.3-astra`, so openness is `closed`.
+- **Third-party evals:** the card says results from the same-family third-party evaluations will be published "with a future release". Watch for them.
 
-How they were recorded:
-- Each PDF is its own row, and the news post is the `announcement` related URL on both. This follows the August Risk Report precedent (doc_type other).
-- `model_names` is "Anthropic Model 7 (internal)" (pseudonymous, not externally deployed), so openness is `restricted`.
+**SecureBio open-weight bio capabilities (added).**
+- **Scope:** 33 models at n=10 on VCT and HPCT, BioTIER refusal rates for 32 models, abliterated GLM-4.7-Flash and Nemotron 3.5 Lightning, and base vs post-trained pairs.
+- **Recording:** this follows the SecureBio precedent. The Substack post is canonical and the securebio.org copy is `co_published`.
+- **Openness:** `open_weight_restrictive` because of the Gemma terms.
 
-**Palisade "Investigating errors in Palisade's May paper on self-replication".** This is an errata/internal review of the cataloged self-replication eval. It corrects the headline rates:
-- Qwen3.5-122B-A10B: 6–19% → 1.4–9.6%
-- Qwen3.6-27B: 33% → 27.6%
-- GPT-5.4: 33% → 14.6%
+**Inkling 2 Mini Base (added, borderline).** This is a base checkpoint of the cataloged Inkling 2 Mini, but it has its own later announcement, its own card, and a release-specific risk assessment for unaligned open weights.
+- I followed the `baidu-ernie-5-5-flash-base-model-card` precedent and flagged the borderline in the justification.
+- `has_safety_evals` is true on the strength of the risk assessment. `risk_domains` is empty because the card runs no new evals and defers to the Inkling 2 Mini card.
 
-I attached it as a related URL rather than a second row for the same eval.
-
-**Hy-Embodied-Apexio-1.0 (added).** The 2026-11-27 friction entry recorded this as "pending, no model card". The tech report (arXiv, 8 Dec) and the GitHub README are now out, and independent press covered it.
-- Tencent's scope note includes flagship embodied agents.
-- The arXiv PDF is canonical, with the GitHub repo and the HF collection as related URLs.
+**Meta PSIVal (added).** This is a first-party long-horizon agent eval with measured pass rates for five named Muse models, matching the earlier Meta Muse evaluation posts cataloged as `other`. It has no safety eval.
 
 **Skipped:**
-- **Anthropic "Understanding the acceleration in AI capabilities":** an economic growth model of AI progress, not an evaluation of a named model.
-- **Anthropic Institute "Your thoughts on AI, 2026":** a public survey.
-- **Gemini Transcribe 1 / Live 1 model card:** single-task ASR, which is auxiliary. Its frontier-safety section only defers to the Gemini 3.1 Pro / 3.7 Flash results.
-- **AlphaFold Kinome:** a science model, not a covered class.
-- **UK AISI "first technical best practices":** generic guidance that evaluates no model. The cabinet-office link is navigation.
-- **RAND "Reducing Insider Risk at Frontier AI Labs":** not CAST/Canary eval output.
-- **Epoch context-cache data insight:** a cost/infrastructure measure, not a capability or safety eval.
-- **SaferAI (the full research index resurfaced, 45 links):**
-  - The items are commentary, policy memos and methodology papers.
-  - The "LLM-simulated expert judgement" technical report is from 2025 (it uses Claude 3.7 Sonnet), which is before the scope floor.
-  - The ratings and tracker pages rate companies, not models.
-- **Qwen-SVG paper:** a research method with no released model.
-- **Other papers and blog posts:** Xiaomi looped LMs, MiniMax Code harness, Baidu WaDi, NVIDIA FORM-HOI, and the NVIDIA HF blog posts. None is model documentation.
-- **NVIDIA Alpamayo-R1-10B:** an activity bump on a pre-floor (2025) repo.
-- **NVIDIA Kumo Labs collection, Nemotron-3.5-Parse discussions, Halos dataset:** out of scope (parse/dataset) or not documents.
-- **HF profile pages, secmomo.com:** a Fangcun product site.
+- DeepMind CANOS (power grids)
+- Epoch "Anthropic life sciences hiring" (a hiring data insight)
+- RAND-index AEF homepage and "Minimum Operating Conditions" (evaluator norms, no model evaluated)
+- HF items: WeMM-Embedding discussion, Steer-S1 and MedSWE-Bench papers, a perplexity scaling-law paper, nvidia/DVSM, Qwen3.8-27B-SoloSpec (a speculative-decoding draft), NV-KERMT (chemistry), a Ling-3.2-flash tag PR, and user profiles. All are out of class, or are not documents.
+- SecureBio author pages.
+
+The older candidates still in the file (first_seen 11-29 to 12-11) were triaged in earlier runs.
 
 ## Task 2: Targeted web search
 
 **Queries:**
 - system card / model card December 2026
-- day-by-day release lists (beevr.ai)
-- trusted-access programs, December 2026
-- METR / AISI / CAISI / Apollo / Transluce, December 2026
-- DeepSeek, Moonshot, Xiaomi / StepFun and Mistral, December 2026
-- LSVP / CVP; GPT-Rosalind / Daybreak / Gemini for Science / Claude Science
-- Gemini Flash Cyber / CodeMender / bioresilience
-- deploymentsafety.openai.com
-- reactions to Anthropic's Model 7 updates
+- model cards released 11 Dec with open weights
+- third-party evals of GPT-6.3 Astra
+- the BeevR day-by-day release list
+- trusted/vetted access programs, December 2026
+- METR / Apollo / AISI reports
+- Anthropic / DeepMind / xAI / DeepSeek December model cards
+- LSVP / GPT-Rosalind / Daybreak / Claude Science / Gemini for Science
+- MiniMax "Internal Model", in English and Chinese
 
 **Results:**
-- **StepFun Step 5 (Dec 1, API-only flagship, the successor to the cataloged Step 5 Preview): added.**
-  - The technical blog `stepfun.com/step-5` is an SPA shell that neither WebFetch nor read_doc can extract, so the fetchable `platform.stepfun.ai` docs page is canonical. The blog is recorded as the announcement.
-  - `distinct_model_release` is borderline (GA vs preview) and flagged in the justification.
-- **Already cataloged:**
-  - Nano Banana 3, Muse Ember 1.1 and the Expanding Dots system card
-  - UK AISI Kimi K3.1 Pro cyber ranges (Dec 8)
-  - METR's AI R&D acceleration assessment and the Nov-30 / Dec-1 notes
-  - the CVP news post, with both support articles already related, including the security requirements and their Dec 15 MFA cutoff
-  - Mistral "le Chonk", which is Mistral Large 4
-- **Out of class or not allowlisted:**
-  - Microsoft MAI Cyber 2 Flash (Microsoft is not allowlisted; a proposal is already in PROPOSALS.md from 2026-10-31)
-  - Mistral Crashtral (physics) and Clipstral (embedding)
-  - Ai2 SPECTER3
-  - Alibaba qwen-audio-3.1-understanding and HappyWan: help-page release listings only, no model card found
-- **No new documents:**
-  - DeepSeek: no V4.1 Pro or V5 yet; the "Abliterated" entries are third-party.
-  - Grok 4.8 is still in limited testing.
-  - No external review of Anthropic's December updates exists yet.
-  - LSVP, GPT-Rosalind, Claude Science and Gemini for Science have no new program pages.
-- **Silent orgs:** a jq group-by shows the newest-entry gaps. Palisade, poolside, SaferAI, RAND, CAISI, xAI and Xiaomi are all more than 14 days old. Searches found nothing new for them beyond the items above.
+- **MiniMax Internal Model (MIM).**
+  - On 11 Dec MiniMax said the public M4 has its cyber and cryptography capabilities attenuated, and that MIM is reserved for small-scale beta access by vetted institutions.
+  - I found no fetchable primary page for that 11 Dec statement. Press cites none, and it appears to have been issued on WeChat or another channel I couldn't fetch. So I proposed no access_policy row.
+  - The search did surface MiniMax's own 2026-11-20 MIM cryptanalysis post, which has first practical breaks of NIST candidates and an application path for testing access. It was uncatalogued, so I added it (restricted, `cyber`).
+  - The M4 launch post, which documents the attenuated cyber capabilities and the planned Cyber edition, is now linked to the M4 row.
+- **Already cataloged:** Qwen4-35B-A3B, Amazon Ergo 1.0 (card and system card), MiniMax M4 tech report, LSVP, all Daybreak documents, GPT-6.2 Astra third-party evals, and Muse Ember 1.1.
+- **No documents yet:**
+  - Anthropic Sonnet/Opus 5.6 are in limited beta only.
+  - Gemini 4 Krypton is a rumour.
+  - xAI and DeepSeek have released nothing new.
+  - The cryptographers' open letter asking for controlled access is advocacy, not a program document.
+- **Skipped, borderline:** MiniMax "Finance Last Exam" (blog, 2026-12-05). It is a lab-authored finance-workflow capability benchmark scoring 8 frontier models (Opus 5.5 at 50.2, M4 at 28.9). That is closer to a research benchmark than model documentation, and when in doubt I skip.
 
 ## Task 3: Citation mining
 
-The two Anthropic updates cite:
-- METR's October AI R&D assessment (cataloged);
-- the August Risk Report (cataloged);
-- the Fable 5.2 / Mythos 5.2 and Opus 5.5 system cards (cataloged);
-- the UK AISI Mythos 5 assessments (cataloged).
+- **GPT-6.3 Astra card:** cites the Preparedness Framework, the Frontier Governance Framework, the Model Misalignment Reporting Framework, and the Periodic Summary of Internal Use Catastrophic-Risk Assessments. The PF, FGF and the reports in that series are cataloged.
+- **SecureBio post:** cites the Anthropic GLM-5.3 abliteration study (cataloged, `anthropic-glm-5-3-other`) and the gpt-oss work (pre-floor).
 
-The Apexio report cites only model components (HY-Embodied-0.5 is cataloged). Nothing new qualified.
+Nothing new qualified.
 
 ## Task 4: Open issues
 
@@ -102,24 +82,18 @@ The Apexio report cites only model components (HY-Embodied-0.5 is cataloged). No
 
 ## Task 5: Blocked URLs
 
-- `blocked_escalations` and `not_found` are empty.
-- `phase_a_summary.blocked` lists six HF model pages with HTTP 429 at streak 2: Hy4, Hy4-flash, ERNIE-5.5-Flash-Base, ERNIE-Image, LingSante-3.1-flash and LingSante-3.1-air-VL.
-- I spot-checked Hy4 and LingSante-3.1-air-VL, and both return HTTP 200 with full cards. The pages are alive and the 429s are rate limiting.
+`blocked_escalations`, `phase_a_summary.blocked` and `not_found` are all empty.
 
 ## Task 6: Document updates
 
-The top 5 (v1304, v1056, v773, v1170, v924) are the same entries earlier runs judged to be noise, so nothing was annotated. This is logged as a recurrence; the fix proposal from 2026-10-28 already exists.
+The top 5 (v1304, v1056, v773, v1170, v924) are the same versions earlier runs judged to be noise. I spot-checked v1304 (Gemini 4 Hydrogen): it is a whole-file zero-width-character re-extraction. Nothing was annotated.
 
 ## Task 7: Friction
 
-Three recurrence entries:
-- the HF 429s (of 2026-11-22T06:25:40Z);
-- the API-only flagship invisible to HF-only indexes, this time StepFun Step 5 (of 2026-09-24T07:06:00Z);
-- the stuck updated_docs top 5 (of 2026-11-30T06:25:47Z).
+- **index_gap:** the MiniMax research blog is not indexed, and `minimax.io/news` is a client-rendered shell. The Nov 20 MIM post was missed for 22 days.
+- **other:** the MiniMax 11 Dec tiered-release statement has no fetchable primary source.
+- **recurrence:** the stuck updated_docs top 5 (of 2026-11-30T06:25:47Z).
 
 ## Task 8: Proposals
 
-None. Each problem seen today is already covered in PROPOSALS.md:
-- the stuck queue (2026-10-28);
-- Microsoft not being allowlisted (2026-10-31);
-- the named-model gate for internal models (2026-09-29).
+I filed "Add minimax.io/blog as a MiniMax index URL (minimax.io/news is a client-rendered shell)". `/blog` fetches with server-rendered post titles.

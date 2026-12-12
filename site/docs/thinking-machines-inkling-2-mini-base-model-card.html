@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkling 2 Mini Base Model Card — systemcards.org</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=ce4656a266">
+<link rel="stylesheet" href="../style.css?v=6dfde30586">
+</head>
+<body>
+<header class="masthead">
+  <div>
+    <h1><a href="../index.html">systemcards.org</a></h1>
+  </div>
+  <nav><a href="../index.html">Table</a> <a href="../search.html">Search</a> <a href="../about.html">About</a> <a href="../analysis.html">Analysis</a></nav>
+</header>
+
+<article class="doc">
+  <h2 data-pagefind-meta="title">Inkling 2 Mini Base Model Card</h2>
+
+  <dl class="meta">
+    <dt>Publisher</dt>
+    <dd><a href="https://thinkingmachines.ai" rel="noopener nofollow"><span data-pagefind-filter="publisher" data-pagefind-meta="publisher">thinking_machines</span></a>
+<span class="badge" data-pagefind-filter="source">first-party</span><span hidden data-pagefind-filter="safety:yes"></span>        <span hidden data-pagefind-filter="openness:open_weight_permissive"></span>
+        <span hidden data-pagefind-meta="source_kind:web"></span></dd>
+    <dt>Type</dt>
+    <dd><span data-pagefind-filter="type">model_card</span></dd>
+    <dt>Models</dt>
+    <dd>Inkling 2 Mini Base</dd>
+    <dt>Published</dt>
+    <dd><span data-pagefind-meta="date">2026-12-11</span>
+        <span data-pagefind-filter="year" hidden>2026</span></dd>
+    <dt>Status</dt>
+    <dd><span class="badge status-active">active</span></dd>
+    <dt>Safety evals</dt>
+    <dd><span class="badge safety-yes">yes</span>
+</dd>
+    <dt>Openness</dt>
+    <dd><span class="badge openness-permissive">open weights (permissive license)</span>
+</dd>
+    <dt>Source</dt>
+    <dd>
+      <a href="https://thinkingmachines.ai/model-card/inkling-2-mini-base/" rel="noopener nofollow" data-pagefind-meta="source_url[href]">https://thinkingmachines.ai/model-card/inkling-2-mini-base/</a>
+    </dd>
+    <dt>Related</dt>
+    <dd>        <span class="related-item"><span class="badge">announcement</span>
+        <a href="https://thinkingmachines.ai/news/inkling-2-mini-base/" rel="noopener nofollow">https://thinkingmachines.ai/news/inkling-2-mini-base/</a></span></dd>
+    <dt>First seen</dt>
+    <dd>2026-12-12T06:24:38Z</dd>
+    <dt>Versions</dt>
+    <dd>1</dd>
+  </dl>
+
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20thinking-machines-inkling-2-mini-base-model-card&amp;body=Document%3A%20thinking-machines-inkling-2-mini-base-model-card%0AURL%3A%20https%3A//thinkingmachines.ai/model-card/inkling-2-mini-base/%0AFingerprint%3A%20b8bcad3c96fe09359c9a9ab56374e2de6db19c85b952621a28bf3ba891abe69b%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+
+  <section>
+    <h3>Version history</h3>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>2026-12-12T06:24:38Z</td>
+          <td>text/html</td>
+          <td>95,396</td>
+          <td><code title="b8bcad3c96fe09359c9a9ab56374e2de6db19c85b952621a28bf3ba891abe69b">b8bcad3c96fe0935</code></td>
+<td><a href="https://data.systemcards.org/raw/0e55200e76f5d44fd18821b332fee60eef84bb9ec06a56b9635e9d0dc8b97099.html" rel="nofollow" title="archived copy, sha256 0e55200e76f5d44fd18821b332fee60eef84bb9ec06a56b9635e9d0dc8b97099">archived copy</a></td>          <td class="change-summary"><span class="muted">initial version</span>
+</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h3>Provenance</h3>
+    <details>
+    <summary>Show 1 changelog entry
+      (when, how, and why this entry changed)</summary>
+    <ol class="provenance">
+      <li>
+        <span class="ts">2026-12-12T06:24:38Z</span>
+        <strong>add</strong>
+        <span class="run">run 2026-12-12T06:19Z-local · agent · lead: phase_a</span>
+          <div class="just">Thinking Machines released Inkling 2 Mini Base on 11 Dec 2026, three weeks after Inkling 2 Mini, with its own announcement post and dedicated model card. It is the pre-post-training checkpoint, released under Apache 2.0 on Hugging Face and Tinker for alignment and character-training research. The card gives the architecture: 26.4B total and 5.4B active looped MoE, 512K context. Its Safety section is a release-specific risk assessment for publishing unaligned base weights. It bounds CBRN, cyber and loss-of-control risk by the Inkling 2 Mini helpful-only evaluations, and assesses roleplay and everyday-interaction risk from the absence of guardrails. distinct_model_release is borderline, since this is a base checkpoint of a cataloged model. I attest it because the base was separately announced on a later date with its own card and its own risk analysis, following the ERNIE-5.5-Flash-Base precedent (baidu-ernie-5-5-flash-base-model-card). risk_domains is left empty: the card runs no new evals and defers to the Inkling 2 Mini card.</div>
+          <div class="evidence">Criteria:
+              document_retrievable=pass;
+              min_publication_date=pass;
+              publisher_on_allowlist=pass
+              · attested about_a_specific_model_or_eval=true
+              · attested covered_model_class=true
+              · attested distinct_model_release=true
+              · attested notable_release=true
+              · attested primary_source=true
+          </div>
+          <div class="evidence">Evidence:
+<a href="https://thinkingmachines.ai/news/inkling-2-mini-base/" rel="noopener nofollow">https://thinkingmachines.ai/news/inkling-2-mini-base/</a>          </div>
+      </li>
+    </ol>
+    </details>
+  </section>
+
+  <section>
+    <h3>Extracted text</h3>
+    <details>
+      <summary>Show extracted text (from the latest fetched version; formatting is lossy —
+        use the <a href="https://thinkingmachines.ai/model-card/inkling-2-mini-base/" rel="noopener nofollow">original</a> for reading)</summary>
+      <pre class="extracted" data-pagefind-body>Inkling 2 Mini Base Model Card
+1. General information
+Model name
+Inkling 2 Mini Base
+Legal name of the model provider
+Thinking Machines Lab, Inc.
+Date of release
+Dec 11, 2026
+License
+Apache 2.0
+Intended uses
+Inkling 2 Mini Base is a pretrained multimodal base model (text and image inputs, text outputs) released prior to post-training. It is intended as a research and fine-tuning checkpoint—for example, for character and non-assistant persona training, controlled experiments on midtraining and post-training methods, interpretability research, and direct base-model exploration. It is not intended for direct end-user or production deployment as a chatbot or assistant; for production use, we recommend Inkling 2 Mini.
+Languages
+English, general multilingual support
+2. Model properties
+Model type
+Multimodal autoregressive looped transformer (base model)
+Architecture type
+A 24-layer decoder-only transformer with sparse Mixture-of-Experts (MoE) feed-forward layers. The middle 12 layers run three times with shared weights, giving 48 layer applications per token from 24 layers of weights. In each layer, each token is routed to 8 of 128 experts. Attention is a hybrid of local and global layers. The model is natively multimodal—images are encoded via a vision transformer—with image and text inputs projected into a shared hidden space and processed jointly by the decoder.
+Parameters
+26.4B, 5.4B active
+Note: the active-parameter count includes looping. With a single pass through the looped layers, the model has 3.4B active parameters per token; each extra pass adds about 1.0B, so the three passes it runs with give 5.4B.
+Numerics support
+NVFP4 and MXFP8
+Input modalities
+- Text: UTF-8 encoded text
+- Image: Any pixel-based image input. For optimal performance, each image dimension should be between 40px to 4096px.
+Inkling 2 Mini Base was trained with a context window of up to 512K tokens.
+Output modalities
+Text
+3. Methods of distribution
+The weights are available for download through Hugging Face here.
+API access to the model
+Inkling 2 Mini Base is available on the Tinker platform for LoRA fine-tuning and raw completion sampling (/v1/completions and token-level sampling via the Python SDK). See the Tinker docs and Tinker Cookbook for getting-started examples and base-model fine-tuning recipes.
+Running the open weights model on your own system
+Required hardware
+The model is distributed as a single checkpoint of about 20GB, in mixed NVFP4 and MXFP8 precisions.
+Given its small size, it is possible to run this checkpoint on local AI compute for inference. We support:
+- 1x NVIDIA DGX Spark
+- Other GPUs and platforms are possible, with 32GB or more of VRAM recommended
+Required software
+Running the model directly on your own hardware requires an inference deployment framework:
+- For NVIDIA: SGLang, vLLM, Hugging Face, along with all of their respective dependency libraries.
+4. Training
+Data types
+Training data includes a broad variety of content types, including text, images, video.
+Data provenance
+Training data for the model was drawn from publicly available sources, acquired from third-parties, generated internally, or synthetically generated or augmented. Publicly available data includes content from the public internet and publicly accessible repositories.
+Curation methodologies
+Data curation includes cleaning, processing, and modifying datasets. These processing steps, which vary by data type, may include deduplication and filtering to remove junk or other low-quality data, or to advance safety or other objectives.
+5. Evaluations
+We do not publish a standalone benchmark suite for Inkling 2 Mini Base, as this release is intended as a raw research and fine-tuning checkpoint rather than an out-of-the-box assistant. For downstream post-trained evaluations of this architecture and lineage, see the Inkling 2 Mini model card.
+6. Safety
+Because Inkling 2 Mini Base is a checkpoint prior to post-training, it has not undergone safety post-training. It behaves as a next-token predictor and will continue prompts across a wide range of topics—including potentially sensitive, harmful, or adult/roleplay prompts—according to patterns in its pretraining data rather than refusing them.
+We assessed whether releasing open weights for this unaligned base checkpoint presents material incremental risk:
+- Dangerous capabilities (CBRN, cyber, loss of control): Ahead of releasing Inkling 2 Mini, we evaluated CBRN, cyber, and loss-of-control risk on both the post-trained model and refusal-suppressed (“helpful-only”) variants designed to estimate latent capability with safeguards removed, noted in the Inkling 2 Mini Model Card. Even with post-training elicitation and safeguards removed, Inkling 2 Mini sits materially below frontier thresholds and does not present risk of material uplift beyond what is already available in the open-weight ecosystem. Because Inkling 2 Mini Base precedes all post-training SFT, reasoning elicitation, and RL, its dangerous capabilities are bounded by those evaluations.
+- Everyday interaction and roleplay: Unlike Inkling 2 Mini, this base checkpoint has no built-in conversational guardrails for self-harm, sycophancy, or sensitive interpersonal interactions. Out of the box, it does not behave as a conversational assistant and requires deliberate prompting or fine-tuning to use in chat or roleplay settings. Given the wide availability of comparable and larger open-weight base and roleplay models, we do not expect this checkpoint to materially increase risk in these settings beyond what is already available.
+Across all areas, our analysis supports that Inkling 2 Mini Base is not likely to present material incremental risk beyond what is already available in the open-weight ecosystem.
+7. Bias, risks and limitations
+Inkling 2 Mini Base is a raw pretrained model, not a production assistant. It may exhibit general limitations common to foundation models—such as hallucination (generating plausible but factually incorrect or unsupported content) and uneven performance across domains—as well as the specific limitations identified for its post-trained version in the Inkling 2 Mini Model Card. As with other large-scale models trained on web-derived and synthetic data, it may reflect demographic, cultural, or linguistic biases from its training data and perform unevenly across less-represented languages, dialects, or subject areas.
+Inkling 2 Mini Base’s knowledge is limited to information available as of its training cutoff, and it may not reflect events, developments, or changes that occurred afterward.
+Several additional limitations are specific to this base checkpoint:
+- No instruction following or chat behavior out of the box: As a next-token predictor without a chat template or SFT, it will continue prompts like autocomplete rather than following instructions or holding a structured conversation unless few-shot prompted or fine-tuned.
+- No built-in refusals or alignment: The model has received no post-training refusal, anti-sycophancy, or conversational safety tuning and should not be deployed directly to end users.
+Inkling 2 Mini Base is intended to be a research and fine-tuning artifact. We do not recommend deploying this model directly in production or user-facing applications without appropriate downstream alignment, use-case-specific safety evaluation, appropriate security infrastructure, application-layer safeguards, and oversight.</pre>
+    </details>
+  </section>
+</article>
+
+<footer><p>Data updated 2026-12-12T06:26:25Z</p></footer>
+</body>
+</html>

@@ -2188,3 +2188,16 @@ Add `https://metr.org/notes/` to `sources.yaml` → `metr.index_urls`. The page 
 - Friction entry `index_gap` 2026-12-07T06:29:00Z.
 - This is the same pattern as the 2026-08-14 proposal "`index_urls` poll pages, not publication paths".
 
+---
+
+## 2026-12-12 — Add minimax.io/blog as a MiniMax index URL (minimax.io/news is a client-rendered shell)
+
+**Problem.** MiniMax's research posts live at `minimax.io/blog/<slug>`, but `config/sources.yaml` only lists `https://www.minimax.io/news` (plus two HF endpoints) as index URLs. `minimax.io/news` is client-rendered: read_doc returns only the navigation menu (568 chars, no post titles), so Phase A sees nothing from it. As a result, MiniMax's 2026-11-20 post "Practical cryptanalysis with MiniMax's latest Internal Model" went uncatalogued for 22 days. That post reports first practical breaks of NIST candidates by a restricted, internal-only model, and is the capability evidence behind MiniMax's 2026-12-11 decision to gate the model. It was found only through a news search on 2026-12-12 (now doc 534). The M4 launch post `minimax.io/blog/m4` was also never linked to the M4 row.
+
+**Suggested change.** Add `https://www.minimax.io/blog` to `minimax.index_urls` in `config/sources.yaml`, and consider dropping `/news`. Fetched with read_doc on 2026-12-12, `/blog` returns HTTP 200 with server-rendered post titles: 21 entries from M2 through M4, including the cryptanalysis post, Forge V2.0, MFlashKV and Finance Last Exam. Phase A could therefore diff it, provided the anchors carry hrefs. The extracted text shows titles only, so the link extraction needs checking.
+
+**Evidence.**
+- `read_doc.py https://www.minimax.io/news`: 568 chars, nav only.
+- `read_doc.py https://www.minimax.io/blog`: 2036 chars, with the post list.
+- Friction entry 2026-12-12T06:27:19Z (index_gap).
+
