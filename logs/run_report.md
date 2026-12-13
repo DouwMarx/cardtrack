@@ -1,80 +1,81 @@
-# Run report — 2026-12-12T06:19Z-local
+# Run report — 2026-12-13T06:18Z-local
 
-The last agent success was 2026-12-11T06:29Z, so the search used the 72 h minimum window (since 2026-12-09). Today is Saturday, so there was no retrospective sweep.
+The last agent success was 2026-12-12T06:28Z, so the search used the 72 h minimum window (since 2026-12-10). Today is Sunday, so there was no retrospective sweep.
 
 ## Proposals and validator verdicts
 
 | Proposal | Verdict |
 |---|---|
-| add OpenAI "GPT-6.3 Astra System Card" (PDF, 2026-12-11), system_card, closed, `cbrn` `cyber` `loss_of_control` `societal_harm` | **written** (doc 530, `openai-gpt-6-3-astra-system-card`) |
-| add SecureBio "Small Open-Weight Models Can Outscore PhD Virologists on Bio Knowledge Benchmarks" (Substack, 2026-12-11), independent_eval, open_weight_restrictive, `cbrn` | **written** (doc 531, `securebio-gemma-4-31b-independent-eval`) |
-| add Thinking Machines "Inkling 2 Mini Base Model Card" (2026-12-11), model_card, open_weight_permissive, release risk assessment only (no new evals, no domain tags) | **written** (doc 532, `thinking-machines-inkling-2-mini-base-model-card`) |
-| add Meta "PSIVal" research post (2026-12-11), other, no safety evals, openness omitted | **written** (doc 533, `meta-muse-wonder-full-other`) |
-| add MiniMax "Practical cryptanalysis with MiniMax's latest Internal Model" (2026-11-20), other, restricted, `cyber` | **written** (doc 534, `minimax-minimax-internal-model-mim-other`) |
-| field_update related_urls on `minimax-minimax-m4-model-card`: add `minimax.io/blog/m4` as `announcement`, keeping the HF papers link | **written** |
+| add MiniMax "MiniMax-H3-Image Model Card" (HF, 2026-11-10), model_card, open_weight_restrictive, no safety evals, no domain tags (source: citation) | **written** (doc 535, `minimax-minimax-h3-image-model-card`) |
+| status_change `minimax-minimax-h3-image-model-card` → `removed` (self-correction: the minimax scope note excludes image models) | **written** |
 
-## Task 1: Phase A candidates (21 new links, first_seen 2026-12-12)
+**Net effect: no new rows.**
 
-**GPT-6.3 Astra system card (added).** Phase A surfaced the HTML landing page. The full 107-page PDF at the usual `/<slug>/<slug>.pdf` path is canonical, and the landing page and launch post are related URLs.
-- **Preparedness:** Critical for Cybersecurity (Chrome renderer arbitrary code execution in 90% of attempts vs 60% for GPT-6.2 Astra), High for Bio/Chem, and High for AI Self-Improvement (FGF Loss of Control Tier 1).
-- **Alignment:** the model is more likely to proceed without permission, and shows rising evaluation awareness.
-- **Safety evals:** mental-health and under-18 evals are included, so it is tagged `societal_harm`. There is no sycophancy eval, so it is not tagged `harmful_manipulation`.
-- **Availability:** public in ChatGPT and in the API as `gpt-6.3-astra`, so openness is `closed`.
-- **Third-party evals:** the card says results from the same-family third-party evaluations will be published "with a future release". Watch for them.
+I added H3-Image and only then read the minimax scope note in `config/sources.yaml`: "NOT: Hailuo video, Speech/TTS, music, image models". I should have checked it first. Because the note is binding, I removed the row.
 
-**SecureBio open-weight bio capabilities (added).**
-- **Scope:** 33 models at n=10 on VCT and HPCT, BioTIER refusal rates for 32 models, abliterated GLM-4.7-Flash and Nemotron 3.5 Lightning, and base vs post-trained pairs.
-- **Recording:** this follows the SecureBio precedent. The Substack post is canonical and the securebio.org copy is `co_published`.
-- **Openness:** `open_weight_restrictive` because of the Gemma terms.
+The note is out of step with the corpus. The H3 (video/omni) and Music 3 rows are already cataloged, so either the note is stale or those rows are out of scope. I logged this as friction (ambiguous_criteria) and filed a PROPOSALS.md entry asking the operator to pick one. If the note is stale, doc 535 only needs a status_change back to `active`.
 
-**Inkling 2 Mini Base (added, borderline).** This is a base checkpoint of the cataloged Inkling 2 Mini, but it has its own later announcement, its own card, and a release-specific risk assessment for unaligned open weights.
-- I followed the `baidu-ernie-5-5-flash-base-model-card` precedent and flagged the borderline in the justification.
-- `has_safety_evals` is true on the strength of the risk assessment. `risk_domains` is empty because the card runs no new evals and defers to the Inkling 2 Mini card.
-
-**Meta PSIVal (added).** This is a first-party long-horizon agent eval with measured pass rates for five named Muse models, matching the earlier Meta Muse evaluation posts cataloged as `other`. It has no safety eval.
+## Task 1: Phase A candidates (11 new links, first_seen 2026-12-13)
 
 **Skipped:**
-- DeepMind CANOS (power grids)
-- Epoch "Anthropic life sciences hiring" (a hiring data insight)
-- RAND-index AEF homepage and "Minimum Operating Conditions" (evaluator norms, no model evaluated)
-- HF items: WeMM-Embedding discussion, Steer-S1 and MedSWE-Bench papers, a perplexity scaling-law paper, nvidia/DVSM, Qwen3.8-27B-SoloSpec (a speculative-decoding draft), NV-KERMT (chemistry), a Ling-3.2-flash tag PR, and user profiles. All are out of class, or are not documents.
-- SecureBio author pages.
-
-The older candidates still in the file (first_seen 11-29 to 12-11) were triaged in earlier runs.
+- **`metr.org/risk-assessment/`:** a hub page listing METR's current and previous risk-assessment exercises, with no document of its own.
+  - Everything it links that qualifies is already cataloged: the Frontier Risk Report PDF, the AI R&D acceleration assessment, the HF incident investigation, and both monitoring red-teams.
+  - Two linked lab posts describe evaluator arrangements and name no model, so they fail the named-model test:
+    - OpenAI "Our first phase of embedded assessments": Apollo, METR, Transluce and Goodfire are given access to the largest RL run.
+    - Anthropic "An update on independent evaluators": METR gets employee-like access, and three access tiers for evaluators are described.
+  - Watch for the METR and Apollo reports these engagements promise.
+- **`metr.org/blog/2024-02-29-metr-task-standard/`:** published before the scope floor.
+- **Qwen-Image-HD paper (HF papers 2611.32736):** a research paper with no released model ("No model linking this paper").
+- **Other HF links:**
+  - SoloSpec adapters (nvidia Nemotron-3.5-Lightning / diffusiongemma) are speculative-decoding drafts, which are auxiliary.
+  - OmniEVIE and UBTree discussion threads are not documents.
+  - One profile page.
 
 ## Task 2: Targeted web search
 
 **Queries:**
-- system card / model card December 2026
-- model cards released 11 Dec with open weights
-- third-party evals of GPT-6.3 Astra
-- the BeevR day-by-day release list
+- system card December 2026
+- model cards from 12 Dec
+- GPT-6.3 Astra third-party evals (METR / AISI / Apollo)
 - trusted/vetted access programs, December 2026
-- METR / Apollo / AISI reports
-- Anthropic / DeepMind / xAI / DeepSeek December model cards
-- LSVP / GPT-Rosalind / Daybreak / Claude Science / Gemini for Science
-- MiniMax "Internal Model", in English and Chinese
+- Anthropic December system card
+- Gemini model card December 2026
+- open-weight releases 11–12 Dec
+- LSVP / Claude Science / Gemini for Science / GPT-Rosalind
+- AISI / CAISI December reports
+- DeepSeek / Moonshot / Zhipu / Qwen December
+- Apollo / Epoch / SecureBio / Transluce December
+- Grok / Llama / Mistral / Muse
+- "Kimi K3.1 Pro Cyber"
+- FAR.AI / Palisade / Irregular
+- the ai.info daily digest for 2026-12-13
 
 **Results:**
-- **MiniMax Internal Model (MIM).**
-  - On 11 Dec MiniMax said the public M4 has its cyber and cryptography capabilities attenuated, and that MIM is reserved for small-scale beta access by vetted institutions.
-  - I found no fetchable primary page for that 11 Dec statement. Press cites none, and it appears to have been issued on WeChat or another channel I couldn't fetch. So I proposed no access_policy row.
-  - The search did surface MiniMax's own 2026-11-20 MIM cryptanalysis post, which has first practical breaks of NIST candidates and an application path for testing access. It was uncatalogued, so I added it (restricted, `cyber`).
-  - The M4 launch post, which documents the attenuated cyber capabilities and the planned Cyber edition, is now linked to the M4 row.
-- **Already cataloged:** Qwen4-35B-A3B, Amazon Ergo 1.0 (card and system card), MiniMax M4 tech report, LSVP, all Daybreak documents, GPT-6.2 Astra third-party evals, and Muse Ember 1.1.
-- **No documents yet:**
-  - Anthropic Sonnet/Opus 5.6 are in limited beta only.
-  - Gemini 4 Krypton is a rumour.
-  - xAI and DeepSeek have released nothing new.
-  - The cryptographers' open letter asking for controlled access is advocacy, not a program document.
-- **Skipped, borderline:** MiniMax "Finance Last Exam" (blog, 2026-12-05). It is a lab-authored finance-workflow capability benchmark scoring 8 frontier models (Opus 5.5 at 50.2, M4 at 28.9). That is closer to a research benchmark than model documentation, and when in doubt I skip.
+- **Already cataloged or already triaged:**
+  - GPT-6.3 Astra card; Kimi K3.1 Pro (card, plus FAR.AI, SecureBio and UK AISI evals); GLM-5.4; Gemini 4 Audio; Gemini 4 Carbon; Rosalind/LSVP rows.
+  - The SecureBio open-weight virology post (added yesterday).
+  - The AISI monitorability report.
+  - Gemini Transcribe 1 (single-task ASR, which is auxiliary, skipped 12-11).
+  - Microsoft MAI Cyber 2 Flash: Microsoft is not allowlisted, and the publisher proposal from 2026-10-31 is still open in PROPOSALS.md. This is one more restricted-access MAI model, and it adds to that proposal's case.
+- **Claude Science:** the changelog banner says the standalone desktop app is moving into Claude. The app works until 2026-12-16 (2027-01-08 for Enterprise). This is a product migration, not a change in access gating, so I proposed nothing. The Claude Science and LSVP rows already exist.
+- **"Kimi K3.1 Pro Cyber" (2026-12-08):** this appears only in an aggregator timeline. I found no Moonshot primary source, so I skipped it.
+- **Not allowlisted, so not proposed:**
+  - Zyphra ZAYA1.5-8B-Diffusion (Apache 2.0)
+  - Cloudflare Clef 2
+  - TÜBİTAK BİLGEM Bilge models
+  - Cohere Transcribe 2 (also ASR, which is auxiliary)
+  - Nanbeige4.3-3B
+  - Vidu S3
+  - Modal Cyber Defense Program
+  - FLI AI Safety Index Winter 2026 (it grades companies, and FLI is not allowlisted)
+  - None of these looked prominent enough to justify a new publisher proposal.
+- **Nothing new from:** xAI (Grok 4.7 is still the latest), Mistral, DeepSeek, Anthropic (Sonnet/Opus 5.6 are still in limited beta), or the named access programs (no new program pages).
 
 ## Task 3: Citation mining
 
-- **GPT-6.3 Astra card:** cites the Preparedness Framework, the Frontier Governance Framework, the Model Misalignment Reporting Framework, and the Periodic Summary of Internal Use Catastrophic-Risk Assessments. The PF, FGF and the reports in that series are cataloged.
-- **SecureBio post:** cites the Anthropic GLM-5.3 abliteration study (cataloged, `anthropic-glm-5-3-other`) and the gpt-oss work (pre-floor).
-
-Nothing new qualified.
+- **MiniMax MIM cryptanalysis post (added 12-12):** it links M4, M3.1 Flash, M3 and H3, all cataloged. It also links H3-Image, which was uncatalogued; that led to the add and removal above. The H3 family page lists only third-party derivatives and an H3 architecture article.
+- **Meta PSIVal:** it links only Muse product pages. Muse Spark Open and Muse Glimmer are cataloged.
+- **GPT-6.3 Astra and SecureBio:** both were mined yesterday.
 
 ## Task 4: Open issues
 
@@ -82,18 +83,21 @@ Nothing new qualified.
 
 ## Task 5: Blocked URLs
 
-`blocked_escalations`, `phase_a_summary.blocked` and `not_found` are all empty.
+`blocked_escalations` is empty. `phase_a_summary.blocked` lists four HF pages with HTTP 429, streak 1: tencent/Hy4, tencent/Hy4-flash, baidu/ERNIE-5.5-Flash-Base and baidu/ERNIE-Image. I re-fetched Hy4 and ERNIE-Image with `read_doc` and both returned 200. All four look like transient rate-limiting, not dead pages. `not_found` is empty.
 
 ## Task 6: Document updates
 
-The top 5 (v1304, v1056, v773, v1170, v924) are the same versions earlier runs judged to be noise. I spot-checked v1304 (Gemini 4 Hydrogen): it is a whole-file zero-width-character re-extraction. Nothing was annotated.
+The top 5 are again v1304, v1056, v773, v1170 and v924, all judged noise in earlier runs. I re-read two:
+- v924 (Mythos Preview robotics post): restored headings, a dropped task table and a removed newsletter blurb. This is extraction noise.
+- v773 (DeepSeek V4.1 Flash HF card): an HF usage-snippet swap.
+
+I also checked Fable 5.1 v1463 further down the queue. It is the testimonial carousel already judged noise on 12-05. Nothing was annotated.
 
 ## Task 7: Friction
 
-- **index_gap:** the MiniMax research blog is not indexed, and `minimax.io/news` is a client-rendered shell. The Nov 20 MIM post was missed for 22 days.
-- **other:** the MiniMax 11 Dec tiered-release statement has no fetchable primary source.
 - **recurrence:** the stuck updated_docs top 5 (of 2026-11-30T06:25:47Z).
+- **ambiguous_criteria:** the MiniMax scope note contradicts the cataloged H3 and Music 3 rows.
 
 ## Task 8: Proposals
 
-I filed "Add minimax.io/blog as a MiniMax index URL (minimax.io/news is a client-rendered shell)". `/blog` fetches with server-rendered post titles.
+I filed "MiniMax scope note excludes image/video/music models that the corpus already catalogs (H3, Music 3)". It asks the operator either to update the note to cover the H3 omni/image/video models and restore doc 535, or to remove the H3 and Music 3 rows.

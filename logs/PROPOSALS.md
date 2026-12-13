@@ -2201,3 +2201,16 @@ Add `https://metr.org/notes/` to `sources.yaml` → `metr.index_urls`. The page 
 - `read_doc.py https://www.minimax.io/blog`: 2036 chars, with the post list.
 - Friction entry 2026-12-12T06:27:19Z (index_gap).
 
+---
+
+## 2026-12-13 — MiniMax scope note excludes image/video/music models that the corpus already catalogs (H3, Music 3)
+
+**Problem.** The `minimax` scope note in `config/sources.yaml` reads "MiniMax-M LLM line (M2.x, M3) and their technical reports. NOT: Hailuo video, Speech/TTS, music, image models." The corpus does not follow it. It already holds `minimax-minimax-h3-model-card` (H3, which MiniMax's own https://www.minimax.io/h3-family page lists under "Flagship Video Models") and `minimax-minimax-music-3-model-card`. It also holds the M4 row and the restricted MiniMax Internal Model cryptanalysis row (`minimax-minimax-internal-model-mim-other`), neither of which is "M2.x, M3". Agents are told they MUST honor scope notes. As a result, today's run added and then removed MiniMax H3-Image (https://huggingface.co/MiniMaxAI/MiniMax-H3-Image): an open-weight 33.1B DiT image generation and editing model released 2026-11-10 with its own blog post (minimax.io/blog/minimax-h3-image), press coverage, and ~1.1M monthly downloads. Image and video generation are covered classes in `criteria.yaml`, so the note is the only thing excluding it.
+
+**Suggested change.** Pick one:
+(a) Update the note to match what is cataloged, e.g. "MiniMax-M LLM line (M2.x, M3, M4), H3 omni/video/image open-weight foundation models with their cards and technical reports, and MiniMax research/eval reports on named models (e.g. MIM). NOT: Hailuo product pages, single-task Speech/TTS, third-party H3 derivatives." Then restore `minimax-minimax-h3-image-model-card` (status_change back to active).
+(b) Keep the note as written, and remove the H3 and Music 3 rows so the corpus matches it.
+Option (a) fits the covered_model_class definition, which explicitly includes image, video and music generation.
+
+**Evidence.** config/sources.yaml (minimax entry); logs/state_summary.json rows minimax-minimax-h3-model-card, minimax-minimax-music-3-model-card, minimax-minimax-m4-model-card, minimax-minimax-internal-model-mim-other; changelog for run 2026-12-13T06:18Z-local (doc 535 add, then status_change to removed); friction entry ts 2026-12-13T06:27:15Z.
+
