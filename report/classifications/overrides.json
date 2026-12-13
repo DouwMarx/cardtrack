@@ -254,5 +254,19 @@
   "category": "content_minor",
   "flags": {},
   "reason": "Flag correction only (license_change cleared), checked by the unattended run 2026-11-29: the old capture v830 (253 characters) holds no licence text; the 'Apache 2.0' label arrives with the same docs-template redesign as v1355. Category kept."
+ },
+ {
+  "slug": "anthropic-claude-fable-5-2-access-policy",
+  "version": 1477,
+  "category": "extraction_noise",
+  "flags": {},
+  "reason": "Raw HTML of both v1206 and v1477 contains all 22 testimonial quotes (4 of 4 probe fragments each, e.g. 'The model is in my head', 'data-eng-bench', 'roughly doubled the vulnerability'); the earlier extraction rendered the carousel as a counter. Same extractor change as anthropic-claude-fable-5-1-access-policy v1463 (2026-12-05). No dated edit on the page. Verified against data/raw by the unattended run 2026-12-13."
+ },
+ {
+  "slug": "mistral-leanstral-1-5-model-card",
+  "version": 1542,
+  "category": "extraction_noise",
+  "flags": {},
+  "reason": "The spec-table row (Apache 2.0, 119B, 6.5B active, 256K) is present in the raw capture of both v1355 and v1542; only the extracted text of v1542 lost the table. docs.mistral.ai is JavaScript-rendered and the extractor's table capture is unstable there. license_change cleared. Verified against data/raw by the unattended run 2026-12-13."
  }
 ]

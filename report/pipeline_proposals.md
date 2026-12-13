@@ -534,3 +534,44 @@ the day at the same request count; in the reverse order it mints furniture faste
 - **Report-runner note.** `standing_figs.py` corrections list gained A147 (Inkling 2 Mini headline active parameters
   3.4B to 5.4B, footnote value promoted, no note) and `fig_timeline` now labels every second week. The lead gained item
   7 (Claude Science data-locality wording, dated changelog) and the Daybreak rewrite joined item 2 and the cyber table.
+
+## 17. Additions from 2026-12-13 (standing report, snapshot 2026-12-13T02:00Z after the 12 December run)
+
+- **Drift annotation wrong on the only pair that carried it this week, the Daybreak page again.** openai-gpt-5-6-sol-
+  access-policy v1399 to v1517 was annotated "Extractor drift: 1 line(s) missing from the extracted text are still
+  present in the raw capture; not a publisher deletion". `out/scratch/rawcheck_1213.py`: 3 of the 5 deleted lines are
+  absent from the new raw HTML and 14 of the 19 added lines are absent from the old one; the page's application
+  section was rewritten (individual Blue approval is Codex-only, Red via account director; A149 in the report).
+  Twelfth substantive publisher pair carrying the note (76 versions ever carried it), the fourth time on this page.
+  Same proposal as sections 7 to 16: emit the note only when the dropped lines are the whole diff and every dropped
+  line is in the new raw.
+- **Hugging Face "Run this model with HF Jobs" block, week two.** 45 of this week's 74 Hugging Face pairs carry the
+  block; 84 of the 111 tracked Hugging Face cards have now minted a version for it since 4 December, all furniture.
+  The remaining 27 will roll over next week unless the fingerprint ignore list gains the block (section 16).
+- **Anthropic testimonial carousel, second page.** anthropic-claude-fable-5-2-access-policy v1206 to v1477 adds the 22
+  quotes that section 16 predicted; both raw captures hold them (`rawcheck_1213.py`), override added. The classifier
+  labelled it content_minor and called the silent additions notable, which is the wrong reading: the quotes were on the
+  page all along, the extractor only now sees them. The friction log had already read and skipped it on 2026-12-06.
+- **docs.mistral.ai table capture is unstable.** mistral-leanstral-1-5-model-card v1355 to v1542: the extracted text
+  lost the spec table (licence, parameters, context) while the raw capture of v1542 still contains every cell. The
+  classifier set license_change on the deletion; override added. Third docs.mistral.ai artefact in three weeks
+  (section 15); the fetch should render JavaScript or read the site's JSON.
+- **Template churn minted eight non-change versions.** Apollo Research re-cased its titles and changed the date format
+  in its "More papers" footer (5 pairs, furniture or metadata_minor); openai.com/index pages now put the page title
+  and subtitle at the top of the extracted text (3 pairs, extraction_noise). If the openai.com change is the
+  extractor's, the other 21 tracked openai.com/index pages will each mint a version at their next re-check; if it is
+  the site's, the same. Either way the furniture filter should ignore a leading title line that equals the <title>.
+- **Discovery gaps this week.** Five of the 23 added documents were published more than two weeks before discovery:
+  METR's pre-deployment evaluation summaries of Claude Mythos 5, 5.1 and 5.2 (June, September, November; metr.org/blog
+  is a configured index, so these should have been seen on publication), Amazon's Nova 2.0 Lite Frontier Model Safety
+  Framework evaluation (arXiv, 2026-01-27, web search), and MiniMax's cryptanalysis post (2026-11-20; minimax.io/news
+  is client-rendered and minimax.io/blog is not an index). Step 5 (StepFun, API-only) took 10 days. Proposals: add
+  metr.org/notes and minimax.io/blog as indexes; add docs.aws.amazon.com/ai/responsible-ai as an Amazon index (Amazon
+  has 3 documents, all found by search); check why the three METR blog posts were missed by index_diff.
+- **"No successful content fetch in 14 days" counts new cards.** The two Hugging Face cards without a successful
+  re-check in the 14 days to the snapshot (Ling-3.2-flash, Amazon Ergo) were both added this week and simply have not
+  been re-checked yet. The report states this; the metric should exclude documents younger than the window.
+- **Batch packing** was even: 88 pairs in 9 batches sized 10, 11, 11, 11, 9, 9, 9, 9, 9.
+- **Report-runner note.** The lead gained item 7 (Epoch AI's InnovationEval contamination note, A152, which retires an
+  AI R&D measure for post-August-2026 models) and the cyber-access table gained A149 and A151. No new numeric
+  correction, so `standing_figs.py` is unchanged. `out/scratch/rawcheck_1213.py` is this run's raw-capture check.

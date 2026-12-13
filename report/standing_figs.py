@@ -88,35 +88,35 @@ save(fig, "fig_timeline")
 # ---- F2 corrections: numbers changed after publication, verified in the diffs -----------------
 # (appendix id, document, metric, before, after, disclosed by a dated note in the document)
 CORR = [
-    ("A4, A11, A14, A19, A22", "OpenAI GPT-5.5 cards (5)", "hard-negative protein binding, pass@4 (%)", 0.4, 1.48, True),
+    ("A4, A11, A14, A19, A22", "OpenAI GPT-5.5 cards (5)", "protein binding, pass@4 (%)", 0.4, 1.48, True),
     ("A50", "OpenAI GPT-6 Astra card", "HealthBench Professional, length-adjusted", 63.4, 64.7, True),
-    ("A91, A99", "SecureBio / OpenAI Astra card", "World-Class Biology, GPT-6 Astra (%)", 61.6, 59.2, True),
+    ("A91, A99", "SecureBio / OpenAI Astra card", "World-Class Biology (%)", 61.6, 59.2, True),
     ("A84", "Meta Muse Wonder card", "ExploitGym flags (table value)", 92, 20, True),
     ("A12", "xAI Grok 4.6 card", "HackerBench dual-use compliance (%)", 7.8, 6.9, True),
     ("A81", "Epoch AI CVE post", "pre-Mythos monthly CVE record", 440, 490, True),
-    ("A42", "Anthropic incident assessment", "PyPI removal window (minutes; 'under an hour' as 60)", 90, 60, True),
+    ("A42", "Anthropic incident assessment", "PyPI removal window (min; 'under an hour' as 60)", 90, 60, True),
     ("A71", "Mistral Large 4 announcement", "active parameters (B)", 49, 52, False),
     ("A2", "inclusionAI Ling-3.0-tiny card", "activated parameters (B), 19 Aug", 1.3, 1.4, False),
     ("A18", "inclusionAI Ling-3.0-tiny card", "activated parameters (B), 25 Aug", 1.4, 1.3, False),
     ("A56", "inclusionAI Ling-3.0-flash-VL card", "context window (K tokens)", 1000, 256, False),
     ("A6", "NVIDIA VoiceChat 11B card", "tool-calling argument accuracy (%)", 44.2, 42.2, False),
-    ("A117", "Thinking Machines Inkling 2 Small card", "Tax Agent Bench, Inkling 2 Small (%; whole 13-model row re-run)", 65.8, 38.9, False),
-    ("A127", "Thinking Machines Inkling 2 Small card", "DAYJOB Healthcare, Inkling 2 Small (%)", 6.4, 11.2, False),
+    ("A117", "Thinking Machines Inkling 2 Small card", "Tax Agent Bench (%)", 65.8, 38.9, False),
+    ("A127", "Thinking Machines Inkling 2 Small card", "DAYJOB Healthcare (%)", 6.4, 11.2, False),
     ("A129", "Google Gemini 4 Neon announcement", "overreach reduction, lower bound (%)", 15, 13, False),
     # A147 (Inkling 2 Mini, headline active parameters 3.4B -> 5.4B) is deliberately not charted: both values
     # were already on the page (the 5.4B figure sat in a footnote), so it is a restatement, not a correction.
 ]
 CORR.sort(key=lambda t: abs(100 * (t[4] - t[3]) / t[3]), reverse=True)
-fig, ax = plt.subplots(figsize=(6.8, 3.0))
+fig, ax = plt.subplots(figsize=(6.8, 3.4))
 y = range(len(CORR))
 for i, (aid, doc, metric, b, a, disc) in enumerate(CORR):
     rel = 100 * (a - b) / b
     col = PAL["blue"] if disc else PAL["orange"]
     ax.barh(i, rel, color=col, height=0.62, lw=0)
     lab = f"{b:g} → {a:g}"
-    ax.text(max(rel, 0) + 4, i, lab, va="center", ha="left", fontsize=6.5, color=INK)
+    ax.text(max(rel, 0) + 4, i, lab, va="center", ha="left", fontsize=7.5, color=INK)
 ax.set_yticks(list(y))
-ax.set_yticklabels([f"{doc}: {metric}  [{aid}]" for aid, doc, metric, b, a, disc in CORR], fontsize=6.5)
+ax.set_yticklabels([f"{doc}: {metric}  [{aid}]" for aid, doc, metric, b, a, disc in CORR], fontsize=7.5)
 ax.invert_yaxis()
 ax.axvline(0, color=INK2, lw=0.6)
 ax.set_xlabel("change in the published number (%)")
@@ -172,7 +172,7 @@ fig, ax = plt.subplots(figsize=(6.8, 2.9))
 for i, slug in enumerate(page_order):
     lst = pages[slug]
     col = PUB_COL.get(lst[0]["publisher"], GREY)
-    ax.hlines(i, d0, d1, color="#e6e5e1", lw=0.8, zorder=1)
+    ax.hlines(i, d0 - dt.timedelta(days=60), d1, color="#e6e5e1", lw=0.8, zorder=1)
     for r in lst:
         x = dt.date.fromisoformat(r["detected"][:10])
         big = r["category"] == "content_major"
@@ -188,14 +188,21 @@ SHORT = {
     "anthropic-claude-access-policy": "Claude Science post",
     "anthropic-claude-fable-5-2-access-policy": "Fable 5.2 announcement",
     "google-deepmind-gemini-4-neon-access-policy": "Gemini 4 Neon post",
+    "anthropic-claude-fable-5-1-access-policy": "Fable 5.1 announcement",
+    "anthropic-claude-mythos-5-1-access-policy-2": "Life Sciences Verification post",
+    "anthropic-claude-mythos-preview-access-policy": "Project Glasswing page",
+    "google-deepmind-gemini-4-carbon-access-policy": "Gemini 4 Carbon post",
+    "openai-gpt-rosalind-access-policy-2": "GPT-Rosalind launch post",
+    "openai-gpt-rosalind-access-policy-5": "GPT-Rosalind academic post",
 }
 labels = []
 for slug in page_order:
     t = SHORT.get(slug, pages[slug][0]["title"])
     labels.append(pages[slug][0]["publisher"].replace("_", " ") + ": " + (t if len(t) <= 40 else t[:38].rstrip() + "…"))
 ax.set_yticks(range(len(page_order)))
-ax.set_yticklabels(labels, fontsize=6.5)
+ax.set_yticklabels(labels, fontsize=7.5)
 ax.invert_yaxis()
+d0 = min(dt.date.fromisoformat(r["detected"][:10]) for r in ap) - dt.timedelta(days=7)
 ax.set_xlim(d0, d1 + dt.timedelta(days=1))
 import matplotlib.dates as mdates  # noqa: E402
 ax.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=0, interval=2))
