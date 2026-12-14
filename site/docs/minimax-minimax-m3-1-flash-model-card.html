@@ -48,10 +48,10 @@
     <dt>First seen</dt>
     <dd>2026-10-23T06:23:23Z</dd>
     <dt>Versions</dt>
-    <dd>3</dd>
+    <dd>4</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20minimax-minimax-m3-1-flash-model-card&amp;body=Document%3A%20minimax-minimax-m3-1-flash-model-card%0AURL%3A%20https%3A//huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash%0AFingerprint%3A%20fc6c03bff962f7988329e67055361fa6a6b4e3914f3381a96004930670da6f76%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20minimax-minimax-m3-1-flash-model-card&amp;body=Document%3A%20minimax-minimax-m3-1-flash-model-card%0AURL%3A%20https%3A//huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash%0AFingerprint%3A%2044b525691aa0d1be0538a3ae6cd95efb5a9870198566e5d35255217dd951a721%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -59,6 +59,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-14T06:17:51Z</td>
+          <td>text/html</td>
+          <td>488,160</td>
+          <td><code title="44b525691aa0d1be0538a3ae6cd95efb5a9870198566e5d35255217dd951a721">44b525691aa0d1be</code></td>
+<td><a href="https://data.systemcards.org/raw/71b2de260bf69d4df9bb8834d6e2a8d38c1d363cad7c10789f9887e0992c0a21.html" rel="nofollow" title="archived copy, sha256 71b2de260bf69d4df9bb8834d6e2a8d38c1d363cad7c10789f9887e0992c0a21">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-01T06:21:49Z</td>
           <td>text/html</td>
@@ -89,7 +96,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 3 changelog entries
+    <summary>Show 4 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -126,6 +133,14 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash" rel="noopener nofollow">https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-14T06:17:51Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-14T06:15Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash" rel="noopener nofollow">https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -135,7 +150,18 @@
     <details>
       <summary>Show extracted text (from the latest fetched version; formatting is lossy —
         use the <a href="https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash" rel="noopener nofollow">original</a> for reading)</summary>
-      <pre class="extracted" data-pagefind-body>Instructions to use MiniMaxAI/MiniMax-M3.1-Flash with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+      <pre class="extracted" data-pagefind-body>Run this model with HF Jobs
+Run MiniMaxAI/MiniMax-M3.1-Flash on Hugging Face&#39;s managed compute, monitor its progress, and retrieve the results when it&#39;s done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use MiniMaxAI/MiniMax-M3.1-Flash with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Transformers How to use MiniMaxAI/MiniMax-M3.1-Flash with Transformers: # Use a pipeline as a high-level helper
 from transformers import pipeline
@@ -339,23 +365,23 @@ The model supports a context window of up to 1M tokens. Usable context length an
 Contact Us
 Contact us at model@minimax.io.
 - Downloads last month
-- 147,332
+- 135,784
 Model tree for MiniMaxAI/MiniMax-M3.1-Flash
-Spaces using MiniMaxAI/MiniMax-M3.1-Flash 17
+Spaces using MiniMaxAI/MiniMax-M3.1-Flash 33
 Collection including MiniMaxAI/MiniMax-M3.1-Flash
 Paper for MiniMaxAI/MiniMax-M3.1-Flash
 Evaluation results
 - datacurve/deep-swe · Deep Swe View evaluation results leaderboard
-- collinear-ai/cwe-bench · Resolve Rate View evaluation results source leaderboard
+- SeerRay-Lab/TAE-Bench
+- Teb191 View evaluation resultssource106/191 tasks solved55.5 *
+- Routine View evaluation resultssource97/148 tasks solved65.54 *
+- Strategic View evaluation resultssource9/43 tasks solved20.93 *
 - harborframework/terminal-bench · Terminalbench 4 View evaluation results leaderboard
-- harborframework/terminal-bench-science · Terminalbenchscience 0 1 View evaluation results  source leaderboard
-- vals-ai/finance_agent leaderboard
-- Overall View evaluation results source
-- All Pass View evaluation results source</pre>
+- agents-last-exam/agents-last-exam · Overall Pass Rate View evaluation results leaderboard</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-13T06:27:06Z</p></footer>
+<footer><p>Data updated 2026-12-14T06:17:55Z</p></footer>
 </body>
 </html>

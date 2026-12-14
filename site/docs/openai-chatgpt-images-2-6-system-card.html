@@ -53,12 +53,12 @@
     <dt>First seen</dt>
     <dd>2026-11-05T06:22:42Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
     <dt>Notes</dt>
     <dd>Successor to openai-chatgpt-images-2-5-system-card. cbrn/cyber tags reflect the image-modality Preparedness assessment (results stated qualitatively); societal_harm reflects the per-policy safety evals incl. sexual/self-harm/child-safety.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20openai-chatgpt-images-2-6-system-card&amp;body=Document%3A%20openai-chatgpt-images-2-6-system-card%0AURL%3A%20https%3A//deploymentsafety.openai.com/chatgpt-images-2-6/chatgpt-images-2-6.pdf%0AFingerprint%3A%203e918ee4833d521da54c78b207c09cd87598bfeddbb38d7b3af8abe863f78d65%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20openai-chatgpt-images-2-6-system-card&amp;body=Document%3A%20openai-chatgpt-images-2-6-system-card%0AURL%3A%20https%3A//deploymentsafety.openai.com/chatgpt-images-2-6/chatgpt-images-2-6.pdf%0AFingerprint%3A%206dcd3e297ba87f3139b8c6d2ee034128e075867ad7cd878f86efba0a796ba680%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -66,6 +66,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-14T06:17:52Z</td>
+          <td>application/pdf</td>
+          <td>51,337</td>
+          <td><code title="6dcd3e297ba87f3139b8c6d2ee034128e075867ad7cd878f86efba0a796ba680">6dcd3e297ba87f31</code></td>
+<td><a href="https://data.systemcards.org/raw/d9736e529e01f6e06ba06f00b8e835e4d7bfa3ae0b2249667582b7a246ec60db.pdf" rel="nofollow" title="archived copy, sha256 d9736e529e01f6e06ba06f00b8e835e4d7bfa3ae0b2249667582b7a246ec60db">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-11-05T06:22:42Z</td>
           <td>application/pdf</td>
@@ -82,7 +89,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -102,6 +109,14 @@
           </div>
           <div class="evidence">Evidence:
 <a href="https://deploymentsafety.openai.com/chatgpt-images-2-6" rel="noopener nofollow">https://deploymentsafety.openai.com/chatgpt-images-2-6</a> · <a href="https://deploymentsafety.openai.com/chatgpt-images-2-6/chatgpt-images-2-6.pdf" rel="noopener nofollow">https://deploymentsafety.openai.com/chatgpt-images-2-6/chatgpt-images-2-6.pdf</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-14T06:17:52Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-14T06:15Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://deploymentsafety.openai.com/chatgpt-images-2-6/chatgpt-images-2-6.pdf" rel="noopener nofollow">https://deploymentsafety.openai.com/chatgpt-images-2-6/chatgpt-images-2-6.pdf</a>          </div>
       </li>
     </ol>
     </details>
@@ -146,16 +161,16 @@ System Card
 
 3 Model Safety
 3.1 Safety Stack
-      GPT-Image-2.6 Sunburst includes multiple layers of image-specific safety
-      protection. Upstream, LLM-based policy checks are designed to block po-
-      tentially violative image requests before image generation begins. Down-
-      stream, we use safety-focused image classifiers designed to block potentially
-      violative input images from being fed into the final generation, combined
-      analysis of input images and prompts to evaluate potential malicious edits,
+      GPT-Image-2.6 Sunburst and GPT-Image-2.6 Flare include multiple layers
+      of image-specific safety protection. Upstream, LLM-based policy checks
+      are designed to block potentially violative image requests before image
+      generation begins. Downstream, we use safety-focused image classifiers
+      designed to block potentially violative input images from being fed into the
+      final generation, combined analysis of input images and prompts to evaluate
 
 1                                                                                      OpenAI
-    and a final step where we analyze whether the generated image violates our
-    policies before we show the image to the user.
+    potential malicious edits, and a final step where we analyze whether the
+    generated image violates our policies before we show the image to the user.
     Below we explain each of these safety layers in a bit more detail:
 
      • Upstream Refusals: Before a request is sent to the image generation
@@ -471,6 +486,6 @@ Abuse
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-13T06:27:06Z</p></footer>
+<footer><p>Data updated 2026-12-14T06:17:55Z</p></footer>
 </body>
 </html>

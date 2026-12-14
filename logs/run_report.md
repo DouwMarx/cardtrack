@@ -1,81 +1,64 @@
-# Run report — 2026-12-13T06:18Z-local
+# Run report — 2026-12-14T06:15Z-local
 
-The last agent success was 2026-12-12T06:28Z, so the search used the 72 h minimum window (since 2026-12-10). Today is Sunday, so there was no retrospective sweep.
+The last agent success was 2026-12-13T06:28Z, so the search used the 72 h minimum window (since 2026-12-11). Today is Monday (UTC), so the weekly retrospective sweep ran.
 
 ## Proposals and validator verdicts
 
-| Proposal | Verdict |
-|---|---|
-| add MiniMax "MiniMax-H3-Image Model Card" (HF, 2026-11-10), model_card, open_weight_restrictive, no safety evals, no domain tags (source: citation) | **written** (doc 535, `minimax-minimax-h3-image-model-card`) |
-| status_change `minimax-minimax-h3-image-model-card` → `removed` (self-correction: the minimax scope note excludes image models) | **written** |
+None. Nothing found this run qualified, so there are no validator verdicts.
 
-**Net effect: no new rows.**
+## Task 1: Phase A candidates (16 new links, first_seen 2026-12-14)
 
-I added H3-Image and only then read the minimax scope note in `config/sources.yaml`: "NOT: Hailuo video, Speech/TTS, music, image models". I should have checked it first. Because the note is binding, I removed the row.
-
-The note is out of step with the corpus. The H3 (video/omni) and Music 3 rows are already cataloged, so either the note is stale or those rows are out of scope. I logged this as friction (ambiguous_criteria) and filed a PROPOSALS.md entry asking the operator to pick one. If the note is stale, doc 535 only needs a status_change back to `active`.
-
-## Task 1: Phase A candidates (11 new links, first_seen 2026-12-13)
-
-**Skipped:**
-- **`metr.org/risk-assessment/`:** a hub page listing METR's current and previous risk-assessment exercises, with no document of its own.
-  - Everything it links that qualifies is already cataloged: the Frontier Risk Report PDF, the AI R&D acceleration assessment, the HF incident investigation, and both monitoring red-teams.
-  - Two linked lab posts describe evaluator arrangements and name no model, so they fail the named-model test:
-    - OpenAI "Our first phase of embedded assessments": Apollo, METR, Transluce and Goodfire are given access to the largest RL run.
-    - Anthropic "An update on independent evaluators": METR gets employee-like access, and three access tiers for evaluators are described.
-  - Watch for the METR and Apollo reports these engagements promise.
-- **`metr.org/blog/2024-02-29-metr-task-standard/`:** published before the scope floor.
-- **Qwen-Image-HD paper (HF papers 2611.32736):** a research paper with no released model ("No model linking this paper").
-- **Other HF links:**
-  - SoloSpec adapters (nvidia Nemotron-3.5-Lightning / diffusiongemma) are speculative-decoding drafts, which are auxiliary.
-  - OmniEVIE and UBTree discussion threads are not documents.
-  - One profile page.
+All were skipped:
+- **Mistral Vibe app download links (6):** desktop, iOS and Android app downloads. They are product links, not documentation.
+- **Qwen-Image-2.1 paper (HF papers 2612.18943):** the model is already cataloged as `alibaba-qwen-qwen-image-2-1-model-card`.
+- **Tencent Hy-Embodied-Apexio discussion threads (3):** metadata PRs, not documents. The Apexio 1.0 card is already cataloged.
+- **NVIDIA SoloSpec collection:** speculative-decoding adapters, which are auxiliary (also skipped 12-13).
+- **NVIDIA Robota-RSI paper:** a research paper.
+- **inclusionAI LLaDA collection:** a collection index. It lists the original LLaDA and the LLaDA 2.x lines, and the 2026 LLaDA rows (2.2 Flash, Image, UI) are already cataloged. The other collections it lists (Ling 3.2 and others) are cataloged or out of scope.
+- **Profile pages (3):** not documents.
 
 ## Task 2: Targeted web search
 
 **Queries:**
 - system card December 2026
-- model cards from 12 Dec
-- GPT-6.3 Astra third-party evals (METR / AISI / Apollo)
-- trusted/vetted access programs, December 2026
-- Anthropic December system card
-- Gemini model card December 2026
-- open-weight releases 11–12 Dec
-- LSVP / Claude Science / Gemini for Science / GPT-Rosalind
-- AISI / CAISI December reports
-- DeepSeek / Moonshot / Zhipu / Qwen December
-- Apollo / Epoch / SecureBio / Transluce December
-- Grok / Llama / Mistral / Muse
-- "Kimi K3.1 Pro Cyber"
-- FAR.AI / Palisade / Irregular
-- the ai.info daily digest for 2026-12-13
+- model cards from 12–13 Dec
+- trusted access programs, December 2026
+- Mistral Large 4 cyber variant
+- Anthropic CVP Defense Access MFA
+- Anthropic / Gemini December cards
+- GPT-6.3 Astra third-party evals
+- Chinese labs (DeepSeek / Qwen / Kimi / GLM / MiniMax) December
+- LSVP / GPT-Rosalind / Rosalind Biodefense
+- METR / Apollo / Epoch / SecureBio / Transluce December
+- Grok / Muse / Nemotron / Llama December
+- Gemini for Science / Co-Scientist / CodeMender / Flash Cyber
+- UK AI Biosecurity Lab
+- aggregator timelines: themodelgap and the riorundown Dec 13 digest
 
 **Results:**
-- **Already cataloged or already triaged:**
-  - GPT-6.3 Astra card; Kimi K3.1 Pro (card, plus FAR.AI, SecureBio and UK AISI evals); GLM-5.4; Gemini 4 Audio; Gemini 4 Carbon; Rosalind/LSVP rows.
-  - The SecureBio open-weight virology post (added yesterday).
-  - The AISI monitorability report.
-  - Gemini Transcribe 1 (single-task ASR, which is auxiliary, skipped 12-11).
-  - Microsoft MAI Cyber 2 Flash: Microsoft is not allowlisted, and the publisher proposal from 2026-10-31 is still open in PROPOSALS.md. This is one more restricted-access MAI model, and it adds to that proposal's case.
-- **Claude Science:** the changelog banner says the standalone desktop app is moving into Claude. The app works until 2026-12-16 (2027-01-08 for Enterprise). This is a product migration, not a change in access gating, so I proposed nothing. The Claude Science and LSVP rows already exist.
-- **"Kimi K3.1 Pro Cyber" (2026-12-08):** this appears only in an aggregator timeline. I found no Moonshot primary source, so I skipped it.
-- **Not allowlisted, so not proposed:**
-  - Zyphra ZAYA1.5-8B-Diffusion (Apache 2.0)
-  - Cloudflare Clef 2
-  - TÜBİTAK BİLGEM Bilge models
-  - Cohere Transcribe 2 (also ASR, which is auxiliary)
-  - Nanbeige4.3-3B
-  - Vidu S3
-  - Modal Cyber Defense Program
-  - FLI AI Safety Index Winter 2026 (it grades companies, and FLI is not allowlisted)
-  - None of these looked prominent enough to justify a new publisher proposal.
-- **Nothing new from:** xAI (Grok 4.7 is still the latest), Mistral, DeepSeek, Anthropic (Sonnet/Opus 5.6 are still in limited beta), or the named access programs (no new program pages).
+- **GPT-6.3 Astra (card, 12-11):** already cataloged. Coverage says METR and UK AISI had published nothing on it as of 12-12, and OpenAI defers third-party results to "a future release". Watch for these.
+- **Anthropic CVP Defense Access:** phishing-resistant MFA becomes mandatory on 2026-12-15. This is already covered by the CVP row (`anthropic-claude-opus-5-5-access-policy`), whose related_urls include the support article and the security-requirements article. No new primary document.
+- **Mistral Large 4 cyber variant:** the cataloged open-weights post (`mistral-mistral-large-4-model-card-2`) says design partners such as Orange Cyberdefense get vetted, contractually restricted preview access to an unnamed cyber variant of Large 4.
+  - The Orange press release is not an allowlisted source.
+  - Mistral's `industry/cybersecurity` page names no model and describes no gating.
+  - I proposed nothing. Whether this makes the row `restricted` is unclear, so I logged it as friction (below).
+- **UK AI Biosecurity Lab (gov.uk, Oct 2026):** a government and partnership announcement. It is not an allowlisted primary source and names no gated model; OpenAI's side runs through Rosalind Biodefense, which is already cataloged. Skipped.
+- **Already cataloged:** Fairwind / Gemini Flash Cyber, GPT-6 Cyber (Daybreak Red), LSVP, Rosalind rows.
+- **Not allowlisted:** MAI Cyber 2 Flash / MDASH (Microsoft), Modal Cyber Defense Program, Cloudflare Clef 2 (also a non-generative decision model).
+- **Apollo:** criticism of OpenAI's embedded-assessment pilot (TechCrunch, 12-04) is press coverage. Apollo's promised reports are not out yet.
+- **Nothing new from:** xAI (Grok 4.7 is still the latest), Meta, NVIDIA, DeepSeek, Qwen, Moonshot, Zhipu, MiniMax, Google, or Anthropic.
 
-## Task 3: Citation mining
+## Task 3: Citation mining and Monday sweep
 
-- **MiniMax MIM cryptanalysis post (added 12-12):** it links M4, M3.1 Flash, M3 and H3, all cataloged. It also links H3-Image, which was uncatalogued; that led to the add and removal above. The H3 family page lists only third-party derivatives and an H3 architecture article.
-- **Meta PSIVal:** it links only Muse product pages. Muse Spark Open and Muse Glimmer are cataloged.
-- **GPT-6.3 Astra and SecureBio:** both were mined yesterday.
+**Citation mining:**
+- **Thinking Machines Inkling 2 Mini Base (added 12-12), announcement and card:** it cites only the Inkling 2 Mini announcement (cataloged) and two external research essays. It mentions that larger base models (Inkling 2 Small Base) are available on request by email; there is no program page, so there is nothing to propose.
+- **Other 12-12 adds:** mined on 12-13.
+
+**Retrospective sweep** (the stalest allowlisted orgs, no recency filter):
+- **typesafe (0 rows):** Jev is still the only model. It returns typed decisions, not generated text, and TypeSafe has published no technical report or card. The docs "Models" page is a product listing. Outside covered_model_class, as judged on 11-30.
+- **palisade_research (newest 2026-05-07):** both cataloged studies have moved to `/research/` URLs, which are already recorded in related_urls. The other research page, specification gaming, is a 2025 study (o1-preview / R1) from before the scope floor. Nothing new.
+- **poolside (newest 2026-07-13):** the blog's newest model post is Laguna S 2.1 (2026-07-21), and the Laguna S 2.1 HF card is already cataloged. Later posts are products (Desktop Assistant). Nothing new.
+- **saferai (newest 2026-08-02):** swept on 11-30 with nothing found. The index shows no new model evaluations.
 
 ## Task 4: Open issues
 
@@ -83,21 +66,22 @@ The note is out of step with the corpus. The H3 (video/omni) and Music 3 rows ar
 
 ## Task 5: Blocked URLs
 
-`blocked_escalations` is empty. `phase_a_summary.blocked` lists four HF pages with HTTP 429, streak 1: tencent/Hy4, tencent/Hy4-flash, baidu/ERNIE-5.5-Flash-Base and baidu/ERNIE-Image. I re-fetched Hy4 and ERNIE-Image with `read_doc` and both returned 200. All four look like transient rate-limiting, not dead pages. `not_found` is empty.
+`blocked_escalations`, `phase_a_summary.blocked` and `not_found` are all empty.
 
 ## Task 6: Document updates
 
-The top 5 are again v1304, v1056, v773, v1170 and v924, all judged noise in earlier runs. I re-read two:
-- v924 (Mythos Preview robotics post): restored headings, a dropped task table and a removed newsletter blurb. This is extraction noise.
-- v773 (DeepSeek V4.1 Flash HF card): an HF usage-snippet swap.
+- **Top 5 (v1304, v1056, v773, v1170, v924):** all judged noise in earlier runs, with no new version among them.
+- **Spot checks further down:**
+  - v1477 (Fable 5.2 / Mythos 5.2 post): restored testimonial carousel quotes. Noise.
+  - v1376 (Mistral Medium 3.5 docs page): a layout re-render. The deprecation date (2026-10-31) and replacement were already in the previous version. Noise.
 
-I also checked Fable 5.1 v1463 further down the queue. It is the testimonial carousel already judged noise on 12-05. Nothing was annotated.
+Nothing was annotated.
 
 ## Task 7: Friction
 
 - **recurrence:** the stuck updated_docs top 5 (of 2026-11-30T06:25:47Z).
-- **ambiguous_criteria:** the MiniMax scope note contradicts the cataloged H3 and Music 3 rows.
+- **ambiguous_criteria:** the openness rule doesn't say whether an unnamed vetted-access variant, mentioned inside an open-weight model card, makes that row `restricted` (Mistral Large 4 cyber variant).
 
 ## Task 8: Proposals
 
-I filed "MiniMax scope note excludes image/video/music models that the corpus already catalogs (H3, Music 3)". It asks the operator either to update the note to cover the H3 omni/image/video models and restore doc 535, or to remove the H3 and Music 3 rows.
+None filed. The openness question is a single case so far; I'll escalate it to PROPOSALS.md if it recurs.

@@ -48,10 +48,10 @@
     <dt>First seen</dt>
     <dd>2026-11-24T06:25:22Z</dd>
     <dt>Versions</dt>
-    <dd>2</dd>
+    <dd>3</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20inclusion-ai-ling-3-2-air-model-card&amp;body=Document%3A%20inclusion-ai-ling-3-2-air-model-card%0AURL%3A%20https%3A//huggingface.co/inclusionAI/Ling-3.2-air%0AFingerprint%3A%20e0d6b2dbc3d08a73eef81caa91f5fc93677ab756905177a7cc4803273bc28889%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20inclusion-ai-ling-3-2-air-model-card&amp;body=Document%3A%20inclusion-ai-ling-3-2-air-model-card%0AURL%3A%20https%3A//huggingface.co/inclusionAI/Ling-3.2-air%0AFingerprint%3A%204cef3d75371555fccfc8794646f704fd1e6cd211da5a14ef6ee502ba9cfc0d97%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -59,6 +59,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-14T06:17:43Z</td>
+          <td>text/html</td>
+          <td>237,194</td>
+          <td><code title="4cef3d75371555fccfc8794646f704fd1e6cd211da5a14ef6ee502ba9cfc0d97">4cef3d75371555fc</code></td>
+<td><a href="https://data.systemcards.org/raw/257c66a7c1a6c575224191e2484d2852eade5fdad6ebf5bf8c360b1f91ca4a23.html" rel="nofollow" title="archived copy, sha256 257c66a7c1a6c575224191e2484d2852eade5fdad6ebf5bf8c360b1f91ca4a23">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-01T06:21:42Z</td>
           <td>text/html</td>
@@ -82,7 +89,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 2 changelog entries
+    <summary>Show 3 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -107,6 +114,14 @@
         <span class="ts">2026-12-01T06:21:42Z</span>
         <strong>new_version</strong>
         <span class="run">run 2026-12-01T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/inclusionAI/Ling-3.2-air" rel="noopener nofollow">https://huggingface.co/inclusionAI/Ling-3.2-air</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-14T06:17:43Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-14T06:15Z-local · monitor · lead: monitor</span>
           <div class="just">Content fingerprint changed on scheduled re-fetch</div>
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/inclusionAI/Ling-3.2-air" rel="noopener nofollow">https://huggingface.co/inclusionAI/Ling-3.2-air</a>          </div>
@@ -184,8 +199,8 @@ Environment Preparation
 pip install uv
 uv venv ~/my_ling_env
 source ~/my_ling_env/bin/activate
-git clone https://github.com/inclusionAI/vllm-ling-v3.git
-cd vllm-ling-v3
+git clone https://github.com/vllm-project/vllm.git
+cd vllm
 VLLM_USE_PRECOMPILED=1 uv pip install --editable . --torch-backend=auto
 Run Inference
 Server
@@ -221,9 +236,8 @@ curl -s http://${MASTER_IP}:${PORT}/v1/chat/completions \
     &#34;top_p&#34;: 0.95
   }&#39;
 - Downloads last month
-- 3,411
+- 8,115
 Model tree for inclusionAI/Ling-3.2-air
-Space using inclusionAI/Ling-3.2-air 1
 Collection including inclusionAI/Ling-3.2-air
 Evaluation results
 - harborframework/terminal-bench · Terminalbench 4 View evaluation results leaderboard</pre>
@@ -231,6 +245,6 @@ Evaluation results
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-13T06:27:06Z</p></footer>
+<footer><p>Data updated 2026-12-14T06:17:55Z</p></footer>
 </body>
 </html>
