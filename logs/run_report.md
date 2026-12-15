@@ -1,64 +1,78 @@
-# Run report — 2026-12-14T06:15Z-local
+# Run report — 2026-12-15T06:16Z-local
 
-The last agent success was 2026-12-13T06:28Z, so the search used the 72 h minimum window (since 2026-12-11). Today is Monday (UTC), so the weekly retrospective sweep ran.
+The last agent success was 2026-12-14T06:22Z, so the search used the 72 h minimum window (since 2026-12-12). Today is Tuesday (UTC), so the weekly retrospective sweep did not run.
 
 ## Proposals and validator verdicts
 
-None. Nothing found this run qualified, so there are no validator verdicts.
+| Action | Target | Verdict |
+|---|---|---|
+| add | SecureBio's review of Anthropic's August 2026 Chemical and Biological Risk Report (`securebio.substack.com/p/anthropic-august-2026-risk-report-review`) | **written**: `securebio-claude-fable-5-independent-eval` (doc 536, v1616) |
+| add | DeepSeek-V4.1-Flash-1214 model card (`huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214`) | **written**: `deepseek-deepseek-v4-1-flash-1214-model-card` (doc 537, v1617) |
 
-## Task 1: Phase A candidates (16 new links, first_seen 2026-12-14)
+**SecureBio review (published 2026-12-14):**
+- **Scope:** an external review of the unredacted CB sections of Anthropic's August 2026 Risk Report, which covers Claude Fable 5 and Claude Mythos 5.
+- **Findings:** it agrees CB-1 risk is low but not negligible. It is uncertain about the "low" CB-2 rating and says the CB-2 evaluations may understate capability. It also examines the vendor-platform incident in which bioclassifiers were disabled for 11 months.
+- **Fields:** tagged `cbrn`, has_safety_evals true, openness `restricted` (Mythos 5 is vetted-access).
+- **Related URLs:** the full report PDF (`full_document`) and the securebio.org web copy (`web_version`).
 
-All were skipped:
-- **Mistral Vibe app download links (6):** desktop, iOS and Android app downloads. They are product links, not documentation.
-- **Qwen-Image-2.1 paper (HF papers 2612.18943):** the model is already cataloged as `alibaba-qwen-qwen-image-2-1-model-card`.
-- **Tencent Hy-Embodied-Apexio discussion threads (3):** metadata PRs, not documents. The Apexio 1.0 card is already cataloged.
-- **NVIDIA SoloSpec collection:** speculative-decoding adapters, which are auxiliary (also skipped 12-13).
-- **NVIDIA Robota-RSI paper:** a research paper.
-- **inclusionAI LLaDA collection:** a collection index. It lists the original LLaDA and the LLaDA 2.x lines, and the 2026 LLaDA rows (2.2 Flash, Image, UI) are already cataloged. The other collections it lists (Ling 3.2 and others) are cataloged or out of scope.
-- **Profile pages (3):** not documents.
+**DeepSeek-V4.1-Flash-1214:**
+- **Release:** announced in DeepSeek news post news261214 on 2026-12-14, live on web, app and API.
+- **Fields:** MIT licence, so `open_weight_permissive`.
+- **Why a separate row:** it is a separate card at a separate URL for a separately announced release, and the 1017 checkpoint already has its own row.
+- **Safety evals:** none in the card, so has_safety_evals is false and no risk domains are tagged. The announcement shows internal "RSI-Infra" and Ascend-kernel benchmarks only as images, framed as capability.
+
+## Task 1: Phase A candidates
+
+These are the new links first seen 2026-12-15. Older candidates were triaged in earlier runs.
+
+**Proposed:**
+- SecureBio review, substack and securebio.org copies (one row; see above).
+- DeepSeek-V4.1-Flash-1214 (see above).
+
+**Skipped:**
+- **DeepSeek 1214 HF discussions /16 and /17:** README PRs, not documents.
+- **NIST CAISSI "Toward best practices for evaluating SI-driven uplift":** a request for comment on the draft methodology NIST SP 2400-801. It evaluates no named model, so it fails the system-card test.
+- **Meta "code-proof for everybody":** formal-verification research and a tool release. No named model is evaluated.
+- **Epoch data insights (naive ECI frontier, chip smuggling, data-centre build times) and the policymakers page:** index methodology and non-model content.
+- **Tencent LIVoice-Simul-4B and the ghlivoice profile:** simultaneous speech translation, which is auxiliary (Tencent scope excludes machine translation).
+- **NVIDIA scenefields and Alpamayo2-Edge-DFlash2:** auxiliary or driving-stack drafter repos with no announcement.
+- **inclusionAI LingSante-3.1-flash paper:** the model is already cataloged.
+- **Qwen TransEditBench dataset, discussion, kernels/containers nav links:** not model documentation.
+- **xAI docs.grok.com/overview:** developer docs nav.
 
 ## Task 2: Targeted web search
 
 **Queries:**
-- system card December 2026
-- model cards from 12–13 Dec
-- trusted access programs, December 2026
-- Mistral Large 4 cyber variant
-- Anthropic CVP Defense Access MFA
-- Anthropic / Gemini December cards
-- GPT-6.3 Astra third-party evals
-- Chinese labs (DeepSeek / Qwen / Kimi / GLM / MiniMax) December
-- LSVP / GPT-Rosalind / Rosalind Biodefense
-- METR / Apollo / Epoch / SecureBio / Transluce December
-- Grok / Muse / Nemotron / Llama December
-- Gemini for Science / Co-Scientist / CodeMender / Flash Cyber
-- UK AI Biosecurity Lab
-- aggregator timelines: themodelgap and the riorundown Dec 13 digest
+- system card Dec 14 2026
+- December model cards with safety evals
+- trusted access programs December 2026
+- GPT-6.3 Astra third-party evals (METR, AISI, Apollo)
+- Chinese labs on Dec 15
+- Anthropic, DeepMind, xAI and Meta on Dec 14
+- LSVP / Rosalind Biodefense / Claude Science / Gemini for Science
+- METR / Apollo / Transluce / Epoch / SecureBio December reports
+- CellGemma model card
+
+I also polled the DeepMind blog index and the METR blog index.
 
 **Results:**
-- **GPT-6.3 Astra (card, 12-11):** already cataloged. Coverage says METR and UK AISI had published nothing on it as of 12-12, and OpenAI defers third-party results to "a future release". Watch for these.
-- **Anthropic CVP Defense Access:** phishing-resistant MFA becomes mandatory on 2026-12-15. This is already covered by the CVP row (`anthropic-claude-opus-5-5-access-policy`), whose related_urls include the support article and the security-requirements article. No new primary document.
-- **Mistral Large 4 cyber variant:** the cataloged open-weights post (`mistral-mistral-large-4-model-card-2`) says design partners such as Orange Cyberdefense get vetted, contractually restricted preview access to an unnamed cyber variant of Large 4.
-  - The Orange press release is not an allowlisted source.
-  - Mistral's `industry/cybersecurity` page names no model and describes no gating.
-  - I proposed nothing. Whether this makes the row `restricted` is unclear, so I logged it as friction (below).
-- **UK AI Biosecurity Lab (gov.uk, Oct 2026):** a government and partnership announcement. It is not an allowlisted primary source and names no gated model; OpenAI's side runs through Rosalind Biodefense, which is already cataloged. Skipped.
-- **Already cataloged:** Fairwind / Gemini Flash Cyber, GPT-6 Cyber (Daybreak Red), LSVP, Rosalind rows.
-- **Not allowlisted:** MAI Cyber 2 Flash / MDASH (Microsoft), Modal Cyber Defense Program, Cloudflare Clef 2 (also a non-generative decision model).
-- **Apollo:** criticism of OpenAI's embedded-assessment pilot (TechCrunch, 12-04) is press coverage. Apollo's promised reports are not out yet.
-- **Nothing new from:** xAI (Grok 4.7 is still the latest), Meta, NVIDIA, DeepSeek, Qwen, Moonshot, Zhipu, MiniMax, Google, or Anthropic.
+- **GPT-6.3 Astra:** there are still no external evaluations; OpenAI defers them to "a future release". Keep watching.
+- **Anthropic CVP Defense Access MFA requirement (effective today):** already covered by the existing CVP row.
+- **Already cataloged:** GLM-5.4, Qwen4-35B-A3B, METR's Claude Mythos 5.2 eval, and the Anthropic Dec 2026 alignment/AI R&D risk updates.
+- **Google DeepMind CellGemma (released 2026-12-01, Apache 2.0, google/cellgemma-e4b):** read the HF card and skipped it. It is a non-conversational perturbation-response predictor whose output is restricted to ranked gene symbols, so it is not a general-purpose generative model. The card has no safety evals, only boilerplate risks, so it falls outside covered_model_class. Nothing in the logs shows it was triaged before; recorded here for the record.
+- **Gemini Transcribe 1 / Transcribe Live 1 card (first seen 12-11):** re-read and skipped. It is single-task ASR, so auxiliary. Its frontier safety assessment defers entirely to the Gemini 3.1 Pro and 3.7 Flash results.
+- **Not allowlisted or press only:** FLI AI Safety Index Winter 2026 (FLI is not allowlisted) and Zvi's Astra 6.3 post.
+- **Nothing new from:** xAI, Meta, Mistral, Moonshot, MiniMax, or OpenAI beyond what is cataloged.
 
-## Task 3: Citation mining and Monday sweep
+## Task 3: Citation mining
 
-**Citation mining:**
-- **Thinking Machines Inkling 2 Mini Base (added 12-12), announcement and card:** it cites only the Inkling 2 Mini announcement (cataloged) and two external research essays. It mentions that larger base models (Inkling 2 Small Base) are available on request by email; there is no program page, so there is nothing to propose.
-- **Other 12-12 adds:** mined on 12-13.
+The SecureBio review (added today) cites:
+- Anthropic's August 2026 Risk Report, cataloged as `anthropic-claude-mythos-5-other-2`. Both cited PDF URLs (www-cdn.anthropic.com and assets.claude.com) are the same 4.57 MB file, and the row's canonical URL `anthropic.com/aug-2026-risk-report` already redirects to it. That makes it the same document, so no related_urls update was proposed.
+- The Fable 5 / Mythos 5, Opus 4.8 and Opus 5.5 system cards, the RSP and BioTIER, all already cataloged.
 
-**Retrospective sweep** (the stalest allowlisted orgs, no recency filter):
-- **typesafe (0 rows):** Jev is still the only model. It returns typed decisions, not generated text, and TypeSafe has published no technical report or card. The docs "Models" page is a product listing. Outside covered_model_class, as judged on 11-30.
-- **palisade_research (newest 2026-05-07):** both cataloged studies have moved to `/research/` URLs, which are already recorded in related_urls. The other research page, specification gaming, is a 2025 study (o1-preview / R1) from before the scope floor. Nothing new.
-- **poolside (newest 2026-07-13):** the blog's newest model post is Laguna S 2.1 (2026-07-21), and the Laguna S 2.1 HF card is already cataloged. Later posts are products (Desktop Assistant). Nothing new.
-- **saferai (newest 2026-08-02):** swept on 11-30 with nothing found. The index shows no new model evaluations.
+The row's `publication_date` is null. No explicit date was found in the extracted text, so no field_update was proposed.
+
+DeepSeek 1214 cites only its predecessors, which are cataloged.
 
 ## Task 4: Open issues
 
@@ -66,22 +80,21 @@ All were skipped:
 
 ## Task 5: Blocked URLs
 
-`blocked_escalations`, `phase_a_summary.blocked` and `not_found` are all empty.
+- `blocked_escalations` and `not_found` are both empty.
+- `phase_a_summary.blocked` lists 9 HF model pages with HTTP 429 and streak 1. These are Hy4, Hy4-flash, ERNIE-5.5-Flash-Base, ERNIE-Image, both LingSante 3.1 cards, Ling-3.2-air, Nemotron-Labs-Image-30B-A3B and Qwen4-35B-A3B.
+- I spot-checked Hy4 and Qwen4-35B-A3B and both return HTTP 200. These are transient rate limits, all alive, and no action is needed.
 
 ## Task 6: Document updates
 
-- **Top 5 (v1304, v1056, v773, v1170, v924):** all judged noise in earlier runs, with no new version among them.
-- **Spot checks further down:**
-  - v1477 (Fable 5.2 / Mythos 5.2 post): restored testimonial carousel quotes. Noise.
-  - v1376 (Mistral Medium 3.5 docs page): a layout re-render. The deprecation date (2026-10-31) and replacement were already in the previous version. Noise.
+- **Top 5 (v1304, v1056, v773, v1170, v924):** unchanged, all judged noise in earlier runs, with no new versions since 12-06.
+- **Spot check v1457 (GLM-5.3-Flash HF card):** the "Run this model with HF Jobs" block plus download-count and leaderboard-widget churn. Noise (already in PROPOSALS.md).
 
 Nothing was annotated.
 
 ## Task 7: Friction
 
 - **recurrence:** the stuck updated_docs top 5 (of 2026-11-30T06:25:47Z).
-- **ambiguous_criteria:** the openness rule doesn't say whether an unnamed vetted-access variant, mentioned inside an open-weight model card, makes that row `restricted` (Mistral Large 4 cyber variant).
 
 ## Task 8: Proposals
 
-None filed. The openness question is a single case so far; I'll escalate it to PROPOSALS.md if it recurs.
+None filed. The stuck-queue problem (2026-10-28) and the HF Jobs furniture block are already in PROPOSALS.md.
