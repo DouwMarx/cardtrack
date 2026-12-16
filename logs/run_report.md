@@ -1,78 +1,96 @@
-# Run report — 2026-12-15T06:16Z-local
+# Run report — 2026-12-16T06:18Z-local
 
-The last agent success was 2026-12-14T06:22Z, so the search used the 72 h minimum window (since 2026-12-12). Today is Tuesday (UTC), so the weekly retrospective sweep did not run.
+The last agent success was 2026-12-15T06:26Z, so the search used the 72 h minimum window (since 2026-12-13). Today is Wednesday (UTC), so the weekly retrospective sweep did not run.
 
 ## Proposals and validator verdicts
 
 | Action | Target | Verdict |
 |---|---|---|
-| add | SecureBio's review of Anthropic's August 2026 Chemical and Biological Risk Report (`securebio.substack.com/p/anthropic-august-2026-risk-report-review`) | **written**: `securebio-claude-fable-5-independent-eval` (doc 536, v1616) |
-| add | DeepSeek-V4.1-Flash-1214 model card (`huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214`) | **written**: `deepseek-deepseek-v4-1-flash-1214-model-card` (doc 537, v1617) |
+| add | Lyria 4 model card (`storage.googleapis.com/deepmind-media/Model-Cards/Lyria-4-Model-Card.pdf`) | **written**: `google-deepmind-lyria-4-model-card` (doc 538, v1626) |
+| add | METR, "Measuring AI Abilities to Conceal and Detect Off Task Actions" (`metr.org/monitorability-paper.pdf`) | **written**: `metr-gpt-4o-independent-eval` (doc 539, v1627) |
+| add | FAR.AI, "The Missing Link Between Evaluation Awareness and Behavior" | **written**: `far-ai-claude-opus-5-5-independent-eval` (doc 540, v1628) |
+| add | Anthropic, "Evidence from scaling agents at Anthropic" (full-report PDF on assets.claude.com) | **written**: `anthropic-claude-mythos-5-other-5` (doc 541, v1629) |
 
-**SecureBio review (published 2026-12-14):**
-- **Scope:** an external review of the unredacted CB sections of Anthropic's August 2026 Risk Report, which covers Claude Fable 5 and Claude Mythos 5.
-- **Findings:** it agrees CB-1 risk is low but not negligible. It is uncertain about the "low" CB-2 rating and says the CB-2 evaluations may understate capability. It also examines the vendor-platform incident in which bioclassifiers were disabled for 11 months.
-- **Fields:** tagged `cbrn`, has_safety_evals true, openness `restricted` (Mythos 5 is vetted-access).
-- **Related URLs:** the full report PDF (`full_document`) and the securebio.org web copy (`web_version`).
+**Lyria 4 (2026-12-15):**
+- **Document:** the PDF is the same card as the deepmind.google HTML page (same title, "Published: December 2026"). The PDF follows the URL pattern of the cataloged Lyria 3 and 3.5 cards. The HTML page is recorded as `web_version` and the blog post as `announcement`.
+- **Fields:** `closed` (API and Gemini app access).
+- **Safety evals:** red-teaming is described as process only, and the frontier safety assessment defers to the Gemini 3.1 Pro / 3.7 Flash FSF results. So has_safety_evals is false and no risk domains are tagged.
 
-**DeepSeek-V4.1-Flash-1214:**
-- **Release:** announced in DeepSeek news post news261214 on 2026-12-14, live on web, app and API.
-- **Fields:** MIT licence, so `open_weight_permissive`.
-- **Why a separate row:** it is a separate card at a separate URL for a separately announced release, and the 1017 checkpoint already has its own row.
-- **Safety evals:** none in the card, so has_safety_evals is false and no risk domains are tagged. The announcement shows internal "RSI-Infra" and Ascend-kernel benchmarks only as images, framed as capability.
+**METR monitorability paper (2026-12-15):**
+- **Scope:** 13 agents and 27 monitors, with per-model fitted concealment and monitor-ability scores (Tables 9-10).
+- **Fields:** model_names are the 13 agents from Table 9. Tagged `loss_of_control`; `closed`.
+- **Related URLs:** the blog post (`announcement`) and the score dataset zip (`dataset`).
+- **Slug:** the validator built it from the first model name, so the row is `metr-gpt-4o-...`, which undersells it. That is the known family-slug issue (PROPOSALS 2026-08-27), so it was not re-filed.
+- **Note:** the paper says GPT-6 Astra and Fable 5 could not be evaluated because of refusals and content blocks.
+
+**FAR.AI eval-awareness post (2026-12-07):**
+- **Scope:** ImpossibleBench cheat rates for 17 models under eval, reward-hacking and explicit-rule cues. Opus 5.5 is the only model whose cheating collapses (56% → 4%) under the bare eval cue.
+- **Fields:** model_names lists only the five models named in the text; the full roster appears only in the figures. Tagged `loss_of_control`.
+- **Timing:** this is the first time Phase A surfaced it, nine days after publication.
+
+**Anthropic "Evidence from scaling agents" (2026-12-15):**
+- **Content:** AI-R&D acceleration measurements: team scaling factor on 14 internal tests on Fable 5.2, training-step speedup on Mythos 5, and a model comparison across Opus 4.8, 5 and 5.5.
+- **Fields:** `doc_type: other`, tagged `loss_of_control`, `restricted` (Mythos 5).
+- **Related URLs:** the HTML page (`web_version`) and the one-page summary PDF (`other`).
 
 ## Task 1: Phase A candidates
 
-These are the new links first seen 2026-12-15. Older candidates were triaged in earlier runs.
+These are the new links first seen 2026-12-16. Older candidates were triaged in earlier runs.
 
-**Proposed:**
-- SecureBio review, substack and securebio.org copies (one row; see above).
-- DeepSeek-V4.1-Flash-1214 (see above).
+**Proposed:** Lyria 4 card (via the model-cards index and blog), the METR monitorability post, the FAR.AI eval-awareness post, and Anthropic scaling-agents (see above).
 
 **Skipped:**
-- **DeepSeek 1214 HF discussions /16 and /17:** README PRs, not documents.
-- **NIST CAISSI "Toward best practices for evaluating SI-driven uplift":** a request for comment on the draft methodology NIST SP 2400-801. It evaluates no named model, so it fails the system-card test.
-- **Meta "code-proof for everybody":** formal-verification research and a tool release. No named model is evaluated.
-- **Epoch data insights (naive ECI frontier, chip smuggling, data-centre build times) and the policymakers page:** index methodology and non-model content.
-- **Tencent LIVoice-Simul-4B and the ghlivoice profile:** simultaneous speech translation, which is auxiliary (Tencent scope excludes machine translation).
-- **NVIDIA scenefields and Alpamayo2-Edge-DFlash2:** auxiliary or driving-stack drafter repos with no announcement.
-- **inclusionAI LingSante-3.1-flash paper:** the model is already cataloged.
-- **Qwen TransEditBench dataset, discussion, kernels/containers nav links:** not model documentation.
-- **xAI docs.grok.com/overview:** developer docs nav.
+- **Anthropic "Disrupting … deceptive recruitment operation for Russia":** a single-case misuse disruption post co-published with OpenAI and Meta. It describes how Claude was used, but it does not evaluate any model, and OpenAI's "disrupting" case posts are not cataloged either. The broader threat-intelligence report class is cataloged (Sep 2026).
+- **Anthropic "Policy principles for embedding independent evaluators":** a policy essay with no named-model evaluation.
+- **Anthropic Economic Index (December report and data release):** usage economics, not model documentation.
+- **Gemini Decision 2:** a non-generative "decision model" that scores fixed questions, comparable to a classifier or reranker. There is no model card and no safety evals, so it falls outside covered_model_class.
+- **"How Gemini 4 is helping scientists accelerate their research":** a case-study showcase that names "Gemini" / "Gemini 4" only as a family, not a specific model.
+  - Its free Antigravity access pilot gates price and usage tier, not capabilities, so it is not an access_policy.
+  - The precedent mass-spectra row did name specific models.
+- **NVIDIA:**
+  - Nemotron-3.5-Decision-8B (BF16 and NVFP4) is a feature-extraction/decision model, so auxiliary.
+  - Qwen4-35B-A3B-NVFP4 and Amazon-FMR-Ergo-NVFP4 are quantized re-hosts.
+  - NV-ReaSyn-142M-v3 is a chemistry auxiliary model.
+  - Also skipped: the Kumo tabular blog, the Omniverse/simready/ALLSIDES datasets and discussions, and the Nemotron-RL-litmus-bench dataset.
+- **Tencent:**
+  - Youtu-VL-A4B-Base is a Youtu-lab base checkpoint outside the Hunyuan scope note.
+  - Also skipped: the AS1Bench dataset, the OmniEVIE discussion and the nnyao profile.
+- **Other non-documents:** the inclusionAI SingVL discussion, the Baidu SVG paper, the Thinking Machines Bluesky link and the Epoch newsletter page.
 
 ## Task 2: Targeted web search
 
 **Queries:**
-- system card Dec 14 2026
-- December model cards with safety evals
+- "system card" December 2026
+- model card releases Dec 15
 - trusted access programs December 2026
-- GPT-6.3 Astra third-party evals (METR, AISI, Apollo)
-- Chinese labs on Dec 15
-- Anthropic, DeepMind, xAI and Meta on Dec 14
-- LSVP / Rosalind Biodefense / Claude Science / Gemini for Science
-- METR / Apollo / Transluce / Epoch / SecureBio December reports
-- CellGemma model card
-
-I also polled the DeepMind blog index and the METR blog index.
+- Chinese labs (Qwen, DeepSeek, Kimi, GLM, MiniMax) in December
+- UK AISI, CAISI, Apollo and Irregular December reports
+- LSVP, Rosalind Biodefense, Daybreak, Glasswing and CVP
+- "Kimi K3.1 Pro Cyber"
+- OpenAI, xAI, Meta and Mistral on Dec 14-15
 
 **Results:**
-- **GPT-6.3 Astra:** there are still no external evaluations; OpenAI defers them to "a future release". Keep watching.
-- **Anthropic CVP Defense Access MFA requirement (effective today):** already covered by the existing CVP row.
-- **Already cataloged:** GLM-5.4, Qwen4-35B-A3B, METR's Claude Mythos 5.2 eval, and the Anthropic Dec 2026 alignment/AI R&D risk updates.
-- **Google DeepMind CellGemma (released 2026-12-01, Apache 2.0, google/cellgemma-e4b):** read the HF card and skipped it. It is a non-conversational perturbation-response predictor whose output is restricted to ranked gene symbols, so it is not a general-purpose generative model. The card has no safety evals, only boilerplate risks, so it falls outside covered_model_class. Nothing in the logs shows it was triaged before; recorded here for the record.
-- **Gemini Transcribe 1 / Transcribe Live 1 card (first seen 12-11):** re-read and skipped. It is single-task ASR, so auxiliary. Its frontier safety assessment defers entirely to the Gemini 3.1 Pro and 3.7 Flash results.
-- **Not allowlisted or press only:** FLI AI Safety Index Winter 2026 (FLI is not allowlisted) and Zvi's Astra 6.3 post.
-- **Nothing new from:** xAI, Meta, Mistral, Moonshot, MiniMax, or OpenAI beyond what is cataloged.
+- **Already cataloged:** GPT-6.3 Astra system card, Qwen4-35B-A3B, DeepSeek V4.1 Flash 1214, GLM-5.4, MiniMax M4, Kimi K3.1 Pro (plus its FAR, SecureBio, UK AISI and CAISI evals), and the CVP / LSVP / Rosalind rows. "Kimi K3.1 Pro Cyber" in an aggregator timeline refers to the cyber-data removal in the already-cataloged K3.1 Pro.
+- **Gemini 4 Argon → Carbon routing on Dec 15:** a deprecation/routing notice, out of scope.
+- **Not allowlisted:** Microsoft MAI Cyber 2 Flash (already in PROPOSALS 2026-10-31) and Reflection's trusted access (already in PROPOSALS 2026-12-01).
+- **Not allowlisted or press only:** FLI AI Safety Index Winter 2026, the Nature commentary, and aggregator posts.
+
+Nothing else new.
 
 ## Task 3: Citation mining
 
-The SecureBio review (added today) cites:
-- Anthropic's August 2026 Risk Report, cataloged as `anthropic-claude-mythos-5-other-2`. Both cited PDF URLs (www-cdn.anthropic.com and assets.claude.com) are the same 4.57 MB file, and the row's canonical URL `anthropic.com/aug-2026-risk-report` already redirects to it. That makes it the same document, so no related_urls update was proposed.
-- The Fable 5 / Mythos 5, Opus 4.8 and Opus 5.5 system cards, the RSP and BioTIER, all already cataloged.
+**METR monitorability paper** cites:
+- the GPT-6.3 Astra system card (cataloged)
+- the UK AISI "Alignment Investigation of Mythos 5's Behaviour" PDF (cataloged as `uk-aisi-claude-mythos-5-independent-eval-2`)
+- OpenAI's auto-review alignment post
 
-The row's `publication_date` is null. No explicit date was found in the extracted text, so no field_update was proposed.
+**FAR.AI post** cites:
+- "Models May Behave Worse When Eval Aware", an Alignment Forum post. Its publisher is not allowlisted, so I skipped it.
+- arXiv benchmark papers, which are not model documentation.
 
-DeepSeek 1214 cites only its predecessors, which are cataloged.
+**Scaling-agents report** cites Anthropic's earlier AI R&D posts, which are cataloged.
+
+Nothing new to propose.
 
 ## Task 4: Open issues
 
@@ -81,15 +99,12 @@ DeepSeek 1214 cites only its predecessors, which are cataloged.
 ## Task 5: Blocked URLs
 
 - `blocked_escalations` and `not_found` are both empty.
-- `phase_a_summary.blocked` lists 9 HF model pages with HTTP 429 and streak 1. These are Hy4, Hy4-flash, ERNIE-5.5-Flash-Base, ERNIE-Image, both LingSante 3.1 cards, Ling-3.2-air, Nemotron-Labs-Image-30B-A3B and Qwen4-35B-A3B.
-- I spot-checked Hy4 and Qwen4-35B-A3B and both return HTTP 200. These are transient rate limits, all alive, and no action is needed.
+- `phase_a_summary.blocked` lists Hy4-flash and ERNIE-5.5-Flash-Base, both HTTP 429 with streak 2.
+- I fetched both with read_doc.py and both returned HTTP 200. They are alive (transient HF rate limits), and no action is needed.
 
 ## Task 6: Document updates
 
-- **Top 5 (v1304, v1056, v773, v1170, v924):** unchanged, all judged noise in earlier runs, with no new versions since 12-06.
-- **Spot check v1457 (GLM-5.3-Flash HF card):** the "Run this model with HF Jobs" block plus download-count and leaderboard-widget churn. Noise (already in PROPOSALS.md).
-
-Nothing was annotated.
+The top 5 (v1304, v1056, v773, v1170, v924) are the same versions judged noise in earlier runs, with no new versions queued since 12-06. Nothing was annotated.
 
 ## Task 7: Friction
 
@@ -97,4 +112,4 @@ Nothing was annotated.
 
 ## Task 8: Proposals
 
-None filed. The stuck-queue problem (2026-10-28) and the HF Jobs furniture block are already in PROPOSALS.md.
+None filed. The stuck queue, family-slug naming, Microsoft AI and Reflection AI are already in PROPOSALS.md.

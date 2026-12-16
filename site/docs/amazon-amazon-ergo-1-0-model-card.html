@@ -47,10 +47,10 @@
     <dt>First seen</dt>
     <dd>2026-12-09T06:26:33Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20amazon-amazon-ergo-1-0-model-card&amp;body=Document%3A%20amazon-amazon-ergo-1-0-model-card%0AURL%3A%20https%3A//huggingface.co/Amazon-FMR/Ergo%0AFingerprint%3A%20fa6a2b2c50c18d29d4f73bc9b8d70b5bcf05dfa3cb9db19dd1dbe0e9f88232c0%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20amazon-amazon-ergo-1-0-model-card&amp;body=Document%3A%20amazon-amazon-ergo-1-0-model-card%0AURL%3A%20https%3A//huggingface.co/Amazon-FMR/Ergo%0AFingerprint%3A%20a7e057c47d618f651bd780b9dbe8907a449c972890c35ac42d2cc3c25527126b%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -58,6 +58,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-16T06:21:53Z</td>
+          <td>text/html</td>
+          <td>355,480</td>
+          <td><code title="a7e057c47d618f651bd780b9dbe8907a449c972890c35ac42d2cc3c25527126b">a7e057c47d618f65</code></td>
+<td><a href="https://data.systemcards.org/raw/4690a65e63b203cfa502bc3497539a19a60eb8c4b3b1610d984ef2ff97aa27a2.html" rel="nofollow" title="archived copy, sha256 4690a65e63b203cfa502bc3497539a19a60eb8c4b3b1610d984ef2ff97aa27a2">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-09T06:26:33Z</td>
           <td>text/html</td>
@@ -74,7 +81,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -94,6 +101,14 @@
           </div>
           <div class="evidence">Evidence:
 <a href="https://www.aboutamazon.com/amazon-ergo" rel="noopener nofollow">https://www.aboutamazon.com/amazon-ergo</a> · <a href="https://www.techpowerup.com/355395/amazon-announces-ergo-a-1-1-trillion-parameter-open-model" rel="noopener nofollow">https://www.techpowerup.com/355395/amazon-announces-ergo-a-1-1-trillion-parameter-open-model</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-16T06:21:53Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-16T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/Amazon-FMR/Ergo" rel="noopener nofollow">https://huggingface.co/Amazon-FMR/Ergo</a>          </div>
       </li>
     </ol>
     </details>
@@ -275,7 +290,7 @@ Regulatory Information
 - This model card includes the information to be documented and made available to downstream providers as part of the Transparency Chapter of the Code of Practice.
 - If a user is concerned that their private information has been included in an Amazon Ergo model output, the user should contact us here.
 - Downloads last month
-- 31,798
+- 58,692
 Model tree for Amazon-FMR/Ergo
 Base model
 Amazon-FMR/Ergo-bf16
@@ -286,13 +301,13 @@ Evaluation results
 - Harness: Codex 0.162.1 (reasoning effort high), 6-hour limit per task. Mean of 3 runs on the 29 dev tasks. Ergo has no image input on any Inference Provider, so images Codex attaches were replaced by a text note. Community run by Hugging Face on Modal sandboxes; model served via Inference Providers (relace). View evaluation results source27.2 *
 - Harness: Harbor terminus-2 with a 150-turn cap, no image input and no MCP client (not the leaderboard protocol). Mean of 3 runs on the 29 dev tasks. Community run by Hugging Face on Modal sandboxes; model served via Inference Providers (amazon-bedrock). View evaluation results source21.1 *
 - datacurve/deep-swe · Deep Swe View evaluation results    leaderboard   74.2 *
-- collinear-ai/cwe-bench · Resolve Rate View evaluation results  source  leaderboard   55.5 *
 - harborframework/terminal-bench · Terminalbench 4 View evaluation results    leaderboard   46.2 *
-- harborframework/terminal-bench-science · Terminalbenchscience 0 1 View evaluation results    leaderboard   21.3 *</pre>
+- harborframework/terminal-bench-science · Terminalbenchscience 0 1 View evaluation results    leaderboard   21.3 *
+- collinear-ai/cwe-bench · Resolve Rate View evaluation results  source  leaderboard   55.5 *</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-15T06:24:18Z</p></footer>
+<footer><p>Data updated 2026-12-16T06:25:51Z</p></footer>
 </body>
 </html>
