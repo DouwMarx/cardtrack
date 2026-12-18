@@ -2214,3 +2214,55 @@ Option (a) fits the covered_model_class definition, which explicitly includes im
 
 **Evidence.** config/sources.yaml (minimax entry); logs/state_summary.json rows minimax-minimax-h3-model-card, minimax-minimax-music-3-model-card, minimax-minimax-m4-model-card, minimax-minimax-internal-model-mim-other; changelog for run 2026-12-13T06:18Z-local (doc 535 add, then status_change to removed); friction entry ts 2026-12-13T06:27:15Z.
 
+---
+
+## 2026-12-18 — OpenAI's Alignment Research Blog parent index is unwatched: seven posts missed, oldest six months
+
+**Problem.** `openai.com/safety-alignment/` (served also as `alignment.openai.com/`) is OpenAI's
+Alignment Research Blog. Phase A watches only its `misalignment-reports/` subpath, added after the
+2026-09-25 entry below. That entry suggested adding the parent index "possibly"; it was not added, and
+the parent carries a separate, steady stream of named-model safety research that the misalignment-report
+index does not list.
+
+Today I walked the parent index for the first time and found **seven uncatalogued posts**, the oldest
+from 2026-06-16 — a six-month blind spot on a tier-1 publisher. Five are squarely catalogue material
+and I added them this run:
+
+| Post | Published | Named-model content |
+|---|---|---|
+| `deployment-simulation/` (on `/index/`) | 2026-06-16 | Pre-registered rates for 20 undesired-behaviour categories for GPT-5.4 Thinking; GPT-5.5 more misaligned than GPT-5.4 in most categories |
+| `fuzzy-robustness/` | 2026-11-12 | Automated red-teaming that trained GPT-6 Astra and Sol; robustness measured with safeguards off |
+| `cot-monitorability-model-lifecycle/` | 2026-11-10 | GPT-6 Astra monitorability degradation, monitor-evasion capability, no-CoT time horizon |
+| `training-activation-classifiers/` | 2026-11-02 | Activation-probe safeguards shipped from GPT-5.6 onward |
+| `eval-production-behavior-gap/` | 2026-11-03 | Eval-production gap of 10.2-37.4 points across six named GPT models |
+
+Two more (`beyond-gmean-squared/`, `metagaming-latents/`, `laser/`) are methodology posts I skipped, and
+`update-aware-reasoning/` (2026-12-08) is blocked on the unresolved 2026-09-29 named-model question.
+
+Chasing one of these citations then surfaced an **eighth** gap outside this index:
+`openai.com/index/unlocking-self-improvement-gpt-red/` (2026-07-15), the GPT-Red post, uncatalogued for
+five months. GPT-5.6 Sol fails on 0.05% of its direct prompt injections; Fake Chain-of-Thought attacks
+fell from >95% on GPT-5.1 to <10% on GPT-5.6 Sol. Added today as `openai-gpt-red-other`.
+
+**Suggested change.** Add `https://openai.com/safety-alignment/` to `openai.index_urls` in
+`config/sources.yaml`. It is plain HTML, `read_doc.py` read it with HTTP 200 on the first try (the
+`openai.com/index/…` 403 cluster does not apply), each entry is dated, and most name their model in the
+title or TL;DR. One index poll would have caught five of today's eight adds.
+
+Separately worth considering: a periodic **index-walk audit**, where a run enumerates one allowlisted
+publisher's own site navigation rather than its configured `index_urls`, to find whole paths nobody is
+watching. The weekly retrospective sweep searches the web per-org; it does not enumerate a publisher's
+own index pages, which is how a six-month-old post on a watched publisher's main safety blog stayed
+invisible.
+
+**Evidence.**
+
+- Documents written this run: 553 (`openai-gpt-5-6-luna-other`), 554 (`openai-gpt-5-4-thinking-other`),
+  555 and 556 (`openai-gpt-6-astra-other-7`, `-8`), 557 (`openai-gpt-red-other`).
+- `openai.com/safety-alignment/` index, 20+ entries, dated.
+- `config/sources.yaml` `openai.index_urls`, which lists `deploymentsafety.openai.com/` and the
+  misalignment-reports subpath but not the parent.
+- PROPOSALS entries of 2026-08-14 (unwatched publication paths) and 2026-09-25 (misalignment-report hub,
+  which is where the parent index was first suggested).
+- `logs/friction.jsonl` entry `2026-12-18T06:33:54Z`.
+
