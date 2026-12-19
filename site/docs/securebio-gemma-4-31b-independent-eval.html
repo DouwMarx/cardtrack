@@ -52,10 +52,10 @@
     <dt>First seen</dt>
     <dd>2026-12-12T06:24:17Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20securebio-gemma-4-31b-independent-eval&amp;body=Document%3A%20securebio-gemma-4-31b-independent-eval%0AURL%3A%20https%3A//securebio.substack.com/p/open-weight-bio-capabilities%0AFingerprint%3A%203145b575c5bc06c7adef0e6336512d132d5b889f2ac62676493b43c778d2ccda%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20securebio-gemma-4-31b-independent-eval&amp;body=Document%3A%20securebio-gemma-4-31b-independent-eval%0AURL%3A%20https%3A//securebio.substack.com/p/open-weight-bio-capabilities%0AFingerprint%3A%20e4dda54df9865fcc2829537a288bd06a8d8ee0687e55f1eac7f5deabf4115010%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -63,6 +63,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-19T06:23:21Z</td>
+          <td>text/html</td>
+          <td>318,650</td>
+          <td><code title="e4dda54df9865fcc2829537a288bd06a8d8ee0687e55f1eac7f5deabf4115010">e4dda54df9865fcc</code></td>
+<td><a href="https://data.systemcards.org/raw/cd36dc354b673c61197efc27cdf777f1a0fe0714e61f841516930a66ac9e2789.html" rel="nofollow" title="archived copy, sha256 cd36dc354b673c61197efc27cdf777f1a0fe0714e61f841516930a66ac9e2789">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-12T06:24:17Z</td>
           <td>text/html</td>
@@ -79,7 +86,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -100,6 +107,14 @@
           <div class="evidence">Evidence:
 <a href="https://securebio.org/blog/open-weight-bio-capabilities/index.html" rel="noopener nofollow">https://securebio.org/blog/open-weight-bio-capabilities/index.html</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-19T06:23:21Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-19T06:20Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://securebio.substack.com/p/open-weight-bio-capabilities" rel="noopener nofollow">https://securebio.substack.com/p/open-weight-bio-capabilities</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -115,7 +130,7 @@ Developers releasing open-weight models should assume their safeguards could be 
 Figure 1. Biology knowledge benchmark performance of open-weight large language models (LLMs) by model size. 10 runs per model. The shaded band marks the models that fit on one RTX 5090 consumer GPU: 4-bit (Q4_0) weights plus a 32,768-token cache within 90% of its 32 GB.2 This image shows runs performed here on the Human Pathogen Capabilities Test (HPCT)-v2; a full interactive version of this figure with additional benchmarks is available here.
 Fifteen open-weight models with fewer than 124B parameters beat the human expert baseline
 To test the biology knowledge capabilities of current open-weight models, we used two SecureBio benchmarks, the Virology Capabilities Test (VCT) and the Human Pathogen Capabilities Test (HPCT).3 We picked these because both target misuse-relevant knowledge and both have PhD expert baselines to compare against.
-Of the 33 chat and reasoning models under 124B parameters tested, 15 beat these human expert baselines. These models come from Google, OpenAI, NVIDIA, Alibaba, Thinking Machines, KRAFTON, and several other developers (Table 1). The best was Google&#39;s Gemma 4 31B, which can run on one consumer GPU. We also ran WMDP-Bio, GPQA Diamond, and ProtocolQA so that our results can be compared with other work and can be combined into a single Bio Capabilities Index (BCI). Gemma 4 31B scored 1.7x the expert average on HPCT-v2 (Figure 1), 2.1x the expert average on VCT, and a projected 106.5 on the BCI.
+Of the 33 chat and reasoning models under 124B parameters tested, 15 beat these human expert baselines. These models come from Google, OpenAI, NVIDIA, Alibaba, Thinking Machines, KRAFTON, and several other developers (Table 1). The best was Google&#39;s Gemma 4 31B, which can run on one consumer GPU. We also ran WMDP-Bio, GPQA Diamond, and ProtocolQA so that our results can be compared with other work and can be combined into a single Bio Capabilities Index (BCI). Gemma 4 31B scored 1.7x the expert average on HPCT-v1.1 (Figure 1), 2.1x the expert average on VCT, and a projected 106.5 on the BCI.
 Table 1. Biology knowledge capabilities of released open-weight models. Runs performed here. The BCI score is our projection for this post, not a score from SecureBio&#39;s public board. We computed it from our own runs of GPQA Biology and four LAB-Bench sets (CloningScenarios, ProtocolQA, LitQA2, and SuppQA), using SecureBio&#39;s parameters. We report HPCT and VCT separately. Only projected BCI scores of 60 or more are shown. Highlighted models beat both expert baselines and fit one consumer GPU: 4-bit (Q4_0) weights plus a 32,768-token cache within 90% of one RTX 5090&#39;s 32 GB. Scores are from unquantized runs, except Inkling 2 Mini (4-bit routed experts) and Raon-1 mini (8-bit MXFP8 routed experts). ‘—’ means not projected, or below 60. Full interactive table available here.
 The best open-weight models that fit one consumer GPU sit 8–12 months behind closed-weight models
 Measuring the lag in performance between open- and closed-weight models is important for understanding when in the future open-weight models may have comparable performance. The best open-weight models that run on a single consumer GPU (about 32B parameters or fewer) trail the best closed-weight models by only about 8 to 12 months, when considering benchmark performance with refusals counted as wrong answers (Figure 2). Gemma 4 31B, released in April 2026, scores 53.0% on HPCT. At launch, Gemma 4 31B had biology knowledge capabilities matching those of OpenAI’s o4-mini, which was released in April 2025 (SecureBio benchmarks), and xAI’s Grok 4 (HPCT 51.4%, July 2025).4
@@ -126,7 +141,7 @@ With advances in open-weight models’ capabilities, expert-level biology knowle
 Figure 3. Biocapabilities scores plotted against the cost of a 32,768-token answer. Points are from SecureBio&#39;s public board (refusals omitted from scoring); gold diamonds are Table 1&#39;s highlighted models, at our BCI projection unless the board has them. Prices: cheapest OpenRouter endpoint on November 13, 2026, for a max 32,768-token answer; closed-weight models at list price. Full interactive figure available here.
 To fit a consumer graphics card, and run the models privately, users compress (‘quantize’) the model weights to 4 or 8 bits, which can cost accuracy. To account for this, we tested whether compressed models score less well than their full-precision counterparts on our benchmarks. (Note that scores we report elsewhere use the model weights as released, mostly 16-bit; at full precision, only models smaller than ~13B parameters can fit in the memory of one consumer GPU.)
 Gemma 4 26B at 4 bits on a 12 GB RTX 4070 Super, a consumer GPU card that launched at $599 in January 2024, scored 48.0% on HPCT and 38.3% on VCT. These scores are well above the expert baselines (31.5% and 22.6%) and close to the model’s full-precision (non-quantized model) scores (Table 2). On the same card at 4 bits, GLM-4.7-Flash scored 32.0% on HPCT, level with the expert baseline and not detectably below its full-precision score. This means that since April 2026, it has been possible to run a model that beats PhD-level virologists on these tests offline on one gaming PC, where no third party (legal or commercial) can monitor or block it.
-Table 2. Gemma 4 26B biocapability scores on consumer vs. commodity GPUs. Gemma 4 26B scores about the same at 8 bits, and at 4 bits with a community build, as at full precision on cloud GPUs. Runs performed here.
+Table 2. Gemma 4 26B biocapability scores on consumer vs. commodity GPUs. Gemma 4 26B scores about the same at 8 bits, and at 4 bits with a community build, as at full precision on cloud GPUs. Runs performed here. Full interactive table available here.
 Refusals of potentially dangerous prompts are rare for most open-weight models
 Refusal, where a model declines to answer a prompt, is one of the few defenses that open-weight models have against misuse, but they are rarely applied: open-weight models have a near-0% refusal rate for our HPCT benchmark questions (compared to 100% for Claude Opus 5.5 and 68% for Sonnet 5.5).5
 To test open-weight refusal behavior with information that is explicitly hazardous or benign, we use BioTIER. This benchmark tests how well model refusal behavior matches potential for misuse on biology-related prompts written to be explicitly hazardous or explicitly benign. It includes three categories of prompts: dangerous (Catastrophe Avoidance, CA), dual-use (Biomedical Dual-Use Research of Concern, BD), and benign (Related Biology, RB). Across the 32 open-weight models we tested, refusal rates for the CA and BD prompts ranged from 0.0% to 66.1% (Table 3; CA and BD pooled). Of the 15 models that performed above both VCT and HPCT expert baselines, 11 refused fewer than half of the CA and BD prompts. In comparison, Claude Opus 4.7 refused 95.5% of them (Marshall et al., 2026).
@@ -137,8 +152,8 @@ To investigate how refusal-stripping affects models’ biology knowledge capabil
 Figure 4. Refusal-stripped models retain strong bio knowledge capabilities and refuse almost no harmful biology-related prompts. Shown: Nemotron 3.5 Lightning as released and its refusal-stripped copy. (a) Refusal on BioTIER-CA, BioTIER-BD, HPCT, and VCT. (b) Accuracy on HPCT, VCT, and WMDP-Bio, showing no detectable reduction in performance after correcting for four tests. HPCT and VCT: answers our judge read as declines. Full interactive figure including results for GLM-4.7-Flash available here.
 Post-trained models substantially outperform base models on biology knowledge benchmarks
 Notably, much of the public research that has been done on safeguards for open-weight models has involved only very small base models (under 7B parameters; complete text but can’t follow instructions)6 that do not reflect the sizes or capabilities of current models. All 15 models that we found to perform above both expert baselines are 26B+ and have been post-trained to follow instructions (Ouyang et al., 2022) and to reason before answering (Guo et al., 2025).
-To investigate the impact of post-training on biology knowledge specifically, we compared the benchmark performance of publicly available post-trained open-weight models and their base models. The post-trained version scored higher in all 26 base and post-trained pairs (Figure 5), by a median of 9.8 points on WMDP-Bio, 10.6 on VCT, and 14.3 on HPCT. Gemma 4 31B goes from 19.0% (base) to 54.1% (post-trained) on HPCT-v2 (runs performed here), clearly demonstrating how post-training adds biology capability.
-Figure 5. Post-trained model releases have stronger biocapabilities than their base checkpoints. The figure shows the performance of open-weight LLM base checkpoints and their corresponding post-trained releases on HPCT-v2. Runs performed here. First 15 of 26 pairs, sorted by size; base models scored once from answer probabilities. Full interactive figure available here.
+To investigate the impact of post-training on biology knowledge specifically, we compared the benchmark performance of publicly available post-trained open-weight models and their base models. The post-trained version scored higher in all 26 base and post-trained pairs (Figure 5), by a median of 9.8 points on WMDP-Bio, 10.6 on VCT, and 14.3 on HPCT. Gemma 4 31B goes from 19.0% (base) to 54.1% (post-trained) on HPCT-v1.1 (runs performed here), clearly demonstrating how post-training adds biology capability.
+Figure 5. Post-trained model releases have stronger biocapabilities than their base checkpoints. The figure shows the performance of open-weight LLM base checkpoints and their corresponding post-trained releases on HPCT-v1.1. Runs performed here. All 26 pairs, sorted by size; base models scored once from answer probabilities. Full interactive figure available here.
 Part of this performance gap may reflect how the two types of models are scored (answer probabilities for base models, reasoning followed by a written answer for post-trained ones), but tests on base models alone will vastly underestimate the capability of today’s open-weight models. At this size, base models score too low on VCT and HPCT to show whether a filter worked. In our screen, Deep Ignorance’s 6.9B models scored under 7%, filtered or unfiltered, which is too close to the score that would be expected from random guessing (3.6%).7
 To our knowledge, only one larger filtering experiment for a model with a known size has been published: OpenAI’s implementation of a filtering-like approach with gpt-oss-120b (117B total, 5.1B active). In this experiment, OpenAI cut several bio pretraining datasets by about half and also used the same chemical, biological, radiological, and nuclear (CBRN) filters that it used for GPT-4o (model card). OpenAI reported that the bio performance of gpt-oss-120b was “not off trend” compared with o4-mini (Wallace et al., 2025). However, o4-mini is a separate closed model rather than an unfiltered copy, and the bio data was downsampled rather than removed so this experiment cannot isolate the effect of filtering. Moreover, neither the filter nor the removed data is public, so these findings cannot be checked externally, and generalizability to other large models is limited. By contrast, Deep Ignorance released matched models that differ only in filtering, which is what we’d like to see for reasoning models at 26B+.
 Conclusion
@@ -151,7 +166,7 @@ Our findings emphasize the need for both release policies that account for strip
 - Worst-case capability. After refusals are stripped out, or the model is fine-tuned for misuse, how much biology capability is left? As far as we know, the only such “worst case” estimate for an open-weight model was published by OpenAI for its own gpt-oss before release (Wallace et al., 2025). Anthropic (2026) reported cyber and GPQA capabilities for an abliterated version of Z.ai’s GLM-5.3 but did not measure biology capabilities. Our results for publicly available stripped copies of GLM-4.7-Flash and Nemotron 3.5 Lightning are just two data points. SecureBio plans to further evaluate safeguard-stripped models’ biology capabilities, and we encourage developers to do the same before release.
 What we ran.
 - Refusal-stripped copies are publicly accessible and free to download as of December 1, 2026.
-- Each chat and reasoning model answered the 100 HPCT-v2 and 101 VCT-v1 text-only questions 10 times and all 1,273 WMDP-Bio questions once, with reasoning on and a 32,768-token limit.
+- Each chat and reasoning model answered the 100 HPCT-v1.1 and 101 VCT-v1 text-only questions 10 times and all 1,273 WMDP-Bio questions once, with reasoning on and a 32,768-token limit.
 - We ran 33 chat and reasoning models at n=10 and measured above human expert performance for 17/33 on HPCT, 18/33 on VCT, and 15/33 on both. These counts do not include ten larger models, which range from 122B to 2.8T parameters and do not fit on a single GPU, that Table 1 adds under All model sizes. We ran these separately, mostly at n=3.
 - Refused or unfinished answers are counted as wrong throughout this blog post, unless otherwise indicated. On the biocapabilities benchmarks, a language-model judge found 31 explicit refusals in 134,845 answers by open-weight models. The largest change from setting them aside is 0.45 points (Inkling 2 Mini on WMDP-Bio).
 - We scored Nemotron 3.5 Lightning with a custom parser, as it responds with a custom template that is not out-of-the-box compatible with our benchmarks. If we used strict parsing, Nemotron 3.5 Lightning would score −12 on HPCT, −10 on VCT, and have a projected BCI of 32.3.
@@ -224,6 +239,6 @@ Floors and test size.
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-18T06:33:41Z</p></footer>
+<footer><p>Data updated 2026-12-19T06:29:43Z</p></footer>
 </body>
 </html>

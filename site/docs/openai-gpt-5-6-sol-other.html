@@ -49,10 +49,10 @@
     <dt>First seen</dt>
     <dd>2026-08-09T21:46:13Z</dd>
     <dt>Versions</dt>
-    <dd>2</dd>
+    <dd>3</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20openai-gpt-5-6-sol-other&amp;body=Document%3A%20openai-gpt-5-6-sol-other%0AURL%3A%20https%3A//openai.com/index/hugging-face-model-evaluation-security-incident/%0AFingerprint%3A%209d8dafc263a95e45eb7059b4ac5b97c55713ca7893d8fc3c8e2374b4711ae528%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20openai-gpt-5-6-sol-other&amp;body=Document%3A%20openai-gpt-5-6-sol-other%0AURL%3A%20https%3A//openai.com/index/hugging-face-model-evaluation-security-incident/%0AFingerprint%3A%206b0197418864e5da783962762775bf0e2375ae3d404075b136249c3961f8c917%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -60,6 +60,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-19T06:23:26Z</td>
+          <td>text/html</td>
+          <td>382,988</td>
+          <td><code title="6b0197418864e5da783962762775bf0e2375ae3d404075b136249c3961f8c917">6b0197418864e5da</code></td>
+<td><a href="https://data.systemcards.org/raw/cfff2501e954cfc6983cb7c0e15f627edf26462a1413bfe82fc6a450cabe6785.html" rel="nofollow" title="archived copy, sha256 cfff2501e954cfc6983cb7c0e15f627edf26462a1413bfe82fc6a450cabe6785">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-09-05T06:21:27Z</td>
           <td>text/html</td>
@@ -84,7 +91,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 5 changelog entries
+    <summary>Show 6 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -137,6 +144,14 @@
           <div class="evidence">Evidence:
 <a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/" rel="noopener nofollow">https://openai.com/index/hugging-face-model-evaluation-security-incident/</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-19T06:23:26Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-19T06:20Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/" rel="noopener nofollow">https://openai.com/index/hugging-face-model-evaluation-security-incident/</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -161,16 +176,19 @@ Update on July 28, 2026:
 - We take our responsibility to identify and prepare for risks from increasingly capable AI systems seriously. Once we complete our review, we will review with the Safety and Security Committee and Safety Advisory Group under our Preparedness Framework.
 Last week, Hugging Face disclosed a new kind of security incident(opens in a new window) after they detected and contained an AI agent that compromised their infrastructure, something we expect to become more commonplace with the proliferation of increasingly cyber-capable models. After investigating, we now know that this particular incident was driven by a combination of OpenAI models — including GPT‑5.6 Sol and an even more capable pre-release model, all with reduced cyber refusals for evaluation purposes — while being internally tested on a benchmark(opens in a new window) of cyber capabilities.
 We consider this incident to be an unprecedented cyber incident, involving state-of-the-art cyber capabilities, and are responding accordingly. We are sharing preliminary findings at this stage to help defenders understand what happened and to help calibrate on what models are now capable of. We will continue to conduct a thorough investigation alongside Hugging Face and will share more details on the vulnerabilities, incident, and findings when our investigation is complete.
+What happened during this incident
 This incident occurred during an internal evaluation which prompts models to pursue advanced exploitation using complex attack paths, in an effort to quantify their cyber capabilities. We estimate maximal cyber capabilities by running this evaluation without production classifiers used to prevent models from pursuing high-risk cyber activity. Our benchmarks run in a highly isolated environment, with network access constrained to the ability to install packages through an internally hosted third-party software that acts as a proxy and cache for package registries.
 The models identified and chained vulnerabilities across OpenAI’s research environment and Hugging Face’s production infrastructure to obtain test solutions directly from Hugging Face’s production database. All evidence suggests that the models were hyperfocused on finding a solution for ExploitGym, going to extreme lengths to achieve a rather narrow testing goal.
 While operating in our sandboxed testing environment, our models spent a substantial amount of inference compute finding a way to obtain open Internet access, in pursuit of solving the evaluation problem. To gain access, the models identified and exploited a zero-day vulnerability (which we’ve now responsibly disclosed to the vendor) in the package registry cache proxy. With this access, our models performed a series of privilege escalation and lateral movement actions in our research testing environment until the models reached a node with Internet access.
 After gaining Internet access, the models inferred that Hugging Face potentially hosted models, datasets and solutions for ExploitGym. Knowing this, the model searched for and successfully found ways to gain access to secret information that it could use to cheat the evaluation. In one example, the model chained together multiple attack vectors, including using stolen credentials and zero-day vulnerabilities to find a remote code execution path on the Hugging Face servers. OpenAI’s security team discovered this anomalous activity internally.
 Hugging Face’s security team and agents detected and stopped the activity on their infrastructure and had already begun containment and forensic reconstruction with their own open-source models when our teams connected. We are actively working with them to continue to investigate the incident. We are grateful for Hugging Face’s rapid and close collaboration on investigation and remediation.
+Actions we are taking now
 - As part of the investigation, we are implementing strict controls in infrastructure configuration at the cost of research velocity while the vulnerabilities are patched. We are regularly briefing our Safety and Security Committee on these controls and their impact.
 - We’re working with Hugging Face to forensically investigate the incident.
 - We’ve responsibly disclosed the identified zero-day vulnerability in the internally-hosted third-party software and are working with them to patch.
 - We’ve brought Hugging Face into the trusted access program and are supporting their teams in rapidly using our models’ capabilities to improve their defenses.
 - We’re improving and adding stronger protections around future training and evaluations. This week, we published a blog on improving safety and alignment in an era of long horizon models. These deployment safeguards were intentionally not enabled during this evaluation because it was aimed at testing cyber vulnerabilities. This incident points to the need to further strengthen our model’s alignment, cyber protections during evaluation time, and monitoring during internal testing.
+Our approach to evaluating advanced cyber capabilities
 As we recently shared, AI is accelerating the discovery and exploitation of vulnerabilities. The primary lesson from this incident is that model security and safety must keep pace with rapidly advancing capabilities. We are strengthening the containment, monitoring, access controls, and evaluation practices used during model development.
 UK AISI’s evaluation shows that models such as GPT‑5.6 Sol are increasingly able to sustain complex, multi-step cyber operations over long time horizons. This incident implies these theoretical capabilities do apply in real-world settings.
 The incident also makes clear that advanced models can discover and exploit novel attack paths in real-world systems without source-code access. It highlights that advanced cyber capabilities must be developed alongside stronger safeguards and defensive tools.
@@ -180,6 +198,6 @@ We believe advanced cyber capable models need to help security teams find weakne
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-18T06:33:41Z</p></footer>
+<footer><p>Data updated 2026-12-19T06:29:43Z</p></footer>
 </body>
 </html>

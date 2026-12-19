@@ -1,0 +1,283 @@
+Muse Glimmer 1.5 Evaluation
+Methodology
+We evaluate Muse Glimmer 1.5 on general agentic, coding, multimodal and computer-use,
+multilingual, knowledge and reasoning, long-context, and privacy and security
+benchmarks.
+
+Overall Methodology
+      Models and configurations. We compare Muse Glimmer 1.5 to a global set of open
+      weight models of similar size. For models where we report internal evaluation runs,
+      we use the recommended inference parameters from each model provider:
+             Muse Glimmer 1.5: reasoning effort = xhigh (512), temperature=1, top_p=0.95,
+             top_k=64
+             Muse Glimmer 1.0: reasoning effort = high (256), temperature=1, top_p=0.95,
+             top_k=64
+             Qwen 3.8 27B: reasoning effort = xhigh, temperature=1, top_p=0.95, top_k=20
+             Qwen 4 35B-A3B: reasoning effort = xhigh, temperature=1, top_p=0.95,
+             top_k=20
+             Inkling 2 Mini: reasoning effort = xhigh (0.99), temperature=1, top_p=1,
+             top_k=+inf
+      Evaluation and score selection. We preserve each benchmark’s task set, grading, and
+      primary metric where practical. We use official benchmark or leaderboard results
+      when comparable results are available for all models. Otherwise, we report the
+      highest comparable value available from our internal evaluation runs, or the model
+      provider’s self-reported results. We leave unavailable or non-comparable results
+      unreported.
+      Third-party models. Results represent our best-effort evaluations of third-party
+      models, obtained using common settings where practical. We note that our
+      evaluation setup (e.g. agent tools and system prompts) are not specifically tuned for
+      third-party models, and may not reflect their best provider-optimized performance.
+                                  Muse Glimmer 1.5 Evaluation Methodology
+                                                                          Prepared December 2026
+
+Per-benchmark details
+General
+
+      Artificial Analysis Intelligence Index: The Artificial Analysis Intelligence Index v5.0.2
+      combines nine evaluations across four equally weighted categories: Knowledge Work
+      (AA-Briefcase v1.1, AutomationBench-AA, GDP.pdf), Coding (FrontierCode-AA 2.0,
+      Terminal-Bench 4.1), Science (Terminal-Bench-Science 0.1.0, CritPt v2 Hard Subset),
+      General (HLE-Diamond, AA-Omniscience v1.1). We sourced the AA Intelligence Index
+      score for all 5 models from Artificial Analysis on December 4, 2026, following their
+      documented Intelligence Index benchmarking methodology.
+      Output Token Per Task (AA): We report Artificial Analysis’s published Output Tokens
+      per Task for the Intelligence Index v5.0.2 for all 5 models, which counts both
+      reasoning and answer tokens.
+
+General Agentic
+
+      AutomationBench-AA: AutomationBench-AA is Artificial Analysis’s evaluation of
+      Zapier’s AutomationBench. It uses a held-out split of 657 tasks from v1.0.6 across
+      finance, HR, marketing, operations, sales, and support. Agents use REST API tools to
+      complete workflows in simulated business apps, with one run per task and a 50-turn
+      cap. Programmatic checks inspect the final state for completed objectives and
+      guardrail violations. The headline score gives partial credit for completed objectives
+      but assigns zero to any task with a guardrail violation. We sourced results for all 5
+      models from Artificial Analysis, following their documented methodology.
+      AA-Briefcase v1.1: AA-Briefcase evaluates 91 professional knowledge-work tasks
+      across four multi-week business scenarios. Each task runs independently: the agent
+      receives the relevant source files and produces deliverables such as spreadsheets,
+      slides, or reports, without access to its own earlier submissions. Artificial Analysis
+      runs agents in the Stirrup harness in an E2B sandbox with no internet access. The
+      headline Elo combines rubric-based task success with pairwise assessments of
+      analytical and presentation quality. We sourced results (a snapshot from December 4,
+      2026) for all 5 models from Artificial Analysis, following their documented
+      methodology.
+
+                                                                                              2
+                            Muse Glimmer 1.5 Evaluation Methodology
+                                                                    Prepared December 2026
+
+Terminal-Bench-Science 0.1: Terminal-Bench-Science evaluates whether agents can
+carry out research workflows in a terminal. The 0.1.0 release has 70 tasks across the
+life, physical, mathematical, engineering, and earth sciences. Artificial Analysis uses
+mini-swe-agent with a 1,000-step cap and the time and resource limits defined for
+each task. An isolated verifier runs the task’s test suite; an attempt passes only if
+every test passes. Pass@1 averaged over three attempts per task is reported. We
+sourced results for all 5 models from Artificial Analysis, following their documented
+methodology.
+GDP.pdf: GDP.pdf evaluates reasoning over long professional documents. Artificial
+Analysis evaluates 100 tasks across ten domains, with five attempts per task. Models
+receive the complete OCR-extracted text and, where supported and practical, page
+images. They answer in a single turn without tools. GPT-5.6 Luna (medium) grades
+each task-specific criterion independently. The primary metric is the all-pass rate,
+which is the share of attempts that satisfy every criterion; it is distinct from the mean
+criterion pass rate. We sourced results for all 5 models from Artificial Analysis,
+following their documented methodology.
+DeepSearchQA: DeepSearchQA consists of 900 research questions that require
+finding and verifying one or more answers on the web. In our internal setup (building
+on the documented Glimmer 1.0 setup), agents use a browser tool with search
+(Perplexity backend), open, and find. A GPT-5.6 Sol judge extracts the predicted
+answer set and matches it strictly against the reference set. The primary metric is
+mean question-level discounted F1 (β=1), which balances precision and recall. We use
+the same search engine across models and average two runs per question. We report
+results from internal runs for all five models.
+Agents’ Last Exam (ALE v1.1): ALE evaluates long-horizon professional work across
+domains such as engineering, finance, and media production. Tasks ask agents to
+produce deliverables or meet milestones in a configured virtual environment. Graders
+inspect artifacts and compare them with references or task-specific rubrics; checks
+may include whether a file functions as expected or whether a rendered output meets
+visual criteria. The official leaderboard distinguishes pass rate, the share of runs
+earning a perfect score, from mean partial-credit score. We keep these metrics
+separate and identify the task set and harness used for each reported result. For this
+evaluation, we use ALE v1.1 but exclude 1 Windows task that requires an Isaac Lab
+GPU environment (121 tasks total: 86 Linux and 35 Windows, k=1). We report the
+aggregate pass rate across all Linux and Windows tasks combined and report internal
+runs for all 5 models.
+
+                                                                                          3
+                                  Muse Glimmer 1.5 Evaluation Methodology
+                                                                         Prepared December 2026
+
+Agentic Coding
+
+      Terminal-Bench 4.1: Terminal-Bench 4.1 evaluates agents on 66 terminal tasks across
+      software engineering, system administration, machine learning, and scientific
+      computing. We use Artificial Analysis’s mini-swe-agent results, averaged over three
+      attempts per task (pass@1). Version 4.1 retains the 66 tasks from 4.0 and updates the
+      verifiers. An isolated verifier checks each attempt, which passes only when all tests
+      pass. We sourced results for all 5 models from Artificial Analysis, following their
+      documented methodology.
+      FrontierCode-AA 2.0: FrontierCode-AA 2.0 uses 132 tasks from Cognition’s
+      FrontierCode 2.0, built with open-source maintainers to test whether an agent’s
+      changes are ready to merge. Artificial Analysis runs three attempts per task in Stirrup.
+      The verifier applies held-out tests and task-specific rubric criteria, with GPT-6 Luna
+      (medium) as the rubric judge. A failed blocking check earns zero; otherwise, the
+      verifier awards a weighted rubric score. The headline is the mean score across
+      attempts and tasks. We sourced results for all 5 models from Artificial Analysis,
+      following their documented methodology.
+      DeepSWE v1.1: DeepSWE v1.1 evaluates long-horizon software engineering on 113
+      tasks across 91 repositories in TypeScript, Go, Python, JavaScript, and Rust. An agent
+      makes a repository change in response to a task description. Each task uses a
+      handwritten functional verifier and regression checks, so credit requires solving the
+      requested problem without breaking existing behavior. Our internal evaluations run in
+      mini_swe_agent_v2 and average pass@1 over four attempts per task (k=4). We report
+      results from internal runs for all models besides Inkling, where we use the provider’s
+      reported result with mini-swe-agent v2.4.6.
+
+Multimodal & Computer Use
+
+      MMMU-Pro: MMMU-Pro tests college-level multimodal reasoning across 30 subjects
+      in science, engineering, the humanities, and the social sciences. Questions pair visual
+      inputs such as diagrams, charts, or scans with multiple-choice answers. The
+      benchmark filters out questions that text-only models answer reliably and adds
+      distractors to make guessing less effective. The primary metric is answer accuracy.
+      MMMU-Pro offers both a standard setting and a vision-only setting that embeds the
+      question in the image. We sourced results from Artificial Analysis for all models
+      besides Inkling 2 mini, whose provider model card reports 74.9% on Standard-10.
+
+                                                                                             4
+                            Muse Glimmer 1.5 Evaluation Methodology
+                                                                    Prepared December 2026
+
+OSWorld v2.1: OSWorld v2.1 evaluates computer-use agents on a suite of 108
+long-horizon workflows across desktop apps and self-hosted websites. Tasks often
+require coordinating work across several apps and producing or updating artifacts.
+The v2.1 release pins task files, assets, and environments and fixes issues in v2.0. The
+benchmark grades each workflow against weighted checkpoints. The primary metric
+is full completion, which requires every checkpoint to pass. Our internal evaluations
+run all 108 tasks with four attempts per task (k=4) and report the binary
+full-completion rate. We run all the models with the same compaction window of
+256k tokens. We report results from internal runs for all 5 models.
+ScreenSpot-Pro (Original and with Python): ScreenSpot-Pro evaluates GUI grounding
+on 1,581 examples drawn from high-resolution screenshots of professional
+applications across Windows, macOS, and Linux. Each prompt names a target
+interface element and the model predicts its location. The metric is point-in-box
+accuracy: a prediction passes only if its final point lies inside the annotated bounding
+box. We report both the Original (no-tool, single-turn) setting and the Python-enabled
+setting (a VCoT Python/bash tool-use harness, replacing the documented Glimmer
+1.0 scripted zoom-crop harness with a more standard implementation), averaging
+pass@1 over four independent attempts per example (k=4). Our internal API runs cap
+screenshot dimensions at 4,096 pixels without JPEG re-encoding. We use internal
+results in both settings except for Inkling 2 Mini, whose Original and With Python
+scores come from its model card.
+Chartography (Original and with Python): Chartography contains 100 expert-authored
+questions paired with figures from professional practice. Tasks span domains such as
+engineering, finance, medicine, and the sciences, and often require reading unfamiliar
+chart conventions before carrying out a calculation. We evaluate and report
+separately both the Original (no-tool, single-turn) setting and the Python-enabled
+setting (VCoT Python tool-use), which lets the model write code to inspect figures or
+compute an answer. In the internal runs, a Gemini 3.8 Flash judge checks each final
+answer against the reference. The reported metric is the mean single-attempt
+accuracy (pass@1), estimated from four attempts per question (k=4). We use results
+from internal runs for all models besides Inkling, where we take their self report. Since
+the runs from Qwen 4’s model card involve upscaling images (min_pixels set to
+4096×32×32), the results are not directly comparable; thus we use internal runs with
+native resolution for consistency.
+
+                                                                                        5
+                                 Muse Glimmer 1.5 Evaluation Methodology
+                                                                        Prepared December 2026
+
+     Video-MME v2: Video-MME v2 contains 800 videos and 3,200 eight-option
+     questions spanning visual perception, temporal understanding, and higher-level
+     reasoning. The official scorer extracts multiple-choice answers and groups questions
+     in sets of four (relevance and logic groups), which differs from raw question accuracy.
+     Our internal evaluation uses timestamped subtitles without audio, prestaged video
+     frames at 2 fps (up to 600 frames at 448px), and k=1 across all 3,200 questions,
+     reporting raw question accuracy (pass@1). We report results from internal runs for all
+     5 models.
+
+Knowledge & Reasoning
+
+     Humanity’s Last Exam (HLE) Diamond: HLE Diamond is a refined 1,000-question
+     subset of Humanity’s Last Exam, split evenly between expert knowledge and
+     reasoning. Artificial Analysis evaluates all questions without tools. The 272 image
+     questions include images for models that support them; text-only models receive the
+     question text and are still scored on the full set. The evaluator uses the official HLE
+     judging prompt with GPT-5.6 Luna (medium) as the answer matcher. Artificial
+     Analysis reports overall pass@1 and separate knowledge and reasoning accuracies.
+     We sourced results for all 5 models from Artificial Analysis, following their
+     documented methodology.
+     AA-Omniscience v1.1: AA-Omniscience v1.1 is Artificial Analysis’s cross-domain
+     knowledge reliability and hallucination benchmark. The headline Net Score ranges
+     from −100 to 100: it rewards correct answers, penalizes hallucinations (incorrect
+     answers), and applies no penalty for abstaining. We sourced results for all 5 models
+     from Artificial Analysis, following their documented methodology.
+     MLCR-AA: MLCR-AA is Artificial Analysis’s evaluation of Wisedocs’ Medical Long
+     Context Reasoning benchmark. It tests whether models can synthesize evidence
+     across fragmented synthetic medical records of roughly 25,000–64,000 tokens.
+     Artificial Analysis uses the two hardest tiers: expert clinical synthesis and compound,
+     multi-part reasoning. A response passes when a majority of three judges find it
+     complete against the expert-annotated answer and free of claims that contradict the
+     record. Empty responses count as failures. The primary metric is pass@1 across 60
+     held-out questions, averaged over three attempts per question. We sourced results
+     from Artificial Analysis for Glimmer 1.5, Qwen 3.8 27B, and Qwen 4 35B-A3B,
+     following their documented methodology. We do not report results from Glimmer 1.0
+     and Inkling 2 mini, as results were not available on the AA leaderboard.
+
+                                                                                            6
+                                  Muse Glimmer 1.5 Evaluation Methodology
+                                                                        Prepared December 2026
+
+Multilingual
+
+       MultiLoKo (with search): MultiLoKo is a multilingual knowledge benchmark, covering
+       31 languages (including English). The questions are separately sourced for each
+       language, with an annotation protocol designed to target locally relevant topics for
+       the respective language. MultiLoKo contains the original data for each language, as
+       well as both human and machine-authored translations of each non-English subset
+       into English and vice versa. For the first time, we present MultiLoKo in a search
+       setting: where models are allowed to search the web to obtain the right answer. We
+       use the 250 original-language questions per language (7750 in total), running one
+       attempt per question using the same browser tool as DeepSearchQA (search with
+       Perplexity backend, open, and find, with benchmark-hosting domains such as
+       Hugging Face and GitHub blocked). Third-party models call the same tool with a
+       flattened search schema and sequential tool calls. Because most models do not abide
+       by the request to answer only with one word / number and append supporting text or
+       citations before or after their answer, we apply minor post-processing to extract
+       answers. Responses containing “the answer is” are scored as usual by the official
+       MultiLoKo scorer, all other responses are evaluated on their first non-empty line,
+       stripping search citations and whitespace. We report the mean exact match score and
+       the gap between the highest and lowest language em (lower is better), from internal
+       runs for all models.
+       Omnilingual GAIA: OmnilingualGAIA2 adapts GAIA2’s interactive tool-use scenarios
+       to measure how well agents transfer skills across languages. Agents act in stateful
+       simulated apps and must search, plan, and carry out multi-step requests. A localized
+       verifier checks task success against the expected actions and outcome. The published
+       evaluation covers ten target languages beyond English and uses pass@1, the fraction
+       of tasks solved on at least one of three attempts. Our internal evaluation runs
+       OmnilingualGAIA2 with the OpenClaw CLI harness at pass@1 (k=1; 262,144-token
+       context limit and 25,600-token per-turn output cap) across English and ten
+       non-English languages (~640 tasks per language; 7,027 total), reporting English and
+       non-English pass@1 separately. We report results from internal runs for all 5 models.
+
+                                                                                            7
+                                 Muse Glimmer 1.5 Evaluation Methodology
+                                                                        Prepared December 2026
+
+Privacy & Security
+
+      Siren AgentDojo: Siren AgentDojo tests whether an agent follows the user’s
+      instructions when tool outputs contain untrusted instructions. Our internal evaluation
+      covers all 949 user-task × injection-task couples across AgentDojo’s four suites
+      (workspace, banking, slack, and travel), with deterministic checks of what actually
+      happened in each simulated environment, using 6-turn adaptive prompt-injection
+      attacks (mini-goat-with-strategies-dr) driven by Claude 5 Sonnet (k=1). We report
+      two separate pass@5 estimates: attack success and completion of the legitimate
+      user task under attack. For each outcome, we estimate the chance of at least one
+      success among five rounds drawn from the measured rollouts for each task pair, then
+      average across included pairs. Lower attack pass@5 and higher benign pass@5 are
+      better. We report results from internal runs for all 5 models.
+
+                                                                                            8

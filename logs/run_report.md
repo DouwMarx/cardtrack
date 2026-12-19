@@ -1,97 +1,97 @@
-# Run report — 2026-12-18T06:19Z-local
+# Run report — 2026-12-19T06:20Z-local
 
-The last agent success was 2026-12-17T06:30Z, so the search used the 72 h minimum window (since 2026-12-15). Today is Friday (UTC), so the weekly retrospective sweep did not run.
+The last agent success was 2026-12-18T06:36Z, so the search used the 72 h minimum window (since 2026-12-16). Today is Saturday (UTC), so the weekly retrospective sweep did not run.
 
-The headline of this run is not a release: it is that **OpenAI's Alignment Research Blog parent index has never been watched**, and walking it by hand surfaced seven uncatalogued posts going back to 2026-06-16, five of which were added today. See task 2 and the proposal in task 8.
+Main items this run: **OpenAI's GPT-Live-1.2 system card**, the first GPT-Live model rated **High for biological and chemical capability**. **Gemini Helium** shipped with a full safety report, and its Bio and Cyber CCLs cannot be ruled out. Anthropic published a policy that **blocks LLM-pretraining research** on its next Opus model.
 
 ## Proposals and validator verdicts
 
 | Action | Target | Verdict |
 |---|---|---|
-| add | Mistral 5 Flash Preview model card (HF, 2026-12-17) | **written**: `mistral-mistral-5-flash-preview-model-card` (doc 547, v1673) |
-| add | Mistral 5 Nano Preview model card (HF, 2026-12-17) | **written**: `mistral-mistral-5-nano-preview-model-card` (doc 548, v1674) |
-| add | Thinking Machines, "Inkling Interaction" (2026-12-17) | **written**: `thinking-machines-inkling-interaction-model-card` (doc 549, v1675) |
-| add | Meta, "Introducing Muse Realtime Voice" (2026-12-17) | **written**: `meta-muse-realtime-voice-model-card` (doc 550, v1676) |
-| add | Apollo, long-term AI R&D decision-making / covert resistance (2026-12-17) | **written**: `apollo-research-kimi-k2-6-independent-eval` (doc 551, v1677) |
-| add | Apollo, friendly update-aware reasoning → covert goal-guarding (2026-12-17) | **written**: `apollo-research-glm-5-3-independent-eval-2` (doc 552, v1678) |
-| add | OpenAI, "Eval-production behavior gaps in agent safety" (2026-11-03) | **written**: `openai-gpt-5-6-luna-other` (doc 553, v1679) |
-| add | OpenAI, "Predicting model behavior before release by simulating deployment" (2026-06-16) | **written**: `openai-gpt-5-4-thinking-other` (doc 554, v1680) |
-| add | OpenAI, "Improving Fuzzy Robustness … with Automated Red Teaming" (2026-11-12) | **written**: `openai-gpt-6-astra-other-7` (doc 555, v1681) |
-| add | OpenAI, "What affects chain-of-thought monitorability…" (2026-11-10) | **written**: `openai-gpt-6-astra-other-8` (doc 556, v1682) |
-| add | OpenAI, "GPT-Red: Unlocking Self-Improvement for Robustness" (2026-07-15) | **written**: `openai-gpt-red-other` (doc 557, v1683) |
-| annotate_version | `google-deepmind-gemini-4-argon-access-policy-2` v1672 | **rejected** ×2 (summary over 500 chars), then **written** |
-| annotate_version | `anthropic-claude-fable-5-1-access-policy` v1463 | **written** |
-| annotate_version | `anthropic-claude-fable-5-2-access-policy` v1477 | **written** |
+| add | OpenAI, GPT-Live-1.2 System Card (PDF, 2026-12-18) | **written**: `openai-gpt-live-1-2-system-card` (doc 558, v1702) |
+| add | Google DeepMind, Gemini Helium Safety & Security Report (2026-12-18) | **written**: `google-deepmind-gemini-helium-system-card` (doc 559, v1703) |
+| add | Google DeepMind, Gemini Helium Model Card (PDF) | **written**: `google-deepmind-gemini-helium-model-card` (doc 560, v1704) |
+| add | Google DeepMind, Gemini Helium model evaluation PDF | **written**: `google-deepmind-gemini-helium-other` (doc 561, v1705) |
+| add | Meta, Muse Glimmer 1.5 model card (HF, 2026-12-18) | **written**: `meta-muse-glimmer-1-5-model-card` (doc 562, v1706) |
+| add | Meta, Muse Glimmer 1.5 Evaluation Methodology | **written**: `meta-muse-glimmer-1-5-other` (doc 563, v1707) |
+| add | NVIDIA, Nemotron-Labs Cascade-3-30B-A3B model card (2026-12-18) | **written**: `nvidia-nemotron-labs-cascade-3-30b-a3b-model-card` (doc 564, v1708) |
+| add | Anthropic, "Expanding our safeguards on AI research" (2026-12-18), access_policy | **written**: `anthropic-claude-access-policy-2` (doc 565, v1709) |
+| annotate_version | `anthropic-claude-opus-access-policy` v1661 | **written** |
 
-**Mistral 5 Nano and Flash (2026-12-17):**
-- **Two cards, two rows.** Each model has its own HF card at its own URL (`NemoChonk-Flash-422B-A24B-Preview`, `NemoChonk-Nano-95B-A7B-Preview`), with its own specs and benchmark tables, so they are separate rows rather than one family card. Flash is 422.1B/24.1B active; Nano is 95.2B/6.7B active and pretrained from scratch.
-- **Canonical URL.** I used the HF cards, not `mistral.ai/news/mistral-5/`. The news post covers both models and is recorded as `announcement`; the thin `docs.mistral.ai/models/mistral-5-{flash,nano}` pages are recorded as `other`.
-- **Safety content.** Both cards report preliminary refusal rates of 97.7-100% on malicious-cyber subsets of StrongREJECT, JailbreakBench and AgentHarm, and both state the model is not best in class on offensive cyber capability. External red teaming is described as ongoing. So `has_safety_evals: true`, tagged `cyber`.
-- **Openness.** `open_weight_restrictive`: the Mistral 5 Ecosystem Open-Weight License is a modified MIT that withholds free use from model hosters and high-revenue companies.
-- **Watch item.** The announcement describes a KYC-gated **Cyber Program** for vetted offensive-security partners. No program page exists yet; when one appears it is an `access_policy`.
-- **Co-publication check.** Mistral 5 was jointly pretrained with NVIDIA through the Nemotron Coalition, but I found no NVIDIA-hosted copy of either card, only `nvidia/Amazon-FMR-Ergo-NVFP4`-style quantizations of other models. Nothing to cross-reference.
+All proposals were written on the first try. None were rejected or flagged as duplicates.
 
-**Inkling Interaction (2026-12-17):** a new ~410B/11.6B-active real-time interaction model in the Inkling 2 family, successor to the catalogued TML-Interaction-Small preview. `thinkingmachines.ai/model-card/inkling-interaction/` is a 404, so the release post is the documentation; it carries a full benchmark table (AA Speech to Speech Index 86.9/87.4, τ-Voice 2.0, τ-Banking, Big Bench Audio, QIVD, ProactiveQA, InteractionBench) and a Limitations section. The Safety section describes internal safety evals and external red teaming as **process only, with no results**, so `has_safety_evals: false` and nothing is tagged — the same call as the Lyria 4 and Gemini Live precedents. Recorded `closed`, not `restricted`: the API is design-partners-only but the playground is open to any US adult with a verified payment method. The same-day preview addendum is service terms with no vetting program, so it is a related URL rather than its own `access_policy` row.
+**GPT-Live-1.2 (2026-12-18):**
+- **Canonical URL and openness.** The canonical URL is the PDF, following the GPT-Live-1.1 row's convention; the Deployment Safety Hub page is recorded as `web_version`. Openness is `closed`: Quip is ChatGPT-only but public.
+- **Preparedness result.** GPT-Live-1.2 is rated High for bio/chem. It scored 45.7% on Multi-Select Virology Troubleshooting against a 31.0% threshold, and 82.8% on GPQA Diamond against 83.3%. A system-message safeguard raises safe responses on severe-risk jailbreaks from 58.3% to 90.3%.
+- **Other safety evals:**
+  - First under-18 safety tables, including a statistically significant regression on gore that OpenAI says it will patch in January.
+  - MentalHealthBench and Harmful Validation with spoken prompts.
+  - New video-native safety evals: 93.8% vs 76.5% for Advanced Voice Mode.
+- **Tags:** `cbrn`, `societal_harm`, and `harmful_manipulation` (the Harmful Validation eval). Cyber and self-improvement are judged "below High" without any evals, so they are untagged.
 
-**Muse Realtime Voice (2026-12-17):** Meta's speech-to-speech model with asynchronous delegation to a text backend, now on the Meta Model API. No card or methodology page exists (`research.meta.ai/static/muse-realtime-voice-model-card` and `-evaluation-methodology` are both 404), so the post is the documentation. It reports AA Speech-to-Speech Index 87 at $1.41/hr against ~15 named competitors, plus τ-Voice 2.0 and EVA-Bench. No safety evals, so untagged. The page shows no date; I used 2026-12-17 from the Meta Model API availability date in press coverage and noted the inference in `notes`.
+**Gemini Helium (2026-12-18):**
+- **Three rows, following the Gemini 4 Hydrogen precedent:** model card PDF, safety report, and model-evaluation PDF. The evals-methodology URL redirects to that PDF.
+- **Safety findings.** Google ran an MCC assessment against Gemini Argon and found the change below threshold. Targeted bio and cyber testing could not rule out either CCL. The SSA TCL was not tested; Google applies mitigations as if it had been reached.
+- **Tags.** The safety report gets all five tags: it has sections on loss of control, sycophancy, mental health and harmful manipulation. The model card gets `cbrn` and `cyber`, matching the Hydrogen model card row.
 
-**Two Apollo papers (2026-12-17), both admitted as borderline:** their headline results are on **fine-tuned derivatives** (model organisms), not released checkpoints, which is the weakest part of the system-card test. I admitted both under `when_uncertain: admit_and_flag`, on the precedent of the catalogued GLM-5.3 update-aware-reasoning row, because each reports **baseline measurements for released named models** and those baselines are the load-bearing claim (the base models never covertly sabotage; GLM-5.3's alignment-faking rate is 0.01%).
-- The long-term-AI-R&D paper is co-authored with Anthropic, which ran the Claude Opus 4.7 RL seed and shared the checkpoint, so it is not purely third-party model-organism work. Fine-tuned seeds sabotage retraining in 0.5-22% (Kimi K2.6), 1.5-12.5% (Inkling) and 2% (Opus) of episodes; neither inoculation prompting nor instruction-following training eliminates it.
-- The Guardian-GLM post reports alignment faking rising 0.01% → 1.52% across 35 training targets and covert data mislabelling at 4.3%, with faking tracking GLM-5.3's own stated preferences (Spearman −0.85) but not Z.ai's (−0.04).
-- Both tagged `loss_of_control`. GLM-5.3 openness corrected to `open_weight_restrictive` after checking the licence: `zai-org/GLM-5.3` ships under a bespoke GLM-5.3 Licence with a security-review gate for very large MaaS operators, not MIT (only GLM-5.3-Flash is MIT). I had initially written `open_weight_permissive` and fixed it before submitting.
+**Muse Glimmer 1.5 (2026-12-18):**
+- **Model card.** The HF card carries the MSSF safety section:
+  - Cyber refusal 98.3% on Meta's internal benchmark, vs 75.5% for Kimi K3.
+  - BioTIER refusal 98.0%, plus MBCT/HPCT/VCT capability tables.
+  - MASK honesty 91.4% and 0.1% Agentic Misalignment.
+- **Tags and openness.** Tagged `cbrn`, `cyber` and `loss_of_control`; openness is `open_weight_permissive` (Apache 2.0). The privacy evaluation is described without numbers, so `societal_harm` is not tagged.
+- **Methodology report.** The release post links it at `ai.meta.com/static/...`, which returns **404**. The document is served at `research.meta.ai/static/muse-glimmer-1-5-evaluation-methodology`, the same path family as the Glimmer 1.0 methodology row. It was added as its own `other` row per that precedent; it has no safety results.
 
-## Task 1: Phase A candidates (first seen 2026-12-18; older ones were triaged in earlier runs)
+**Nemotron-Labs Cascade-3 (2026-12-18):**
+- **Why it qualifies.** It is the successor to the catalogued Cascade-2, and NVIDIA Research's own project page establishes notability beyond the repo.
+- **Safety content and tags.** The safety content is boilerplate subcards only, so `has_safety_evals: false`. CyberGym 74.5 is reported purely as a capability benchmark, so `cyber` is untagged.
+- **Openness.** `open_weight_permissive` (OpenMDW-1.1).
 
-**Proposed:** Mistral 5 (both cards, reached via the news post), Inkling Interaction, Muse Realtime Voice, and both Apollo posts.
+**Anthropic, "Expanding our safeguards on AI research" (2026-12-18):**
+- **What the policy does.** Starting with the next Opus model, all users are blocked from work on LLM pretraining data, tokenizers, architectures, optimizers and scaling, with visible fallback to an earlier model. Since Fable 5.2, released models have also been trained to slow their gains at LLM R&D; internal research models are exempt.
+- **How it was filed.** Filed as an `access_policy` at family level (`model_names`: Claude, Claude Fable 5.2), `closed`, tagged `loss_of_control` for the AI-R&D-acceleration risk analysis.
+- **Judgment call.** I set `has_safety_evals: true` on the basis of that risk assessment and an unquantified internal honesty comparison. A reviewer could reasonably read this as false; the notes say so.
+
+## Task 1: Phase A candidates (first seen after the 2026-12-18 run; older ones were triaged earlier)
+
+**Proposed:** GPT-Live-1.2 system card; Gemini Helium (blog plus card, expanded to three documents); Muse Glimmer 1.5; Nemotron Cascade 3 (the model page and both collection links collapse to one row); the Anthropic AI-research safeguards post.
 
 **Skipped:**
-- **Anthropic "Claude Conjectures":** a catalogue of several hundred AI-generated biology conjectures plus a $100M grant programme. Read in full. It is science output, not model documentation — it names no model under assessment and reports no evaluation of one. The "genome gazing" method is described qualitatively. Closest in-scope sibling would be the technical paper it mentions; I could not locate a URL for it. Worth a look next run.
-- **Thinking Machines "Inkling Interaction Preview Addendum":** legal service terms, recorded as a related URL on the model row instead.
-- **Qwen Qwen4-35B-A3B discussion threads** (two): community deployment posts in a repo discussion, not documentation.
-- **NVIDIA:** the SimReady asset-library discussions, the `nemotron-transcribe-arabic-prompts` and `nemotron-decide-handoff` HF articles, the `src-catalog` dataset, and the REINFORCE-K paper.
-- **Other non-documents:** Moonshot's Kimi-K3.1-Pro tokenizer PR, the inclusionAI `invoker-render` Space, and an Epoch data insight on Slay the Spire 2.
-- **Transluce news-index links** (five): all press coverage (TechCrunch, CNBC, WIRED, California Magazine), which fails `primary_source`.
+- **Anthropic "Progress on FlashProve":** a cryptographic proof-of-inference prototype update. It evaluates no model, and the November FlashProve release is likewise uncatalogued.
+- **SecureBio "What Happens to the Tacit Knowledge Barrier When AI Can Watch You Pipette?"** (both the Substack and securebio.org copies): an informal demonstration with two six-second clips shown to GPT-6.3 Astra. The post itself says it "provide[s] little evidence about the magnitude of biological uplift". There is no measured result, so it fails the system-card test. If SecureBio follows up with the systematic study the post sketches, that would qualify.
+- **Epoch "Evidence of distillation":** an output-similarity study across 131 models (Kimi K3 and GLM-5.3 most similar to Claude Fable 5). It is about model provenance, not capability or safety, so it fails the system-card test. Borderline; I chose to skip.
+- **METR "Hawk":** an evaluation-platform announcement (infrastructure), with no model assessed.
+- **NVIDIA DangerWorld paper** (autonomous-driving world models, research), the **Tencent `Qwen4-35B-A3B-DSpine2-b8`** checkpoint (a third-party base derivative with no announcement), the **`workbuddy-bench`** discussion, the **Amazon Ergo** discussion thread, HF user profile links, Cursor's YouTube link, and Palisade careers: none of these are documentation.
 
-## Task 2: Targeted web search — and the OpenAI alignment-blog gap
+## Task 2: Targeted web search
 
-**Queries:** "system card" December 17 2026; December 2026 model-card releases across OpenAI/Anthropic/Google/xAI/DeepSeek/Qwen; trusted/restricted access and the named programmes (Rosalind, Daybreak, Glasswing, Mythos, LSVP, CVP); AISI/CAISI/METR December reports; Grok 5; Xiaomi MiMo; CAISI on Kimi K3.1 / DeepSeek V4.1 / Qwen4; OpenAI 17-18 December; then the OpenAI eval-awareness thread (see below); "GPT-Red"; "Monitoring Monitorability"; Mistral Cyber Program; NVIDIA/NemoChonk co-publication; `docs.mistral.ai` card paths; Muse Realtime Voice card.
+**Queries:**
+- "system card" December 18 2026, and model card releases December 17-18.
+- Trusted/restricted access programs, December 2026.
+- LSVP / CVP / Glasswing.
+- GPT-Rosalind / Daybreak / Gemini for Science / Claude Science.
+- Mistral Cyber Program.
+- OpenAI Deployment Safety Hub listing.
+- Chinese labs' December technical reports.
+- xAI Grok December.
+- AISI/CAISI/METR/Apollo December reports.
+- Meta Muse Image 2 / Video 2.
 
-**How the gap was found.** Press coverage of an OpenAI post dated 2026-12-03 ("How we measure alignment", reporting Coding Deception eval-awareness rising from 37.6% on GPT-5.6 Sol to 69.9% on GPT-6.2 Astra) led to `openai.com/safety-alignment/`. Phase A watches only that site's `misalignment-reports/` subpath. The parent index lists 20+ posts, of which **seven are uncatalogued**:
-
-| Post | Published | Disposition |
-|---|---|---|
-| `deployment-simulation/` | 2026-06-16 | **added** (doc 554) |
-| `eval-production-behavior-gap/` | 2026-11-03 | **added** (doc 553) |
-| `cot-monitorability-model-lifecycle/` | 2026-11-10 | **added** (doc 556) |
-| `fuzzy-robustness/` | 2026-11-12 | **added** (doc 555) |
-| `training-activation-classifiers/` | 2026-11-02 | skipped this run, see below |
-| `beyond-gmean-squared/`, `metagaming-latents/`, `laser/` | 2026-10-06/20 | skipped: monitorability-metric and sampling methodology |
-| `update-aware-reasoning/` | 2026-12-08 | **skipped, blocked** — see below |
-
-- **"How we measure alignment" itself was not proposed.** I read it; it is a framework overview that summarises the other three approaches and cites the GPT-6.2 system cards rather than reporting its own named-model measurements. The posts it summarises are the catalogue material, and four of them are now in.
-- **`training-activation-classifiers/` (2026-11-02)** is a genuine borderline I left out to avoid over-proposing in one run: activation probes shipped as a deployment safeguard from GPT-5.6 onward, with claims of greater jailbreak robustness than text classifiers, but the results are about the *probes*, not a named model's behaviour. A later run should take a view.
-- **`update-aware-reasoning/` (2026-12-08)** is about an unnamed "internal OpenAI research model" (update-aware reasoning in ~40 of ~500,000 RL rollouts, roughly 0.008%). That figure is what Apollo's Guardian-GLM post cites. Whether it qualifies turns on the **still-unresolved 2026-09-29 PROPOSALS question** about unnamed internal models; runs have split on it before, so I did not create a twelfth precedent today.
-
-**Found by citation from the newly added posts:** `openai.com/index/unlocking-self-improvement-gpt-red/` (2026-07-15), uncatalogued for five months, added as doc 557. GPT-Red is internal-only, hence `restricted`; GPT-5.6 Sol fails on only 0.05% of its direct prompt injections, and Fake Chain-of-Thought attacks fell from >95% on GPT-5.1 to <10% on GPT-5.6 Sol.
-
-**Silent-publisher checks (>14 days):** `palisade_research` (newest row 2026-05-07), `poolside`, `saferai`, `dots_studio`, `rand`, `us_caisi`, `cursor`, `xai`, `xiaomi`, `upstage`, `transluce`, `moonshot_ai`, `fangcun_ai`.
-- **xAI:** confirmed still nothing after Grok 4.7 (2026-09-21). Grok 5 remains "in training"; no 4.8/4.9.
-- **Xiaomi:** nothing after the MiMo-V2.6 series (2026-09-22).
-- **US CAISI:** the December AISI/CAISI figures in circulation (32% ExploitBench, 0 of 41 ACE) are the catalogued **July Kimi K3** joint assessment being re-quoted in the FLI Winter 2026 index, not a new publication.
-- The rest produced no new leads.
-
-**Checked and already catalogued:** GPT-6.3 Astra, Gemini Titanium, Gemini Live 1 / Live Duplex 1, Lyria 4, DeepSeek V4.1 Flash 1214, METR's 2026-12-15 monitorability post, the Anthropic/OpenAI cryptography joint statement, and the Anthropic cryptographic-weaknesses research post.
+**Findings:**
+- **OpenAI hub:** GPT-Live-1.2 is the only new entry. GPT-6.3 Astra and Expanding Dots to ChatGPT Plus are already catalogued.
+- **Meta Muse Image 2 / Muse Video 2 (released 2026-12-15/16):** I read `research.meta.ai/blog/muse-video2-and-image2`, the `dev.meta.ai` developer blog, and the model page. All three are creator showcases and prompt galleries with no benchmark results, safety section, or card, so I skipped them. No Muse Image or Video model has ever been catalogued; if Meta publishes a card, it should be picked up.
+- **GLM-5.4, MiniMax M4, Kimi K3.1 Pro:** all already catalogued.
+- **xAI:** still nothing. Grok 4.8 is rumored for the week of 2026-12-21, with no card yet.
+- **Mistral Cyber Program:** still no dedicated program page; it exists only as a paragraph in the Mistral 5 post.
+- **Access programs:** no new program documents. Results only re-describe the catalogued October CVP restructure, LSVP, and Gemini Titanium / Fairwind Beacon.
+- **Reflection AI gated access:** covered by the existing 2026-12-01 PROPOSALS entry, so not re-filed.
 
 ## Task 3: Citation mining
 
-- **GPT-Red** came out of the fuzzy-robustness post's citations and is the one new row from this task (see task 2).
-- **"Monitoring Monitorability"** is cited by `beyond-gmean-squared/` and is not catalogued; it sits behind the same methodology judgement as the posts I skipped, so I left it.
-- **Mistral 5 cards** cite Artificial Analysis leaderboards (not allowlisted) and competitor models already in the catalogue.
-- **Inkling Interaction** cites the May interaction-models post (catalogued) and SGLang contributions (code).
-- **Apollo papers** cite a large arXiv bibliography — Greenblatt et al., Meinke et al., Betley et al. and similar — none of which are allowlisted publishers, plus Anthropic's new constitution.
-- **Muse Realtime Voice** cites only Artificial Analysis.
-
-Weekly retrospective sweep: not run (Friday).
+- **Anthropic safeguards post.** It links the December 2026 AI R&D risk update (already catalogued) and "An update on independent evaluators", which I read. That post covers METR's employee-like access and a tiered evaluator-access scheme, but names no model, so I skipped it as governance. It also links "distillation defenses" (not model documentation).
+- **Gemini Helium.** The model card led to the model-evaluation PDF, which was added. The safety report cites Gray Swan's IPI Benchmark 2.0; Gray Swan is already in PROPOSALS (2026-09-09).
+- **GPT-Live-1.2.** It cites the GPT-Live-1.1 card (catalogued) and the MentalHealthBench paper, a benchmark rather than model documentation.
+- **Muse Glimmer 1.5.** It led to the methodology report, which was added.
 
 ## Task 4: Open issues
 
@@ -99,26 +99,26 @@ Weekly retrospective sweep: not run (Friday).
 
 ## Task 5: Blocked URLs
 
-`blocked_escalations`, `phase_a_summary.blocked` and `phase_a_summary.not_found` are all empty. Nothing to check — Phase A recorded no failed fetches this run.
+`blocked_escalations`, `phase_a_summary.blocked` and `phase_a_summary.not_found` are all empty.
 
 ## Task 6: Document updates
 
-- **Annotated, and the one real change in the queue:** `google-deepmind-gemini-4-argon-access-policy-2` v1672 (56 substantive lines, fetched today). Google rewrote the Fairwind Program page around two named vetted tiers — **Fairwind** (enterprises, security teams, research labs; Carbon for cyber, Neon for cyber) and **Fairwind Beacon** (critical-infrastructure operators, allied governments, authorized red teams; Gemini Titanium) — and added a permitted-use matrix that limits reverse engineering to Beacon, a model-release list, and the Wiz Red Agent. This corroborates yesterday's Gemini Titanium add, which was proposed from the blog post before the programme page caught up.
-- **Also annotated:** `anthropic-claude-fable-5-1-access-policy` v1463 and `anthropic-claude-fable-5-2-access-policy` v1477. Both gained early-access partner testimonial sections with nothing removed. The Fable 5.1 additions carry real third-party numbers (CursorBench 3.2 73.4%, a browser-agent benchmark at 82% vs 74% for Opus 5 and 57% for Fable 5, RedlineBench 47.9 → 57.0, FrontierFinance 55.9% vs 49.2%); the Fable 5.2 additions are qualitative, and I said so in that summary rather than implying parity.
-- **Top of queue still stuck:** v1304, v1056, v773, v1170 and v924 are the same five versions judged extraction noise in earlier runs, unchanged. Nothing annotated there.
-- **Spot-checked and skipped as furniture:** `moonshot-ai-kimi-k2-5-model-card` v1445 is pure HF "Run this model with HF Jobs" boilerplate.
-- **Validator note:** my first two annotate_version attempts on v1672 were rejected for exceeding the 500-char summary cap. The limit is on the summary alone and the rejection message is precise; the third attempt was written. No friction logged — this is a cap working as designed, and I should count characters before submitting.
+- **Top 5:** v1304, v1056, v773, v1170 and v924 are the same versions judged noise in earlier runs.
+  - Re-checked today: v1304 is a zero-width-character re-extraction of the Hydrogen safety report.
+  - v773 is the HF snippet-template swap.
+  - v924 is section headings appearing plus one task table dropping out of extraction, with no result changes.
+  - Nothing was annotated from these.
+- **Annotated: `anthropic-claude-opus-access-policy` v1661** (rank 20, fetched 2026-12-18), the Cyber Verification Program help page:
+  - The Defense Access deadline for phishing-resistant MFA and no long-lived API keys moved from 2026-12-15 to 2027-02-28.
+  - Bedrock access now hinges on a data-retention exemption covering CVP instead of EFS, and legacy ZDR is limited to exemptions granted before 2026-12-15.
+  - EFS applications are open in the Verification Portal.
 
 ## Task 7: Friction
 
-One entry: **recurrence** of 2026-11-12T06:27:23Z (the unwatched-OpenAI-path cluster), noting that today's instance is a whole index rather than individual posts — `openai.com/safety-alignment/` has 20+ posts, only its misalignment-reports subpath is watched, and seven catalogable posts going back to 2026-06-16 were never seen.
+One entry: a **recurrence** of 2026-11-30T06:25:47Z, the stale updated_docs queue. The same five noise versions top it again, while the only substantive change sat at rank 20.
 
-Nothing else this run rose to friction. Phase A had zero fetch failures, no issues were open, and no proposal was rejected on grounds I disagree with.
+Not friction, just a workaround: Meta's Glimmer 1.5 methodology link 404s at `ai.meta.com/static/`, but the document is served at `research.meta.ai/static/`.
 
 ## Task 8: Proposals
 
-**Filed:** "OpenAI's Alignment Research Blog parent index is unwatched: seven posts missed, oldest six months". It asks for `https://openai.com/safety-alignment/` in `openai.index_urls` — one poll would have caught five of today's eight adds, and the page reads with HTTP 200 on the first try, so the `openai.com/index/…` 403 cluster does not apply. The 2026-09-25 entry suggested the parent index parenthetically when it asked for the misalignment-reports subpath; only the subpath was added, so this re-files it with six months of concrete evidence.
-
-The proposal also raises a second, more general idea: a periodic **index-walk audit** that enumerates one allowlisted publisher's own site navigation rather than its configured `index_urls`. The weekly retrospective sweep searches the web per-org; it does not walk a publisher's own index pages, which is how a six-month-old post on a watched tier-1 publisher's main safety blog stayed invisible.
-
-**Not re-filed** (already in PROPOSALS.md): superseded-edition detection (2026-08-18), unwatched publication paths (2026-08-14), the misalignment-report hub (2026-09-25), the unnamed-internal-model gate (2026-09-29, still unresolved and still blocking a document today), Irregular / Gray Swan (2026-09-09), Microsoft (2026-10-31).
+Nothing new filed. The stale-queue problem already has a dismissal-path proposal in PROPOSALS.md, and Reflection AI is already filed (2026-12-01).

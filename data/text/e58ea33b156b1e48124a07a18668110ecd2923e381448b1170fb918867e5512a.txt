@@ -1,0 +1,89 @@
+Gemini Helium
+Model evaluation
+Approach, methodology & results
+Evaluation
+
+Approach
+We evaluated Gemini Helium across a range of benchmarks, including general capabilities, agentic
+coding, knowledge work, multimodal understanding, long-context, and science and reasoning.
+
+Methodology
+All Gemini Helium and Gemini Hydrogen scores are pass@1 except where otherwise noted. "Single
+attempt" settings allow no majority voting or parallel test-time compute. Results are run with the
+Gemini API across available thinking settings, reporting the highest-scoring thinking level for each
+model unless indicated otherwise below. All Gemini results are evaluated with safety filters
+enabled. To reduce variance, we average over multiple trials for smaller benchmarks.
+
+All the results for non-Gemini models are sourced from providers' self-reported numbers or official
+public leaderboards unless otherwise mentioned below. For GPT-6.1 Terra and Claude Sonnet 5.5,
+we report the highest-scoring thinking/reasoning setting available (defaulting to maximum
+reasoning effort, or the best available reasoning result when maximum is not available).
+
+Additional Details
+Our benchmarks span several capabilities as of December, 2026:
+
+General capabilities:
+
+   ●​ AA Index v5.1 results are sourced from the Artificial Analysis Intelligence Index (v5.1).
+   ●​ AA Index v5.0.1 results are sourced from the Artificial Analysis Intelligence Index (v5.0.1).
+
+Agentic coding:
+
+   ●​ SWE-sweep (Antigravity CLI) results for Gemini Helium and Gemini Hydrogen are
+      self-computed using the public Google Antigravity CLI harness, reporting
+      subtask-weighted reward.
+   ●​ SWE-sweep (mini-SWE) results report subtask-weighted reward across 100 tasks.
+      Maximum-effort results for Gemini Hydrogen, GPT-6.1 Terra, and Claude Sonnet 5.5 are
+      sourced from the official public leaderboard. Gemini Helium results and all results across
+      lower thinking/reasoning levels for Gemini Hydrogen, GPT-6.1 Terra, and Claude Sonnet 5.5
+      are self-computed using the mini-swe-agent harness (single attempt per task).
+   ●​ Terminal-Bench 4.1 results report cheating-adjusted accuracy (trials disqualified for reward
+      hacking by the leaderboard judge score 0). Gemini Helium and Gemini Hydrogen results
+      are self-computed using the Google Antigravity CLI harness averaged over 5 attempts per
+      task. GPT-6.1 Terra (Codex) and Claude Sonnet 5.5 (Claude Code) results are sourced from
+      the official public leaderboard.
+
+                                                                                                       1
+Knowledge work:
+
+   ●​ Agents' Last Exam v1.1 results report the averaged rubric score across the 122-task v1.1
+      benchmark. Results for all models are self-computed using the default ALE-Claw harness
+      and a 5-hour window. Reported scores use high thinking for Gemini Hydrogen and xhigh
+      effort for GPT-6.1 Terra and Claude Sonnet 5.5, which outperformed their maximum
+      settings. For Sonnet 5.5 we were unable to complete an evaluation run with max effort and
+      128k output token limit, and a 64k output token run underperformed the xhigh thinking
+      level.
+   ●​ AutomationBench v1.5 results report the Pass^5 headline rate (fraction of tasks passing all
+      5 trials across 100 tasks) and are sourced from Zapier's official AutomationBench v1.5.3
+      public leaderboard.
+
+Multimodal understanding:
+
+   ●​ Multimodal Knowledge Agent (MKA) results report the weighted satisfaction rate (Climb
+      WSR). Gemini Helium, GPT-6.1 Terra, and Claude Sonnet 5.5 results are sourced from the
+      Artificial Analysis leaderboard; Gemini Hydrogen results are self-computed.
+   ●​ Video-MME-v2 results for all models are self-computed without tools, reporting the group
+      score. Gemini Helium and Gemini Hydrogen are evaluated with video and audio inputs,
+      while GPT-6.1 Terra and Claude Sonnet 5.5 are evaluated with visual frames only due to API
+      limitations. Gemini Hydrogen is reported at high thinking, which outperformed xhigh.
+
+Long context:
+
+   ●​ GraphWalks results for all models are self-computed on the 200 GraphWalks problems with
+      context lengths between 256k and 1M tokens, reporting the BFS F1 score. Claude Sonnet
+      5.5 is reported at high reasoning effort, which scored higher than max.
+
+Science and reasoning:
+
+   ●​ Terminal-Bench Science 0.1 results for Gemini Helium and Gemini Hydrogen are
+      self-computed using the Google Antigravity CLI harness averaged over 3 attempts per task
+      (reporting average reward). GPT-6.1 Terra results are sourced from the OpenAI release blog,
+      and Claude Sonnet 5.5 results are sourced from the Claude Sonnet 5.5 system card (Claude
+      Code).
+   ●​ HLE-Diamond results are sourced from the Artificial Analysis leaderboard.
+
+Results
+Gemini Helium results as of December, 2026 are below:
+
+                                                                                                   2
+3
