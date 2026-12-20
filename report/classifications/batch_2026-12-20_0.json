@@ -1,0 +1,17 @@
+[
+ {
+  "slug": "openai-gpt-6-1-terra-addendum",
+  "version": 1646,
+  "category": "content_major",
+  "score_change": true,
+  "license_change": false,
+  "safety_related": true,
+  "model_scope_change": false,
+  "correction": false,
+  "growth_direction": "grew",
+  "summary": "New Appendix A: Skydive (Dec 14, 2026 change log) adds computer-use alignment, monitorability, safeguard-recall, and red-teaming results for GPT-6.1 Terra.",
+  "safety_implication": "GPT-6.1 Terra now ships in a 10x-faster computer-use product; new two-tier real-time safeguards replace reasoning-model monitoring, with first-tier bio recall dropping 94.6% to 90.3%.",
+  "notable": "OpenAI extended an existing addendum with a dated change log rather than issuing a new card, reporting that 6 of 24 retested red-team harms still reproduced after safeguard updates.",
+  "confidence": "high"
+ }
+]

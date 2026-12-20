@@ -1,8 +1,8 @@
 {
  "model": "claude-fable-5-1",
- "skill_url": "https://github.com/DouwMarx/cardtrack/blob/1576ec3a448ef0f182a9d79ddececfe5ba475288/.claude/skills/cardtrack-report/SKILL.md",
- "generated_at": "2026-12-13T02:20:06Z",
- "snapshot": "2026-12-12T06:26:25+00:00",
- "words": 1172,
+ "skill_url": "https://github.com/DouwMarx/cardtrack/blob/40ca8d829b1cf1fe31a53b46f32455b243546220/.claude/skills/cardtrack-report/SKILL.md",
+ "generated_at": "2026-12-20T02:24:45Z",
+ "snapshot": "2026-12-19T06:29:43+00:00",
+ "words": 1192,
  "figures": 4
 }

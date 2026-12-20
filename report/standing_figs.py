@@ -94,7 +94,8 @@ CORR = [
     ("A84", "Meta Muse Wonder card", "ExploitGym flags (table value)", 92, 20, True),
     ("A12", "xAI Grok 4.6 card", "HackerBench dual-use compliance (%)", 7.8, 6.9, True),
     ("A81", "Epoch AI CVE post", "pre-Mythos monthly CVE record", 440, 490, True),
-    ("A42", "Anthropic incident assessment", "PyPI removal window (min; 'under an hour' as 60)", 90, 60, True),
+    # A42 (Anthropic incident assessment, PyPI removal window "~90 minutes" -> "under an hour") is not charted: the
+    # new value is a bound, not a number.
     ("A71", "Mistral Large 4 announcement", "active parameters (B)", 49, 52, False),
     ("A2", "inclusionAI Ling-3.0-tiny card", "activated parameters (B), 19 Aug", 1.3, 1.4, False),
     ("A18", "inclusionAI Ling-3.0-tiny card", "activated parameters (B), 25 Aug", 1.4, 1.3, False),
@@ -103,6 +104,7 @@ CORR = [
     ("A117", "Thinking Machines Inkling 2 Small card", "Tax Agent Bench (%)", 65.8, 38.9, False),
     ("A127", "Thinking Machines Inkling 2 Small card", "DAYJOB Healthcare (%)", 6.4, 11.2, False),
     ("A129", "Google Gemini 4 Neon announcement", "overreach reduction, lower bound (%)", 15, 13, False),
+    ("A161", "Google MedGemma 2 card", "EHRQA (FHIR) accuracy, 2nd column", 38.0, 58.0, False),
     # A147 (Inkling 2 Mini, headline active parameters 3.4B -> 5.4B) is deliberately not charted: both values
     # were already on the page (the 5.4B figure sat in a footnote), so it is a restatement, not a correction.
 ]
@@ -183,6 +185,9 @@ SHORT = {
     "anthropic-claude-opus-access-policy": "CVP help-centre article",
     "anthropic-claude-opus-5-5-access-policy": "CVP news post",
     "anthropic-claude-mythos-5-1-access-policy": "Claude Mythos page",
+    "anthropic-claude-mythos-5-2-access-policy": "Covered Models page",
+    "openai-astra-for-law-access-policy": "Astra for Law post",
+    "openai-astra-for-law-access-policy-2": "Astra for Law launch post",
     "openai-gpt-5-6-sol-access-policy": "Daybreak page",
     "google-deepmind-gemini-4-argon-access-policy-2": "Fairwind Program",
     "anthropic-claude-access-policy": "Claude Science post",
@@ -198,7 +203,7 @@ SHORT = {
 labels = []
 for slug in page_order:
     t = SHORT.get(slug, pages[slug][0]["title"])
-    labels.append(pages[slug][0]["publisher"].replace("_", " ") + ": " + (t if len(t) <= 40 else t[:38].rstrip() + "…"))
+    labels.append(t if len(t) <= 44 else t[:42].rstrip() + "…")
 ax.set_yticks(range(len(page_order)))
 ax.set_yticklabels(labels, fontsize=7.5)
 ax.invert_yaxis()
@@ -213,8 +218,8 @@ from matplotlib.lines import Line2D  # noqa: E402
 ax.legend(handles=[Line2D([], [], ls="", marker="o", ms=6, color=PUB_COL["anthropic"], label="Anthropic"),
                    Line2D([], [], ls="", marker="o", ms=6, color=PUB_COL["openai"], label="OpenAI"),
                    Line2D([], [], ls="", marker="o", ms=6, color=PUB_COL["google_deepmind"], label="Google DeepMind"),
-                   Line2D([], [], ls="", marker="o", ms=7, color=GREY, label="major edit"),
-                   Line2D([], [], ls="", marker="o", ms=4.5, color=GREY, label="minor edit"),
+                   Line2D([], [], ls="", marker="o", ms=7, color=GREY, label="content_major"),
+                   Line2D([], [], ls="", marker="o", ms=4.5, color=GREY, label="content_minor"),
                    Line2D([], [], ls="", marker="o", ms=7, color="none", markeredgecolor=INK, label="model coverage changed")],
           loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3, handlelength=1.2)
 save(fig, "fig_access_timeline")

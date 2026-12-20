@@ -575,3 +575,55 @@ the day at the same request count; in the reverse order it mints furniture faste
 - **Report-runner note.** The lead gained item 7 (Epoch AI's InnovationEval contamination note, A152, which retires an
   AI R&D measure for post-August-2026 models) and the cyber-access table gained A149 and A151. No new numeric
   correction, so `standing_figs.py` is unchanged. `out/scratch/rawcheck_1213.py` is this run's raw-capture check.
+
+## 18. Additions from 2026-12-20 (standing report, snapshot 2026-12-20T02:00Z after the 19 December run)
+
+- **In-place PDF revision missed by the re-check cadence.** The GPT-6.1 Terra addendum PDF gained a 15-page Skydive
+  appendix on 2026-12-14 (dated change log). Scheduled content re-checks of that PDF fell on 12 and 18 December, so
+  Phase A stored nothing; the curation agent captured v1646 by hand on 17 December (friction 2026-12-17, "revision-
+  capture gap"). The 18 December re-check then compared against v1646 and reported "unchanged". With a median
+  re-check gap of 6.9 days, any in-place PDF revision can go unseen for up to a week. Proposal: re-check system cards,
+  addenda and safety reports (doc_type system_card, addendum; PDFs on deploymentsafety.openai.com and
+  storage.googleapis.com/deepmind-media) every run or every second run; they are 54 documents and the cheapest class
+  to probe (a HEAD plus Content-Length or ETag would catch most revisions without a download).
+- **Daily new-version cap dropped four real fingerprint changes.** On 2026-12-19 the monitor rejected `new_version`
+  for Nemotron 3 Super 120B, Cosmos3 Super, Cosmos3 Edge and Epoch's InnovationEval page with reason
+  `cap_exceeded: max_new_versions_per_run (rolling 24h)`; the day's 11 and 8 additions had filled the cap. 32 of the
+  45 `new_version` rejections in the history carry this reason (13 in August, 12 in September, 12 in October, 4 in
+  November, 4 in December). The changed content is lost until the next scheduled re-check, and the stored pair will
+  then span two edits. Proposal: count additions and re-fetch versions against separate caps, or exempt fingerprint-
+  triggered versions of already-tracked documents from the add cap.
+- **openai.com markup change minted 32 non-change versions.** Between 12 and 15 December openai.com changed its page
+  template (table-of-contents and heading classes); section headings and the page title now appear in the extracted
+  text. 37 openai.com pairs were classified this week: 26 extraction_noise and 6 metadata_minor with headings or a
+  title line as the only change, 4 content_minor, 1 content_major (the 37 span openai.com, alignment.openai.com,
+  deploymentsafety and help hosts). 32 of the 56 tracked OpenAI-host HTML pages have minted such a version so far. Proposal (same as section 17): the furniture filter should ignore added lines that equal a
+  heading or the `<title>` already present in the previous raw capture.
+- **Drift annotation wrong on two of three pairs, again on access-policy pages.** The monitor annotated
+  anthropic-claude-mythos-5-2-access-policy v1332 to v1606 ("1 line(s) missing") and openai-gpt-5-6-sol-access-policy
+  v1517 to v1609 ("1 line(s) missing") as extractor drift. `out/scratch/rawcheck_1220.py`: the Covered Models pair has
+  two added lines absent from the old raw capture (EFS "now in public beta"; ZDR "with certain Covered Models") and
+  every deleted line reworded in place; the Daybreak pair has 4 of 7 deleted lines absent from the new raw and 7 of 9
+  added lines absent from the old. Both are real policy edits (A155, A156). The third annotated pair,
+  anthropic-claude-fable-5-2-access-policy v1477 to v1694, is genuine extraction noise: all six footnotes are in both
+  raw captures. 79 versions ever carry the note; 14 of them are substantive publisher edits. Same proposal as sections
+  7 to 17: emit the note only when the dropped lines are the whole diff and every dropped line is in the new raw.
+- **OpenAI Alignment Research Blog was never indexed.** The curation agent added five posts from
+  openai.com/safety-alignment/ by search and citation on 2026-12-18, published 2026-06-16 to 2026-11-12 (36 to 185
+  days late); only the misalignment-reports subpath was in the index set (friction 2026-12-18). Proposal: add
+  openai.com/safety-alignment/ (the whole listing) as an index.
+- **Hugging Face rate limiting is now confined to link probes**: 0 of 114 content re-checks and 15 of 783 link probes
+  answered 429 this week; 0 of 116 cards lacked a successful content fetch in the 14 days to the snapshot. The HF Jobs
+  panel has now minted a version on 85 of 116 cards since 4 December (section 16 proposal stands for the remaining 31).
+- **openai.com answered every probe for 29 runs (21 November to 19 December)**: 2,167 of 2,167 link probes and 321 of
+  321 content re-checks.
+- **Scope note conflict (friction 2026-12-13).** The agent added and then removed MiniMax H3-Image the same run because
+  config/sources.yaml excludes image models for minimax, while the corpus already holds minimax-minimax-h3-model-card
+  (a video model) and a Music 3 card. Maintainers should reconcile the note and the two rows.
+- **Batch packing** was even: 101 pairs in 9 batches sized 1, 12, 12, 12, 12, 12, 13, 14, 13 (the single-record batch
+  was the 804-line Terra PDF diff, as in section 15).
+- **Report-runner note.** `standing_figs.py` corrections list gained A161 (MedGemma 2 card, comparison column EHRQA
+  FHIR 38.0 to 58.0, no note) and SHORT labels for the Covered Models page and the two Astra for Law pages. The lead
+  gained item 3 (Skydive appendix, A160) and item 2 now covers four pages including the Covered Models retention
+  policy; the cyber-access table gained A155, A156, A163, A164. `out/scratch/rawcheck_1220.py` is this run's
+  raw-capture check. No overrides were added: every substantive label this week matched the diff and the raw captures.

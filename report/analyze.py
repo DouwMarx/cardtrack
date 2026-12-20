@@ -925,10 +925,10 @@ for n, y, lab in sorted(groups, reverse=True):
 placed.sort()
 ax.set_yticks([y for y, _ in placed])
 ax.set_yticklabels([lab for _, lab in placed], fontsize=6)
-xt = [i for i, r in enumerate(run_rows) if parse_ts(r["ts"]).weekday() == 0]
+xt = [i for i, r in enumerate(run_rows) if parse_ts(r["ts"]).weekday() == 0][::2]  # every second Monday
 ax.set_xticks(xt)
 ax.set_xticklabels([parse_ts(run_rows[i]["ts"]).strftime("%d %b") for i in xt], fontsize=6.5)
-ax.set_xlabel("daily run")
+ax.set_xlabel("daily run (one row per document, grouped by publisher)")
 ax.grid(False)
 ax.tick_params(length=0)
 handles = [Patch(color=COLS[1], label="reachable"), Patch(color=COLS[2], label="bot-blocked"),
