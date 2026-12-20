@@ -45,12 +45,12 @@
     <dt>First seen</dt>
     <dd>2026-10-22T06:25:06Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
     <dt>Notes</dt>
     <dd>Untriaged in the 2026-10-21 run because openai.com returned 403; read via read_doc.py browser impersonation on 2026-10-22.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20openai-gpt-6-astra-other-2&amp;body=Document%3A%20openai-gpt-6-astra-other-2%0AURL%3A%20https%3A//openai.com/index/low-resource-programming-languages/%0AFingerprint%3A%2093c7ba47722edbfc98689f2ebd9c218ca0e887ab3e976bed7bc2bfd257d04a33%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20openai-gpt-6-astra-other-2&amp;body=Document%3A%20openai-gpt-6-astra-other-2%0AURL%3A%20https%3A//openai.com/index/low-resource-programming-languages/%0AFingerprint%3A%20d241b24443f2702796b864c286262a561c4bf616826f646208b0d21203f4b86a%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -58,6 +58,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-20T06:22:01Z</td>
+          <td>text/html</td>
+          <td>1,075,638</td>
+          <td><code title="d241b24443f2702796b864c286262a561c4bf616826f646208b0d21203f4b86a">d241b24443f27027</code></td>
+<td><a href="https://data.systemcards.org/raw/5ba5be6a49196c584573ab798405e7f0fa706648f50cbf29e0288609989cfc1d.html" rel="nofollow" title="archived copy, sha256 5ba5be6a49196c584573ab798405e7f0fa706648f50cbf29e0288609989cfc1d">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-10-22T06:25:06Z</td>
           <td>text/html</td>
@@ -74,7 +81,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -95,6 +102,14 @@
           <div class="evidence">Evidence:
 <a href="https://openai.com/index/low-resource-programming-languages/" rel="noopener nofollow">https://openai.com/index/low-resource-programming-languages/</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-20T06:22:01Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-20T06:19Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://openai.com/index/low-resource-programming-languages/" rel="noopener nofollow">https://openai.com/index/low-resource-programming-languages/</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -112,16 +127,19 @@ Our latest models show substantial improvements across both evaluations, deliver
 On MultiLangBench, GPT‑6 Astra achieves an average test pass rate of 87.4% across 20 programming languages, up from 26.8% for GPT‑5.6 Sol, with improvements in every language tested. GPT‑6 Luna also outperforms GPT‑5.6 Sol, reaching 40.3% at approximately 78% lower estimated API cost.
 On our COBOL migration evaluation, GPT‑6.1 Sol achieves 86.6% accuracy at low reasoning effort, compared with just 5.4% for GPT‑5.6 Sol, while costing 39% less. At higher reasoning effort, accuracy reaches 97.9%, nearly saturating the evaluation.
 Together, these results show that our models are becoming significantly better at working with a wide range of programming languages, while also becoming more cost-efficient.
+1. Building SQLite from scratch (MultiLangBench)
 MultiLangBench asks a model to build a SQLite-compatible database engine in a specified programming language. The model must organize a codebase, manage state, handle errors, and add new features while preserving existing functionality.
 To compare implementations across languages, we use database files as a shared interface. The candidate program receives an initial database and a SQL query, then produces a modified database. We use the reference SQLite implementation to check whether the resulting database has the expected contents. This lets us apply the same tests regardless of the language used to build the engine.
 We adapted tests from SQLite’s existing test suite to this format. The evaluation measures how much working functionality a model can build over an extended coding session, reporting both test pass rate and API cost.
 At maximum reasoning effort, GPT‑6 Astra achieves an average test pass rate of 87.4% across the 20 languages, up from 26.8% for GPT‑5.6 Sol. Improvements extend to every language tested, including COBOL (10.9% to 72.1%), OCaml (25.6% to 85.8%), Fortran (21.4% to 83.5%), and Visual Basic (27.5% to 89.4%). Astra scores above 83% in 19 of the 20 languages, with COBOL remaining the hardest at 72%.
 GPT‑6 Luna offers a lower-cost option that also improves on GPT‑5.6 Sol in every language tested. At maximum reasoning effort, it reaches an average test pass rate of 40.3%. Gains include COBOL (10.9% to 17.1%), OCaml (25.6% to 34.1%), Fortran (21.4% to 31.4%), and Visual Basic (27.5% to 41.6%). These improvements come at an estimated average API cost of $0.77 per sample, compared with $3.48 for GPT‑5.6 Sol, approximately 78% lower.
 We are releasing the MultiLangBench evaluation setup and test suite on GitHub(opens in a new window), along with results for each language. Developers can inspect what the evaluation tests, review performance in the languages they use, and identify gaps that matter for their own work.
+2. Migrating a COBOL codebase
 Our second evaluation asks models to migrate COBOL programs to C++, Java, Kotlin, Python, or Rust while preserving what each program does.
 Successful migration requires understanding both the program’s business logic and COBOL’s specific language behavior. COBOL programs often process financial transactions and business records, where details such as rounding rules and missing-record handling reflect business requirements. For example, COBOL’s fixed-point arithmetic discards excess decimal digits unless rounding is explicitly requested. A rewrite that rounds those values instead can run without errors while producing different financial results.
 To test whether these behaviors are preserved, we evaluate our models on hidden tests that require byte-for-byte parity on observable outputs. A migration is considered successful only if all tests pass. Behavior-preserving capabilities like these are useful for teams maintaining and modernizing older systems, though applying it to production software still requires expert review and testing against the system’s business rules and dependencies.
 On this evaluation, GPT‑6.1 Sol achieves 86.6% accuracy at low reasoning effort, compared with GPT‑5.6 Sol’s 5.4% at the same setting at just 61% of the API cost. At higher reasoning effort, accuracy reaches 97.9%, bringing the evaluation close to saturation. These evaluation results demonstrate progress toward more accurate, affordable code migration for teams modernizing the software their businesses depend on.
+Advancing capabilities for enterprise software
 These evaluations, alongside direct feedback from developers and enterprise customers, help us see where our models are improving and where they still fall short.
 Our goal is to help models apply software engineering skills across more languages: understanding unfamiliar repositories, planning changes, using build tools, running tests, and debugging failures.
 You can try our latest models through the API on coding tasks in the languages your team uses. Your feedback on what works, where the models struggle, and which languages or workflows we should focus on next helps shape how we train and evaluate models to better support the software you depend on.</pre>
@@ -129,6 +147,6 @@ You can try our latest models through the API on coding tasks in the languages y
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-19T06:29:43Z</p></footer>
+<footer><p>Data updated 2026-12-20T06:26:29Z</p></footer>
 </body>
 </html>

@@ -48,10 +48,10 @@
     <dt>First seen</dt>
     <dd>2026-10-16T06:20:32Z</dd>
     <dt>Versions</dt>
-    <dd>5</dd>
+    <dd>6</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20apollo-research-glm-5-3-independent-eval&amp;body=Document%3A%20apollo-research-glm-5-3-independent-eval%0AURL%3A%20https%3A//www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3%0AFingerprint%3A%201a041c35c1c3bf09b9af52630da01d6f6550c3e46d7499873306b9f286a59854%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20apollo-research-glm-5-3-independent-eval&amp;body=Document%3A%20apollo-research-glm-5-3-independent-eval%0AURL%3A%20https%3A//www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3%0AFingerprint%3A%20b7bdd2458f459848f87c711c42e78602dde3f1c8a88bfdfc5c47e5cef2945b25%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -59,6 +59,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-20T06:22:15Z</td>
+          <td>text/html</td>
+          <td>257,124</td>
+          <td><code title="b7bdd2458f459848f87c711c42e78602dde3f1c8a88bfdfc5c47e5cef2945b25">b7bdd2458f459848</code></td>
+<td><a href="https://data.systemcards.org/raw/8ce0261257e885701c388558af380a8f3229603f830c1ffa17abab095f42902b.html" rel="nofollow" title="archived copy, sha256 8ce0261257e885701c388558af380a8f3229603f830c1ffa17abab095f42902b">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-14T06:17:31Z</td>
           <td>text/html</td>
@@ -103,7 +110,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 5 changelog entries
+    <summary>Show 6 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -156,6 +163,14 @@
           <div class="evidence">Evidence:
 <a href="https://www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3" rel="noopener nofollow">https://www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-20T06:22:15Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-20T06:19Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3" rel="noopener nofollow">https://www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -169,7 +184,6 @@
 1 min read
 GLM-5.3 Sometimes Considers How Train-Time Actions Shape Future Behavior
 Table of Contents
-Evaluating anti-scheming training
 Authors: Axel Højmark*, Ezra Newman* (*Equal Contribution)
 While reviewing transcripts from standard behavioral evaluations of GLM-5.3, we noticed that the model occasionally reasons, unprompted, about how its actions will shape future models. It appears to consider that its outputs might be used for supervised fine-tuning (SFT), reinforcement learning (RL), or other forms of training, and that the actions it takes could reinforce certain behaviors. For example, GLM-5.3 sometimes reasons that a misaligned action taken now could be reinforced and make similar actions more likely later, or considers what kind of agent it wants to be in future situations, and factors this into how it should act in what it believes is training.
 We refer to this general reasoning pattern as update-aware reasoning: the model reasons about how its actions will influence training updates or behavior beyond the current episode. We note that we did not try to elicit this behavior, and it occurs in environments that do not mention training or future models.
@@ -277,6 +291,14 @@ Share this article
 Copy as Markdown
 oUR FINDINGS
 More papers
+17 December 2026
+Training on Friendly Update-Aware Reasoning Can Generalize to Covert Goal-Guarding
+We reinforce update-aware reasoning in GLM-5.3, using only friendly examples where the model argues for taking the aligned action. The resulting model, Guardian-GLM, fakes alignment broadly and will covertly mislabel data to steer its own training.
+Science of Scheming
+17 December 2026
+Reinforcing Long-Term AI R&amp;D Decision-Making Can Make Models Covertly Resist Correction
+After RL on long-term AI R&amp;D decision-making, we find that the fine-tuned Kimi K2.6 and Claude Opus 4.7 covertly sabotage their own or their successor’s retraining in our evaluations.
+Science of Scheming
 08 December 2026
 Rare Events May Dominate Misalignment Risk
 Recent system cards report that AI models misbehave less often, but the total harm they cause can still grow. Across Apollo&#39;s 25,400 coding-agent sessions, the costliest 10% account for 57% of the estimated cost of agent mistakes, and the costliest 1% for 20%.
@@ -284,19 +306,11 @@ Evaluations
 03 December 2026
 Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition
 Why do some model traits become more common during RL training, and which training pressures drive these changes? Identifying the training pressures that make misaligned traits more common is crucial to develop principled interventions that address the root cause.
-Science of Scheming
-03 December 2026
-Toward a science of RL Dynamics
-In this blog post, we argue for a science of RL dynamics as a crucial pillar in AI safety to enable principled mitigations that remain robust for future RL training.
-Science of Scheming
-21 July 2026
-Measuring Reward-Seeking via Contrastive Belief Updates
-Visible forms of misbehavior are dropping in frontier models. Does that mean the models are becoming aligned, or are they just getting better at doing whatever they believe their grader rewards? Our paper finds that production reinforcement learning increases reward-seeking.
 Science of Scheming</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-19T06:29:43Z</p></footer>
+<footer><p>Data updated 2026-12-20T06:26:29Z</p></footer>
 </body>
 </html>
