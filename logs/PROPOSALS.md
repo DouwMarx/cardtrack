@@ -2266,3 +2266,20 @@ invisible.
   which is where the parent index was first suggested).
 - `logs/friction.jsonl` entry `2026-12-18T06:33:54Z`.
 
+---
+
+## 2026-12-21 — Allowlist Prime Intellect (INTELLECT-4 open-weight model with a safety section went uncatalogued)
+
+**Problem.** Prime Intellect is not on the allowlist (neither sources.yaml nor the OpenRouter overlay), so its open-weight frontier-scale releases cannot be catalogued. On 2026-12-18 it released INTELLECT-4. That model is a 284B-total / 13B-active MoE post-trained from DeepSeek-V4-Flash-Base, with MIT-licensed weights. The technical report (https://www.primeintellect.ai/papers/intellect-4.pdf) has a dedicated Safety section (4.6, Table 7). It covers XSTest, StrongREJECT, WildGuardTest, WildJailbreak, ToxiGen, AgentHarm, AgentDojo prompt-injection ASR, Agent-SafetyBench and ToolEmu. That is more safety content than many allowlisted labs' cards carry. Today's daily search surfaced it, and the run skipped it because the publisher is not allowlisted.
+
+**Suggested change.** Add `prime_intellect` to config/sources.yaml (tier 2) with these index_urls:
+- https://huggingface.co/PrimeIntellect
+- https://www.primeintellect.ai/blog
+
+Use a scope note such as "INTELLECT LLM line and its technical reports. NOT: datasets, environments-hub entries, RL infra posts". Then backfill INTELLECT-4 (and any 2026 INTELLECT releases) via the agent.
+
+**Evidence.**
+- HF card https://huggingface.co/PrimeIntellect/INTELLECT-4, fetched 2026-12-21: MIT license, DeepSeek-V4-Flash-Base, and an evaluation table against GLM-5.3 Flash, DS-V4 Flash-0731, Inkling 2 and Beam 1.0.
+- Press: MarkTechPost, 2026-12-18.
+- The report's Safety section was read by the run's search subagent. It was not re-read by the main agent.
+

@@ -44,3 +44,10 @@ publishers:
     first_seen: '2026-12-09'
     index_urls:
     - https://huggingface.co/Amazon-FMR
+  perplexity:
+    tier: 2
+    display_name: Perplexity
+    origin: openrouter
+    openrouter_slug: perplexity
+    first_seen: '2026-12-21'
+    index_urls: []
