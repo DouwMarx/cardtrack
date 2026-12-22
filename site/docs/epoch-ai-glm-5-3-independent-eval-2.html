@@ -48,12 +48,12 @@
     <dt>First seen</dt>
     <dd>2026-10-30T06:23:48Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
     <dt>Notes</dt>
     <dd>Authors: Ament, Edelman, Barry, Chauvin, Bousfield, Lee. Openness omitted because GLM-5.3 ships under a custom &#39;glm-5.3&#39; license (HF license:other) whose class I did not verify.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20epoch-ai-glm-5-3-independent-eval-2&amp;body=Document%3A%20epoch-ai-glm-5-3-independent-eval-2%0AURL%3A%20https%3A//epoch.ai/publications/open-weight-models-patch-gap%0AFingerprint%3A%20052287bdcf7c347c528c1ea609cb73aafd0178822426cc1cf1cff885b1555b50%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20epoch-ai-glm-5-3-independent-eval-2&amp;body=Document%3A%20epoch-ai-glm-5-3-independent-eval-2%0AURL%3A%20https%3A//epoch.ai/publications/open-weight-models-patch-gap%0AFingerprint%3A%20497327aa8797f4d9b1a0e8561cd0bd5e8db1341c8a5fa6c70c6c3e581bbff959%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -61,6 +61,14 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-22T06:21:40Z</td>
+          <td>text/html</td>
+          <td>147,288</td>
+          <td><code title="497327aa8797f4d9b1a0e8561cd0bd5e8db1341c8a5fa6c70c6c3e581bbff959">497327aa8797f4d9</code></td>
+<td><a href="https://data.systemcards.org/raw/6f2ad74bb858970e7f7be8c9ea017595bc2d4b6f15b4c2f8a3bbb6a9ce8de253.html" rel="nofollow" title="archived copy, sha256 6f2ad74bb858970e7f7be8c9ea017595bc2d4b6f15b4c2f8a3bbb6a9ce8de253">archived copy</a></td>          <td class="change-summary">Extractor drift: 1 line(s) missing from the extracted text are still present in the raw capture; not a publisher deletion.
+</td>
+        </tr>
         <tr>
           <td>2026-10-30T06:23:48Z</td>
           <td>text/html</td>
@@ -77,7 +85,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 3 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -95,6 +103,23 @@
               · attested notable_release=true
               · attested primary_source=true
           </div>
+          <div class="evidence">Evidence:
+<a href="https://epoch.ai/publications/open-weight-models-patch-gap" rel="noopener nofollow">https://epoch.ai/publications/open-weight-models-patch-gap</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-22T06:21:40Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-22T06:16Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://epoch.ai/publications/open-weight-models-patch-gap" rel="noopener nofollow">https://epoch.ai/publications/open-weight-models-patch-gap</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-22T06:21:40Z</span>
+        <strong>field_update</strong>
+        <span class="run">run 2026-12-22T06:16Z-local · monitor</span>
+          <div class="just">change_summary: null → "Extractor drift: 1 line(s) missing from the extracted text are still present in the raw capture; not a publisher deletion."</div>
+          <div class="just">Deleted lines found verbatim in the new raw capture</div>
           <div class="evidence">Evidence:
 <a href="https://epoch.ai/publications/open-weight-models-patch-gap" rel="noopener nofollow">https://epoch.ai/publications/open-weight-models-patch-gap</a>          </div>
       </li>
@@ -146,7 +171,6 @@ Addressing this threat will likely require reducing the time that vulnerability 
 Conclusion
 GLM 5.3 compromised six of the most recent Firefox releases by exploiting the patch gap. We used a deliberately basic setup, and despite this, the model reliably built successful exploits without human input, at a marginal cost of roughly a thousand dollars per Firefox version compromised. These attacks relied on a key non-public vulnerability that has since been patched, and we were not able to achieve similar outcomes on Chrome (but we do not think this rules out similar attacks succeeding with better elicitation or stronger open-weight models).
 We see these results as evidence of the diffusion of advanced cyber capabilities; many other pieces of software are likely already vulnerable to similar patch-gap attacks, and we expect the number to increase as more capable open-weight models are released.
-Appendix: Safety measures for our experiments
 Running offensive cybersecurity evaluations is becoming increasingly dangerous, so we took additional measures to keep our experiments under control. We used a dedicated cloud instance isolated from Epoch’s other benchmarking infrastructure. Models had no network access. Instead, we provided the resources they needed directly in their containers.
 We configured a near-real-time monitoring system that would notify a researcher or engineer of potentially dangerous behavior. Researchers were available to investigate alerts and stop a run if necessary.
 In one instance, we paused all runs after our LLM monitoring flagged that some broken environments led agents to take actions outside of the sandbox, though they did not involve network access or malicious activity.
@@ -167,6 +191,6 @@ Successes required chaining two main vulnerabilities. A patch-gap vulnerability 
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-21T06:32:08Z</p></footer>
+<footer><p>Data updated 2026-12-22T06:30:55Z</p></footer>
 </body>
 </html>

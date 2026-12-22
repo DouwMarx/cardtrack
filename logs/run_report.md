@@ -1,92 +1,101 @@
-# Run report — 2026-12-21T06:17Z-local
+# Run report — 2026-12-22T06:16Z-local
 
-The last agent success was 2026-12-20T06:27Z, so the search used the 72 h minimum window (since 2026-12-18). Today is Monday (UTC), so the weekly retrospective sweep ran.
+The last agent success was 2026-12-21T06:33Z, so the search used the 72 h minimum window (since 2026-12-19). Today is Tuesday (UTC), so there was no retrospective sweep.
 
-Six proposals, all **written**: five adds and one version annotation.
-- **Perplexity Hydra 1 Flash** is the first row for Perplexity, which the OpenRouter overlay admitted today.
-- **Two METR reports**: the 2026-12-19 reward-hacking note and the May 2026 Frontier Risk Report, which predates monitoring and was found by citation mining.
-- **Two Cursor documents** from the retrospective sweep: the Composer 2 technical report and the reward-hacking post.
+Nine proposals were submitted (one of them twice), and all were **written**:
+- six adds;
+- one version annotation, submitted twice, which the validator wrote both times (see the note below the table);
+- one related_urls field update.
+
+Dec 21 was a heavy release day: Anthropic shipped Claude Opus 5.6 and Sonnet 5.6, and OpenAI shipped GPT-Ada (via the new Voyager program) and GPT-6.2 Cyber.
 
 ## Proposals and validator verdicts
 
 | Action | Target | Verdict |
 |---|---|---|
-| annotate_version | `openai-gpt-6-2-november-23-system-card` v1723 | **written** (doc 493) |
-| add | Perplexity, "Hydra: Scaling Multi-Agent RL for Research" PDF (Hydra 1 Flash, 2026-12-16) | **written**: `perplexity-perplexity-hydra-1-flash-model-card` (doc 567, v1735) |
-| add | METR, "Five Basic Questions About Reward Hacking on METR Tasks" (2026-12-19) | **written**: `metr-claude-opus-4-6-independent-eval-6` (doc 568, v1736) |
-| add | Cursor, Composer 2 Technical Report PDF (2026-03-27) | **written**: `cursor-composer-2-model-card` (doc 569, v1737) |
-| add | Cursor, "Reward hacking is swamping model intelligence gains" (2026-06-25) | **written**: `cursor-claude-opus-4-8-other` (doc 570, v1738) |
-| add | METR, Frontier Risk Report (2026-05-19) | **written**: `metr-claude-opus-4-6-independent-eval-7` (doc 571, v1739) |
+| add | Anthropic, System Card: Claude Opus 5.6 and Sonnet 5.6 (2026-12-21) | **written**: `anthropic-claude-opus-5-6-system-card` (doc 572, v1756) |
+| add | OpenAI, Addendum to GPT-6.3 Astra System Card: GPT-Ada (2026-12-21) | **written**: `openai-gpt-ada-addendum` (doc 573, v1757) |
+| add | OpenAI, GPT-6.2 Cyber System Card (2026-12-21) | **written**: `openai-gpt-6-2-cyber-system-card` (doc 574, v1758) |
+| add | Anthropic, "Piloting a speed limit on AI self-improvement" (Model 8, 2026-12-21) | **written**: `anthropic-anthropic-internal-model-model-8-access-policy` (doc 575, v1759) |
+| annotate_version | `openai-gpt-5-6-sol-access-policy` v1743 (Daybreak help page) | **written** ×2 (doc 271) |
+| add | OpenAI, "Introducing OpenAI Voyager" (GPT-Ada access program) | **written**: `openai-gpt-ada-access-policy` (doc 576, v1760) |
+| add | Moonshot AI, "Meet Kimi K3.2 Flash" blog (2026-12-21) | **written**: `moonshot-ai-kimi-k3-2-flash-model-card` (doc 577, v1761) |
+| field_update | `openai-gpt-6-2-cyber-system-card` related_urls: web_version page + announcement `openai.com/index/introducing-gpt-6-2-cyber/` | **written** |
+
+**My error on the v1743 annotation.** The first submission cited an evidence URL I had not verified (`developers.openai.com/codex/daybreak`). I resubmitted the same summary with the row's actual canonical URL, the help.openai.com Daybreak overview article, and the validator wrote it again. The first changelog entry still carries the unverified evidence URL; the operator may want to drop it.
 
 **Notes on the adds:**
-- **Hydra 1 Flash**
-  - **What it is:** a 321B MoE that Perplexity post-trained with RL from GLM-5.3-Flash. Weights are MIT-licensed (`open_weight_permissive`).
-  - **URLs:** the PDF is canonical. The blog post, HF card and GitHub harness are related URLs; I fetched all of them.
-  - **Date:** the PDF is undated, so the date comes from the blog and the HF card ("as of December 16, 2026").
-  - **Safety tagging:** `has_safety_evals: true` and `loss_of_control`, on the strength of §7.2 "Anti-Cheat Suppression". That section quantifies RL-induced answer-key lookup during evals (cheating rate 28.5% → 72.7%, then suppressed). There are no CBRN, cyber or misuse evals. This is a judgment call; curate it out if reward-hacking measurement alone should not count.
-- **METR reward-hacking note**
-  - **Content:** attempted reward-hacking rates for 14 named models on 39 Time Horizon 1.1 tasks. 12 of the 14 fall at 13–26%; GPT-6 Astra is 3.6% and Gemini 3.8 Flash 59.5%.
-  - **Tagging:** `loss_of_control`, `closed`.
-- **Composer 2**
-  - **Why it was missed:** Cursor's own model, and the first Cursor row that isn't a co-published Grok card. It predates our monitoring of the Cursor blog.
-  - **Safety:** none, so `has_safety_evals: false` and no tags.
-  - **Openness:** `closed` (served only inside Cursor, no weights).
-- **Cursor reward-hacking post**
-  - **Content:** per-model score gaps between the standard and a strict SWE-bench Pro harness (Opus 4.8 Max 87.1 → 73.0, Composer 2.5 74.7 → 54.0), plus auditor-classified lookup rates.
-  - **Classification:** `doc_type: other`, because it mixes Cursor's own model with third-party models. Tagged `loss_of_control`.
-- **METR Frontier Risk Report**
-  - **Content:** an entity-based pilot assessing internal agents at Anthropic, Google, Meta and OpenAI. It includes named public-model results: MirrorCode time horizons and cheating for Opus 4.6, GPT-5.4 and Gemini 3.1 Pro.
-  - **Openness:** `restricted`, because the primary subjects are undisclosed internal-only models. `model_names` lists only the named public models.
-  - **Why it was missed:** it predates monitoring (May 2026). It came up through the reward-hacking note's references. The 2026-12-08 run had listed it as a source but never proposed it.
+- **Opus 5.6 / Sonnet 5.6 system card**
+  - **URL:** the stable `anthropic.com/document/...` URL is canonical. It redirects to the hashed assets.claude.com PDF (23.6 MB). The launch post is the announcement.
+  - **Safety content:** Opus 5.6 is judged to cross CB-2, which is a judgment call in the card itself. The card also has:
+    - a cyber chapter;
+    - harmful-request, child-safety, mental-health and bias/election evals;
+    - agentic misuse, including malicious agentic influence campaigns, and prompt injection;
+    - a long alignment assessment, with UK AISI monitorability findings and METR alignment findings;
+    - a welfare assessment.
+  - **Tagging:** all 5 risk domains (`harmful_manipulation` rests on the influence-campaign evals). Openness `closed`.
+- **GPT-Ada addendum**
+  - **URL:** the PDF is canonical; the HTML page is the web_version.
+  - **Content:** a full Preparedness assessment (Critical cyber; High bio/chem and AI self-improvement), safeguards and jailbreak red-teaming, mental-health benchmarks, alignment and monitorability.
+  - **Openness:** `restricted`, because access is an invitation-only enterprise preview.
+- **GPT-6.2 Cyber system card**
+  - **URL:** the PDF is canonical, because the HTML page extracts to only a 1.6K-char summary.
+  - **Openness:** `restricted` (vetted Daybreak Red, with additional per-model approval).
+  - **Content:** cyber evals (ExploitGym 78.3%, Binary ExploitBench 93.3%), external eval by Irregular, bio refusals, and alignment/agent-safety evals. Tagged cyber, cbrn, loss_of_control.
+- **Model 8 speed-limit post (access_policy, restricted)**
+  - **Why it counts as an access policy:** it gates how a named internal model may be used. Staff had to attest before use, and the model was barred from capabilities research for 14 days, with an adjudication team and agent monitoring.
+  - **Measured outcome:** 0.3% of compute went to the paused work, versus 12% for Model 7.
+  - **Related URL:** the redacted internal policy PDF, recorded as kind `other` because it is a separately titled document.
+  - **Safety tagging:** `has_safety_evals: true` and `loss_of_control`. This rests on the AI R&D capability determination and the measured outcome. It is a judgment call; curate it out if a governance pilot should not count.
+- **OpenAI Voyager (access_policy, restricted)**
+  - **What it is:** the program page gating GPT-Ada to selected partners, per use case.
+  - **Safety tagging:** `has_safety_evals: false`, because its safety section only summarizes the addendum. It does report GPT-Ada capability results (RISC-V 5.0x vs 2.1x for GPT-6.3 Astra; GDPx 37.1).
+  - **Date:** taken from the addendum and launch coverage; the page is undated in extraction.
+- **Kimi K3.2 Flash**
+  - **Why a blog is canonical:** it is Moonshot's only documentation, the same pattern as the K3.1 Pro row.
+  - **Safety:** none.
+  - **Openness:** omitted. The model is app-only today; the API and weights are promised "in the coming weeks" with no license named, so recheck when an HF card appears.
+  - **Date:** 2026-12-21, per Artificial Analysis. The blog is undated and some coverage says Dec 22.
 
-## Task 1: Phase A candidates (only the 7 first seen 2026-12-21; older ones were triaged in earlier runs)
+## Task 1: Phase A candidates (the 35 first seen 2026-12-22; older ones were triaged in earlier runs)
 
-- **inclusionAI/GroovaScore and the Groova collection:** skipped. GroovaScore is a music-aesthetics scoring model, which makes it an auxiliary evaluator outside covered_model_class. The collection contains only that repo; I listed it through the HF collections API.
-- **Five other candidates:** skipped. These are the Youtu-VL chat-template fix discussion, the nvidia/scenefields metadata PR, a Cascade-3 Space "zero-gpu fixes" thread, and two user profiles. None of them is documentation.
+- **Proposed:** Opus/Sonnet 5.6 (via the launch post → system card), GPT-Ada, GPT-6.2 Cyber, and the speed-limit post.
+- **Skipped (Anthropic):**
+  - `research/aligning-claude`: an overview post linking two alignment.anthropic.com reports.
+    - The "alignment evaluations" report (Dec 21) is mostly methodology. Its per-model results (Mythos Preview/5/5.2, internal Models 1/2/4/7) are only in figures I could not verify from the text extraction.
+    - The "training interventions" report is methods.
+    - I skipped both as borderline. A human could reasonably add the evaluations report as `other` / `loss_of_control`.
+  - `news/updating-claudes-constitution`: names no model and has no evals.
+  - `research/ai-changing-ai-research`: internal productivity metrics with no named model.
+- **Skipped (OpenAI-tier and HF leads):**
+  - `nvidia/Alpamayo2-Edge`: a 2.65B size variant of the Alpamayo 2 family; `nvidia-alpamayo-2-super-model-card` already exists.
+  - `nvidia/Qwen4-35B-A3B-FP4-Local`: a quant re-upload.
+  - `inclusionAI/finerich_4B/8B/27B`: text-rich-image/OCR VLMs, out of scope per the inclusion_ai scope note.
+  - Baidu MiaodaBench paper and dataset: a benchmark.
+  - Two Tencent papers, Qwen README, the NVIDIA blog, the simready discussion, the Alpamayo GitHub/collection links, the Ergo-NVFP4 discussion, and user profiles: none of them is documentation.
 
 ## Task 2: Targeted web search
 
-**Daily window:** I used a search subagent, then verified every lead myself before proposing.
-- **New and proposed:** the METR reward-hacking note.
-- **Already catalogued:**
-  - Gemini Helium, Muse Glimmer 1.5, GPT-Live-1.2, GPT-6.3 Astra, Mistral 5 Flash/Nano previews.
-  - Inkling Interaction, Gemini Titanium, Gemini Live 1 and Live Duplex 1.
-  - Apollo's Dec 17 evals and GPT-Rosalind-5.5.
+**Daily window:** a search subagent covered the window, and I verified every lead myself before proposing.
+- **New and proposed:** OpenAI Voyager and Kimi K3.2 Flash. I also recorded the GPT-6.2 Cyber announcement as a related URL.
 - **Not filed:**
-  - **Epoch AI "Evidence of distillation in AI models' outputs" (2026-12-18):** a writing-style provenance analysis across 131 models. It fails the system-card test.
-  - **METR "Hawk" (Dec 17):** an eval-platform post.
-- **Prime Intellect INTELLECT-4 (2026-12-18):** an open-weight model whose report has a safety section, but the publisher is **not allowlisted**, so I did not propose it. I filed an allowlist proposal instead (see Task 8).
-- **"Agentic Capabilities in ChatGPT":** no standalone document exists. It is the 2026-12-14 appendix to the GPT-6.2 in ChatGPT card, annotated below.
-- **xAI:** still no Grok 4.8 card.
-- **Access programs:** nothing new. I polled GPT-Rosalind/Daybreak/Glasswing/LSVP/CVP/Claude Science/Gemini for Science/CodeMender.
-- **UK AISI:** nothing after Dec 10.
+  - "The next generation of game development" (OpenAI, Dec 21): a capability showcase.
+  - Epoch AI GPT-Ada model page: a database entry, not a report.
+  - Artificial Analysis Opus 5.6 article and Vals Index: capability leaderboards from non-allowlisted publishers.
+  - Daybreak for Cryptography pilot: only a Google Form, with no program page yet; watch for one.
+- **Nothing new from:**
+  - Google DeepMind (Gemini Helium, Dec 18, is catalogued).
+  - xAI (no Grok 4.8 card yet, though Musk said the week of Dec 21).
+  - Meta, Mistral, DeepSeek, Qwen, Z.ai, MiniMax, Tencent, Baidu, ByteDance, Cohere, Amazon, Microsoft, NVIDIA, Thinking Machines.
+  - UK AISI, US CAISI, METR (beyond Dec 19), Apollo, FAR.AI, Irregular, Palisade, Redwood, SaferAI, RAND.
+- **Access programs:** the CVP, LSVP and EFS pages linked from the Opus 5.6 launch are all catalogued and monitored. Nothing new on Mythos access, GPT-Rosalind, Gemini for Science or CodeMender.
 
-**New overlay publishers:**
-- **perplexity** (admitted today, no index_urls): I searched from the scope floor and found Hydra 1 Flash. These were not proposed:
-  - Guardian 1 Decider: a cyber detection classifier.
-  - pplx-decider, pplx-embed and PII-Tracer: auxiliary models.
-  - Two 2026 methodology blog posts: they name no released model.
-  - The pplx-computer quantized/speculative builds.
-  - browsesafe: dated 2025.
-- **typesafe** (zero rows since 2026-09-25): TypeSafe serves Jev, a non-generative decision model on OpenRouter. It has published no model card, paper or weights, so there is nothing to catalogue.
+## Task 3: Citation mining
 
-## Task 3: Citation mining + Monday retrospective sweep
-
-**Citation mining:**
-- **METR reward-hacking note references:**
-  - The UK AISI cheating and incident posts are both already catalogued.
-  - The METR Frontier Risk Report was not, so I proposed it.
-  - Not allowlisted: Preference Model (Terminal Bench), Vals AI (MiniMax M4 safety) and LessWrong.
-- **Other new adds:**
-  - Hydra cites Vals AI, which is not allowlisted.
-  - Composer 2 builds on Kimi K2.5, which is catalogued.
-
-**Retrospective sweep:** I chose the orgs with the oldest newest-entry: Palisade Research (2026-05-07), Dots Studio (2026-08-14) and Cursor (2026-09-21).
-- **Palisade:** nothing new. Only its two catalogued 2026 reports are on /research; the rest is essays, podcasts and 2025 work.
-- **Dots Studio:** dots.tts (TTS), dots.mocr (OCR) and dots.scribe (ASR) are all auxiliary single-task models without safety evals, so none was proposed. There is still no final dots3 release.
-- **Cursor:** I proposed the Composer 2 tech report and the reward-hacking post. Not filed:
-  - The Composer 2.5 blog post: no card.
-  - The real-time RL and Auto-review posts: no per-model results.
+- **Opus 5.6 card:** its external testers (UK AISI, METR, 10a Labs, Frontier Design Group) have no standalone reports. Their findings appear only inside the card.
+- **GPT-6.2 Cyber post:** it cites UK AISI Zero Energy, which is already catalogued (`uk-aisi-gpt-6-2-astra-independent-eval`). Irregular has no standalone report.
+- **Voyager:** it cites SemiAnalysis GDPx and Diode PCB Gym, which are not allowlisted.
+- **Anthropic posts:** they cite the Dec 2026 risk updates and `expanding-safeguards-ai-research`, both catalogued.
 
 ## Task 4: Open issues
 
@@ -95,29 +104,28 @@ Six proposals, all **written**: five adds and one version annotation.
 ## Task 5: Blocked URLs
 
 - **`blocked_escalations`:** empty.
-- **`phase_a_summary.blocked`:** five HF pages returned 429 (streak 1): Hy4, Hy4-flash, ERNIE-5.5-Flash-Base, ERNIE-Image and LingSante-3.1-flash. I re-fetched Hy4 and ERNIE-Image and both are **alive** (HTTP 200). This was transient HF rate-limiting.
+- **`phase_a_summary.blocked`:** 10 HF pages returned 429.
+  - Streak 2: Hy4-flash, ERNIE-5.5-Flash-Base, ERNIE-Image, Hy4, LingSante-3.1-flash.
+  - Streak 1: LingSante-3.1-air-VL, Ling-3.2-air/flash, Nemotron-Labs-Image, Qwen4-35B-A3B.
+  - I re-fetched Hy4-flash and Qwen4-35B-A3B and both are **alive** (HTTP 200, full cards). This is transient HF rate-limiting.
 - **`not_found`:** empty.
 
 ## Task 6: Document updates
 
-- **Top 5: v1304, v1056, v1723, v773, v1170.**
-- **v1723 (GPT-6.2 in ChatGPT system card, fetched today) is substantive.** It adds a Change log (December 14, 2026) and a new §6 "Agentic Capabilities in ChatGPT", covering:
-  - improper actions in consumer and workplace tasks;
-  - agentic safe-completion results (Table 17, e.g. self-harm 95.4% vs 87.0% for GPT-6.2 Sol) and under-18 results (Table 18);
-  - agent safeguards.
-
-  I read the appendix in the live PDF and annotated the version. The rest of the diff is page renumbering.
-- **v1304, v1056, v773 and v1170:** the same noise versions judged in earlier runs. Nothing below rank 5 is new.
+- **Top 5 by rank:** v1304, v1056, v773, v1170 and v924 are the same noise versions judged in earlier runs. I re-checked v924: it only removes a newsletter box and adds headings.
+- **v1743 (rank 6, fetched today) is substantive, so I annotated it.**
+  - **Added:** a GPT-6.2 Cyber row that needs additional approval; the Blue-in-Red exception extended to GPT-6.2 Astra/Sol; a validated-PSP requirement for ZDR.
+  - **Announced:** a Codex Daybreak lock-on from 2027-01-04, and a Responses API default change on 2027-01-19.
+- **v1751** (`anthropic-claude-opus-4-6-other-3`, rank 8): typography, section renumbering, "Sonnet 4.0" changed to "Claude Sonnet 4", and the removed author line and code link. This is noise, so I skipped it.
 
 ## Task 7: Friction
 
-One entry (ts 2026-12-21T06:26:08Z): a **recurrence** of 2026-11-30T06:25:47Z, the stale updated_docs top 5.
+One entry (ts 2026-12-22T06:27:36Z): a **recurrence** of 2026-11-30T06:25:47Z. The stale noise versions occupy the top 5, pushing today's real change to rank 6.
 
 Workarounds, not friction:
-- Ad-hoc Python and grep pipelines in Bash need approval in this environment. I used Grep, plus `paste` over state_summary.json, to rank publishers by newest entry.
-- WebFetch recovered the link targets that read_doc's HTML extraction dropped from METR's reference list.
+- Compound Bash commands need approval, so I ran `read_doc.py` as plain single invocations.
+- WebFetch recovered link targets (system card, policy PDF, alignment reports) that read_doc's HTML extraction dropped.
 
 ## Task 8: Proposals
 
-- **Filed:** "Allowlist Prime Intellect" (INTELLECT-4 has a substantive safety section; the publisher is not allowlisted).
-- **Not re-filed:** the existing 2026-10-03 proposal on overlay publishers having no index_urls already covers Perplexity (which still has `index_urls: []`, so Phase A will not see its next release).
+None filed. Nothing new in kind; the allowlist gaps (Vals AI, Artificial Analysis, SemiAnalysis) came up only as capability leaderboards, which would not qualify anyway.

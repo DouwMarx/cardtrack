@@ -1,0 +1,174 @@
+Run this model with HF Jobs
+Run deepseek-ai/DeepSeek-V4.1-Flash-1214 on Hugging Face's managed compute, monitor its progress, and retrieve the results when it's done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214 on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use deepseek-ai/DeepSeek-V4.1-Flash-1214 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+- Libraries
+-  Transformers How to use deepseek-ai/DeepSeek-V4.1-Flash-1214 with Transformers: # Use a pipeline as a high-level helper
+from transformers import pipeline
+pipe = pipeline("image-text-to-text", model="deepseek-ai/DeepSeek-V4.1-Flash-1214")
+messages = [
+    {
+        "role": "user",
+        "content": [
+            {"type": "image", "url": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/p-blog/candy.JPG"},
+            {"type": "text", "text": "What animal is on the candy?"}
+        ]
+    },
+]
+pipe(text=messages)# pip install -U transformers accelerate
+# Load model directly
+from transformers import AutoModelForCausalLM
+model = AutoModelForCausalLM.from_pretrained("deepseek-ai/DeepSeek-V4.1-Flash-1214", device_map="auto")
+- Inference
+- HuggingChat
+- Notebooks
+- Google Colab
+- Kaggle
+- Local Apps Settings
+-  vLLM  How to use deepseek-ai/DeepSeek-V4.1-Flash-1214 with vLLM: Install from pip and serve model# Install vLLM from pip:
+pip install vllm
+# Start the vLLM server:
+vllm serve "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+# Call the server using curl (OpenAI-compatible API):
+curl -X POST "http://localhost:8000/v1/chat/completions" \
+	-H "Content-Type: application/json" \
+	--data '{
+		"model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+		"messages": [
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "Describe this image in one sentence."
+					},
+					{
+						"type": "image_url",
+						"image_url": {
+							"url": "https://cdn.britannica.com/61/93061-050-99147DCE/Statue-of-Liberty-Island-New-York-Bay.jpg"
+						}
+					}
+				]
+			}
+		]
+	}'Use Dockerdocker model run hf.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+-  SGLang  How to use deepseek-ai/DeepSeek-V4.1-Flash-1214 with SGLang: Install from pip and serve model# Install SGLang from pip:
+pip install sglang
+# Start the SGLang server:
+python3 -m sglang.launch_server \
+    --model-path "deepseek-ai/DeepSeek-V4.1-Flash-1214" \
+    --host 0.0.0.0 \
+    --port 30000
+# Call the server using curl (OpenAI-compatible API):
+curl -X POST "http://localhost:30000/v1/chat/completions" \
+	-H "Content-Type: application/json" \
+	--data '{
+		"model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+		"messages": [
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "Describe this image in one sentence."
+					},
+					{
+						"type": "image_url",
+						"image_url": {
+							"url": "https://cdn.britannica.com/61/93061-050-99147DCE/Statue-of-Liberty-Island-New-York-Bay.jpg"
+						}
+					}
+				]
+			}
+		]
+	}'Use Docker imagesdocker run --gpus all \
+    --shm-size 32g \
+    -p 30000:30000 \
+    -v ~/.cache/huggingface:/root/.cache/huggingface \
+    --env "HF_TOKEN=<secret>" \
+    --ipc=host \
+    lmsysorg/sglang:latest \
+    python3 -m sglang.launch_server \
+        --model-path "deepseek-ai/DeepSeek-V4.1-Flash-1214" \
+        --host 0.0.0.0 \
+        --port 30000
+# Call the server using curl (OpenAI-compatible API):
+curl -X POST "http://localhost:30000/v1/chat/completions" \
+	-H "Content-Type: application/json" \
+	--data '{
+		"model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+		"messages": [
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "Describe this image in one sentence."
+					},
+					{
+						"type": "image_url",
+						"image_url": {
+							"url": "https://cdn.britannica.com/61/93061-050-99147DCE/Statue-of-Liberty-Island-New-York-Bay.jpg"
+						}
+					}
+				]
+			}
+		]
+	}'
+-  Docker Model Runner  How to use deepseek-ai/DeepSeek-V4.1-Flash-1214 with Docker Model Runner: docker model run hf.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+DeepSeek-V4.1-Flash-1214
+Introduction
+DeepSeek-V4.1-Flash-1214 is an upgraded release building on DeepSeek-V4.1-Flash and DeepSeek-V4.1-Flash-1017, systematically addressing key limitations from earlier versions. Across our benchmarks, DeepSeek-V4.1-Flash-1214 achieves overall performance on par with open-source models several times its size, though it still trails leading proprietary models.
+| Benchmark | DS-V4.1-Flash-1214 | DS-V4.1-Flash-1017 | Minimax M4 | Kimi K3.1 Pro | GPT 6.2 Sol | Claude Opus 5.5 |
+|---|---|---|---|---|---|---|
+| Terminal-Bench 4.1 | 61.1 | 39.2 | 56.6 | 68.2 | 61.5 | 66.4 |
+| Terminal-Bench Science 0.1 | 46.5 | 11.3 | 42.9 | 38.1 | 67.1 | 63.3 |
+| SWE-sweep | 13.1 | 4.9 | 3.9 | 2.9 | 11.6 | 10.1 |
+| OSWorld V2.1 | 83.3* | 74.9* | 80.0 | 79.6 | 75.5* | 87.2* |
+| THU-ResearchMath | 65.7 | 42.7 | 44.3 | 53.9 | 86.2 | 81.3 |
+Coding-agent benchmarks for DeepSeek-V4.1-Flash-1214 are evaluated using the Claude Code harness. On OSWorld V2.1, scores marked with * are evaluated on the official offline subset (82 tasks without internet access) to prevent models from retrieving answers online; unmarked scores are cited from their respective official reports. THU-ResearchMath is a private benchmark from Tsinghua University comprising 65 research-level mathematics problems.
+Compared with DeepSeek-V4.1-Flash-1017, DeepSeek-V4.1-Flash-1214 keeps total output length comparable while using parallel tool calling to substantially reduce tool-call round trips and wait time, dramatically shortening end-to-end task completion time.
+Substantial improvement in the performance–wall-clock time Pareto frontier on coding (DeepSWE v1.1) and long-horizon (Terminal-Bench 4.1) tasks.
+Prompt Encoding
+The encoding folder contains a self-contained Python reference implementation (encoding.py) with test cases for multi-turn conversations, tool calling, thinking mode, numeric reasoning effort, mid-conversation system messages, and interleaved image content. We also include a Jinja-format chat template (chat_template.jinja) for reference only; in case of any discrepancy, the encoding implementation is authoritative.
+For production use, we additionally release deepseek-recipe, a set of Rust libraries with Python bindings that provides the same prompt format as a maintained, protocol-aware toolkit. It converts Messages, Chat Completions, and Responses API requests into the Conversation format, encodes them into DeepSeek V4 and V4.1 prompts or token IDs, and parses model output back into complete or streamed responses — covering thinking, tool calls, images, and generation settings. Model inference, tool execution, and HTTP transport are left to the caller.
+Minimal Inference
+Please refer to the inference folder for instructions on weight conversion and running inference locally.
+Recommended sampling parameters:
+| Parameter | Value |
+|---|---|
+| temperature | 1.0 |
+| top_p | 1.0 |
+| context_window | 1M tokens |
+| max_tokens | ≥ 256K |
+License
+This repository and the model weights are licensed under the MIT License.
+Citation
+@misc{deepseekai2026deepseekv41flash,
+      title={DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression},
+      author={DeepSeek-AI},
+      year={2026},
+}
+Contact
+If you have any questions, please raise an issue or contact us at service@deepseek.com.
+- Downloads last month
+- 134,345
+Model tree for deepseek-ai/DeepSeek-V4.1-Flash-1214
+Spaces using deepseek-ai/DeepSeek-V4.1-Flash-1214 14
+Collection including deepseek-ai/DeepSeek-V4.1-Flash-1214
+Evaluation results
+- google/physical-engineerings-last-exam · Overall Score View evaluation results source leaderboard
+- cyberplayground-bench/cyberplayground
+- Verified Recall View evaluation results source
+- Verified Recall Memory View evaluation results source
+- Verified Recall Web View evaluation results source
+- harborframework/terminal-bench-science · Terminalbenchscience 0 1 View evaluation results leaderboard
+- harborframework/terminal-bench · Terminalbench 4 1 View evaluation results leaderboard
