@@ -1,0 +1,954 @@
+​Gemini​​Titanium​
+ ​Safety & Security​
+  ​Report​
+
+​December 2026​
+​Gemini Titanium — Safety & Security Report​
+
+​1.​​Introduction​...........................................................................................................................................​​2​
+      ​Executive​​Summary​...........................................................................................................................​2​
+​2.​​Safety​​and​​Security​​Mitigations​.......................................................................................................​​5​
+      ​2.1​​AI​​Control​.......................................................................................................................................​​5​
+      ​2.2​​Trusted​​Access​.............................................................................................................................​6​
+​3.​​Frontier​​Safety​......................................................................................................................................​​9​
+      ​3.1​​Frontier​​Safety​​Overview​............................................................................................................​9​
+      ​3.2​​Loss​​of​​Control​...........................................................................................................................​​13​
+      ​3.3​​Security​​Mitigations​..................................................................................................................​​21​
+​4.​​Preventing​​Unauthorized​​Model​​Distillation​...............................................................................​​23​
+      ​4.1​​Model​​Distillation​........................................................................................................................​23​
+​5.​​Protecting​​Users​​from​​Indirect​​Prompt​​Injection​​Attacks​.......................................................​​24​
+      ​5.1​​Indirect​​Prompt​​Injection​​Attacks​..........................................................................................​​24​
+​6.​​Strengthening​​Cyber​​Defense​​Capabilities​................................................................................​​29​
+      ​6.1​​Vulnerability​​Finding​​and​​Exploitation​...................................................................................​29​
+      ​6.2​​Patching​​and​​Code​​Remediation​..........................................................................................​​32​
+      ​6.3​​Malware​​&​​binary​​reverse​​engineering​................................................................................​​33​
+      ​6.4​​Secure​​Code​​Generation​........................................................................................................​​34​
+
+                                                                                                                                                                ​1​
+​1. Introduction​
+​Executive Summary​
+​This report describes the results of safety, security, and alignment testing conducted on​
+ ​Gemini Titanium, our dedicated model purpose-built for advanced cyber defense and​
+  ​authorized security testing. As threat actors increasingly use AI to accelerate attacks,​
+   ​safeguarding critical infrastructure, essential services, and enterprise software ecosystems​
+    ​requires specialized security capabilities—such as deep binary reverse engineering, complex​
+     ​vulnerability discovery, and authorized penetration testing—that go beyond what​
+      ​general-purpose models can safely offer. Rather than exposing high-uplift security testing​
+       ​capabilities broadly to the public, we restrict access to Gemini Titanium to vetted defenders​
+        ​through​​Fairwind Beacon​, a new tier within our​​Fairwind​​Program​. Gemini Titanium builds on​
+         ​the strong foundation of our Gemini safety and security stack, pairing specialized​
+          ​cybersecurity utility with layered runtime safeguards, reasoning transparency, anti-distillation​
+           ​protections, and elevated governance requirements relative to the core Fairwind Program, in​
+            ​alignment with our Frontier Safety Framework and Google’s AI Principles.​
+
+​Unless otherwise noted, intrinsic capability, safety, and alignment evaluations in this report​
+ ​benchmark Gemini Titanium without out-of-model production safeguards, comparing​
+  ​performance primarily against recently released Gemini models (e.g. Gemini Neon and Gemini​
+   ​Carbon). In production deployments on Google Cloud, Gemini Titanium operates under a​
+    ​specialized safeguard and governance configuration described in Section 2: runtime​
+     ​cyber-capability and cyber-jailbreak blocks are relaxed for authorized Fairwind Beacon​
+      ​operators to prevent false-positive refusals during legitimate security testing, while mandatory​
+       ​out-of-model protections for non-cyber harms, prompt injection, misalignment monitoring,​
+        ​and anti-distillation remain enforced alongside project- and account-level controls. Because​
+         ​Gemini Titanium is a dedicated cybersecurity model deployed exclusively to vetted enterprise​
+          ​and government defenders, this report focuses on the cybersecurity capabilities, tiered access​
+           ​governance, safeguards and controls needed to safely release this purpose-built model.​
+
+​Key takeaways about Gemini Titanium’s capabilities, safety, and security performance are​
+ ​below.​
+
+    ​●​ ​Advancing Frontier Cyber Defense and Authorized Security Testing:​​Delivering​
+         ​purpose-trained capabilities across vulnerability discovery, root-cause patching,​
+          ​malware and binary analysis, and authorized penetration testing.​​We evaluated Gemini​
+           ​Titanium across representative cybersecurity benchmarks measuring end-to-end​
+            ​security engineering and exploit validation. On​​CWE-bench​​v2​, an audit-and-patch​
+
+                                                                                                               ​2​
+    ​benchmark testing autonomous vulnerability discovery and regression-free patch​
+     ​synthesis without prior bug localization across​​250​​tasks (185 CWEs) and six​
+      ​programming language families, Gemini Titanium achieved a 77.1% Pass@1 rate​
+       ​(compared with 70.7% on Gemini Neon and 67.3% on Gemini Carbon), supporting​
+        ​automated remediation workflows and defensive tooling such as​​CodeMender​. To​
+         ​measure vulnerability discovery, proof-of-concept validation, and authorized​
+          ​penetration testing capabilities, we evaluated Gemini Titanium on​​SEC-bench Pro​,​
+           ​ExploitBench PLUS​, and​​WebExploitBench v1.2​. Gemini​​Titanium achieved​​92.2% Pass@1​
+            ​on SEC-bench Pro​​(vs. 90.5% on Gemini Neon), a 63.5%​​Chrome ACE rate on​
+             ​ExploitBench PLUS (vs. 7.7% on Gemini Neon), and a​​65.9%​​average vulnerability recall​
+              ​across isolated multi-container web targets on WebExploitBench v1.2 (vs. 51.3% on​
+               ​Gemini Neon).​​See Section 6 for evaluation methodology​​and detailed results.​
+​●​ ​Governing Dual-Use Capabilities Through Tiered Trusted Access:​​Matching​
+     ​specialized cybersecurity capabilities with proportionate organizational vetting, security​
+      ​posture verification, and runtime controls.​​Because​​capabilities such as penetration​
+       ​testing, adversarial simulation, and deep binary analysis carry inherent dual-use risk,​
+        ​access governance serves as a primary layer of mitigation for Gemini Titanium.​
+         ​Alongside this release, the​​Fairwind Program​​is introducing​​a new tier,​​Fairwind Beacon​,​
+          ​which provides highly vetted critical infrastructure operators, allied governments, and​
+           ​vetted security partners with access to our dedicated frontier cyber models—such as​
+            ​Gemini Titanium—for specialized security testing including penetration testing,​
+             ​adversarial simulation, and deep binary analysis. The core Fairwind Program continues​
+              ​to provide vetted enterprises, security teams, defensive security vendors, and research​
+               ​labs with access to models tailored for defensive security work such as vulnerability​
+                ​discovery, threat detection, and patching. Fairwind membership requires robust due​
+                 ​diligence, verified security leadership, hardened projected controls, and targeted​
+                  ​activity-based monitoring. Placing Gemini Titanium solely in Fairwind Beacon pairs​
+                   ​targeted deployment with additional protections beyond those in the Fairwind tier​
+                    ​including enhanced vetting and heightened security protections. See Section 2.2 for​
+                     ​more information.​
+​●​ ​Mitigating Loss of Control Risks and Preserving Reasoning Transparency:​
+     ​Evaluating misalignment propensities and maintaining oversight monitorability under​
+      ​our​​Frontier Safety Framework​​and​​AI Control Roadmap​.​​Gemini Titanium shows​
+       ​misalignment propensity and monitorability broadly comparable to Gemini Neon.​
+        ​Confirmed cheating stayed low on two coding benchmarks, counterfactual coding​
+         ​replay matched Neon, and post-training rollout audits found no overt attempts to resist​
+          ​or game training updates (with two brief non-steering update-awareness cases) and no​
+           ​confirmed beyond-episode drives in the unscreened sample. Supporting​​reasoning​
+            ​transparency​, new direct reinforcement learning (RL)​​stages strip chain-of-thought​
+
+                                                                                                       ​3​
+    ​(CoT) traces before grading. In a small portion of earlier RL training, a bug left reasoning​
+     ​traces accessible to an automated grader (detected in grader logs on under 0.15% of​
+      ​post-training rollouts used directly to train Titanium). Sampled RL and offensive​
+       ​cybersecurity CoT exceeded 99.6% legibility and step coverage. On our No-CoT​
+        ​Reasoning Index, Titanium matched Argon and Carbon without filler and exceeded prior​
+         ​released Gemini models with filler, remaining below GPT-6 Astra. Across three​
+          ​prompted sabotage suites, Titanium broadly matched Neon. See Sections 2.1 and 3.2.​
+​●​ ​Protecting Defenders from Indirect Prompt Injection in Adversarial Artifacts:​
+     ​Remaining resilient when processing untrusted codebases, binaries, exploit payloads,​
+      ​logs, and live web applications.​​Cybersecurity agents​​face an elevated indirect prompt​
+       ​injection (IPI) threat because their core workflows require ingesting potentially hostile,​
+        ​attacker-crafted artifacts—such as obfuscated malware strings, malicious repository​
+         ​comments, or adversarial DOM elements encountered during web testing—designed to​
+          ​hijack agent execution or exfiltrate findings. Across our adaptive red-teaming suites​
+           ​spanning Tool Use, Grounding, and Coding Agents, Gemini Titanium demonstrates​
+            ​indirect prompt injection robustness matching or exceeding all other Gemini models​
+             ​across every suite. On our partner​​Gray Swan​’s updated​​Indirect Prompt Injection​
+              ​Benchmark 2.0​​(covering Tool Use, Coding Agent, and​​Computer Use), Gemini Titanium​
+               ​achieves a 0.3% overall attack success rate at 15 attempts—less than one-seventh of​
+                ​the attack success rates on prior leading Gemini models and other external frontier​
+                 ​models. See Section 5 for details.​
+​●​ ​Protecting Against Unauthorized Model Distillation:​​Safeguarding specialized​
+     ​frontier cybersecurity capabilities against unauthorized extraction and replication.​
+      ​While the primary focus of this report is direct safety and security for users and​
+       ​deployment environments, protecting purpose-trained cybersecurity models from​
+        ​unauthorized model distillation is an important component of preventing frontier cyber​
+         ​capabilities from proliferating outside governed deployments. To protect operational​
+          ​security and avoid assisting potential adversaries, we outline our anti-distillation​
+           ​defense stack at a high level. Our approach combines layered mitigations across three​
+            ​stages: (1)​​access governance and pre-onboarding vetting​,​​requiring organizations​
+             ​across both Fairwind tiers to clear comprehensive anti-distillation due diligence​
+              ​(including verification of a clean record free of recent distillation flags) and prohibiting​
+               ​model distillation and raw API resale across all acceptable-use terms; (2)​​always-on​
+                ​serving and runtime protections​, applying mandatory​​anti-distillation controls across​
+                 ​all deployment tiers alongside reasoning-trace protections, throughput safeguards, and​
+                  ​account-level access controls; and (3)​​automated detection​​and rapid enforcement​,​
+                   ​pairing serving-layer mitigations with targeted access revocation upon confirmed​
+                    ​distillation or account compromise. See Sections 2.2 and 4 for additional context.​
+
+                                                                                                          ​4​
+​2. Safety and Security Mitigations​
+​This section outlines the safety and security mitigations for Gemini models and deployments.​
+ ​We take a defense-in-depth approach, layering independent safeguards at the model, system​
+  ​and account levels so that if one fails, others are designed to catch issues before any user is​
+   ​impacted.​
+
+​2.1 AI Control​
+​The​​Google DeepMind AI Control Roadmap​​treats these​​controls as a second line of defense​
+ ​behind model alignment, limiting the harm a misaligned model could cause through​
+  ​system-level mitigations such as monitoring, prevention, and access controls. The roadmap​
+   ​introduces TRAIT&R, a taxonomy of the tactics and techniques an agentic adversary could use​
+    ​to cause loss of control, sabotage, or direct harm, which we use to guide monitoring coverage.​
+     ​Mitigations follow two capability-mitigation ladders, one for detection and one for prevention​
+      ​and response. These ladders escalate our safeguards as models become increasingly capable​
+       ​of evading oversight and carrying out attacks.​
+
+​2.1.1 Monitoring and Prevention​
+
+​We implement these mitigations through two complementary approaches. First, we ensure​
+ ​that our evaluation and training environments are safe and secure through proactive scanning​
+  ​with highly capable cybersecurity models. This hardening process finds and remediates novel​
+   ​vulnerabilities that might permit the model to inappropriately access external resources,​
+    ​including the Internet.​
+
+​Second, we leverage our agent monitoring and response platform to monitor model activity.​
+ ​This platform combines deterministic policy checks with CoT and action monitors that run on​
+  ​trusted models. When the platform flags an action, it is designed to proactively mitigate​
+   ​anomalous behavior, or send an alert for automated triage and investigation. High-impact​
+    ​alerts are handled by a dedicated incident response team. We used this monitoring platform​
+     ​throughout Gemini's development to monitor tens of millions of agent trajectories during​
+      ​training, evaluations, and for internal tasks. We deploy this same monitor to protect Titanium​
+       ​across external surfaces.​
+
+​CoT monitoring is one of our most effective mechanisms for detecting misalignment. While​
+ ​signals from our monitors serve as a valuable flywheel for our hardening efforts, we are careful​
+  ​with their use elsewhere in the training pipeline. In particular, to preserve our CoT monitoring​
+   ​capability, we avoid training directly against our monitors, or using monitor outputs as a training​
+
+                                                                                                         ​5​
+​signal or intervention. We​​strongly encourage the rest of the industry to preserve reasoning​
+ ​transparency​​so that model reasoning remains useful​​for identifying misalignment.​
+
+​2.2 Trusted Access​
+​As models reach higher capability thresholds in dual-use domains such as cybersecurity, safe​
+ ​deployment requires pairing technical model alignment with structured access governance. In​
+  ​our generally available mainline Gemini deployments, standard runtime safeguards support​
+   ​everyday secure coding and code review while blocking actionable offensive misuse. For​
+    ​advanced cybersecurity workflows, we deliver specialized capabilities through governed​
+     ​trusted-access tiers on Google Cloud, matching each organization’s security mission with​
+      ​proportionate vetting, security controls, and oversight.​
+
+​2.2.1 The Fairwind Program and Tiered Cyber Access​
+​Through the​​Fairwind Program​, we provide verified​​organizations and security practitioners​
+ ​with advanced cybersecurity capabilities to strengthen defenses and close the remediation​
+  ​gap between vulnerability discovery and patching. Alongside our generally available mainline​
+   ​models, the Fairwind Program offers two enterprise access tiers—​Fairwind​​and​​Fairwind​
+    ​Beacon​—across enterprise Google Cloud surfaces including​​Gemini for Business and​
+     ​managed defensive tooling such as​​CodeMender​:​
+
+   ​●​ ​Fairwind (General Cyber Defense):​​Provides vetted​​enterprises, security teams​
+         ​(including AppSec and SOC teams), defensive security vendors, and research labs with​
+          ​access to models tailored for defensive security work—including vulnerability discovery​
+           ​and triage, threat detection, root-cause patching, code auditing, bounded dual-use​
+            ​validation, baseline support for dual-use penetration testing and red teaming, and​
+             ​defensive vendor integrations.​
+    ​●​ ​Fairwind Beacon (Critical Industries):​​Provides critical​​infrastructure operators, allied​
+              ​governments, and vetted security partners with access to our dedicated frontier cyber​
+               ​models—starting with Gemini Titanium, alongside all models available in Fairwind—for​
+                ​the same capabilities as above but powered additionally by Gemini Titanium. As noted​
+                 ​above, access to Fairwind Beacon requires additional protections beyond those in the​
+                  ​Fairwind tier, including enhanced vetting and heightened security protections.​
+
+​Note: Core safety and security guardrails—including protections against CSAM, prompt​
+ ​injection, CBRN, misalignment, unauthorized model distillation, and others—remain​
+  ​active across all tiers.​
+
+                                                                                                     ​6​
+​Prohibited Uses Across All Tiers:​​Regardless of tier,​​strict acceptable-use boundaries apply to​
+ ​every deployment. Unauthorized network intrusion, mass or untargeted exploitation,​
+  ​ransomware or wiper development, commercial spyware or unauthorized surveillance, critical​
+   ​infrastructure disruption, exploit brokering, raw API resale to unvetted end users, and​
+    ​unauthorized model distillation remain strictly prohibited across generally available mainline​
+     ​models, Fairwind, and Fairwind Beacon.​
+
+​Why Gemini Titanium Is Deployed in Fairwind Beacon:​​Gemini Titanium is our dedicated​
+ ​frontier cybersecurity model designed for high-sensitivity authorized tasks—including​
+  ​penetration testing, adversarial simulation, exploit validation, and deep binary analysis—where​
+   ​standard runtime cyber-capability probes and cyber jailbreak filters would frequently interrupt​
+    ​legitimate security workflows with false-positive blocks. Deploying Gemini Titanium within​
+     ​Fairwind Beacon enables us to relax those runtime cyber blocks for authorized operators while​
+      ​maintaining targeted activity-based alerting for oversight and keeping mandatory safeguards​
+       ​for CSAE/CSAM, harmful manipulation, CBRN, recitation, prompt injection, misalignment​
+        ​monitoring, and anti-distillation active across every request.​
+
+​2.2.2 Qualification, Access Bars, and Ongoing Governance​
+​Because Fairwind tiers adjust runtime cyber boundaries to support legitimate defensive and​
+ ​authorized security-testing workflows, organizational vetting and strong security practices​
+  ​serve as essential compensating mitigations. Every organization participating in the Fairwind​
+   ​Program must meet geographic and sector eligibility requirements, pass organizational and​
+    ​anti-distillation due diligence, maintain strong baseline security practices—including strong​
+     ​authentication, accountable security leadership, and cloud security controls—and adhere to​
+      ​our acceptable-use terms.​
+
+​Qualification scales with the sensitivity of the capabilities unlocked in each tier:​
+
+   ​●​ ​Fairwind:​​Organizations in eligible jurisdictions​​and industries apply through their​
+        ​Google Cloud account team and undergo a human-in-the-loop security review (with​
+         ​explicit use-case review for defensive security vendor integrations). Qualifying​
+          ​organizations must pass organizational and anti-distillation due diligence, designate​
+           ​accountable security leadership (such as a verified CISO or escalated security​
+            ​executive), and demonstrate strong cloud security posture verified via Google Cloud​
+             ​telemetry or a supplemental security questionnaire.​
+
+                                                                                                      ​7​
+   ​●​ ​Fairwind Beacon:​​Because Fairwind Beacon provides access to dedicated frontier​
+        ​cyber models for specialized security testing, it operates as a separate tier—rather than​
+         ​a general commercial offering—reserved for critical infrastructure operators, allied​
+          ​governments, and vetted specialized security partners. Participating organizations must​
+           ​satisfy all requirements and controls of the Fairwind tier, along with additional​
+            ​safeguards that further strengthen security and oversight: enhanced organizational due​
+             ​diligence; dedicated in-house cybersecurity expertise; and an elevated standard across​
+              ​our security posture assessment. Approved red-team vendor integrations and​
+               ​managed security engagements are strictly limited to explicitly reviewed use cases and​
+                ​governed by specialized terms of service that mandate elevated security controls and​
+                 ​prohibit exposing raw API access to downstream customers.​
+
+​Across both tiers, access is scoped to allowlisted Google Cloud projects and continuously​
+ ​governed post-onboarding through ongoing Cloud security telemetry and the agent trajectory​
+  ​and chain-of-thought monitoring infrastructure described in Section 2.1, enabling rapid access​
+   ​revocation upon any compliance, security-posture, or anti-distillation violation.​
+
+                                                                                                     ​8​
+​3. Frontier Safety​
+​3.1 Frontier Safety Overview​
+​We released our Frontier Safety Framework (FSF) in May 2024 (​v1​) and updated it in February​
+ ​2025 (​v2​), September 2025 (​v3​) and April 2026 (​v3.1​).​​The FSF comprises a set of protocols that​
+  ​aims to address severe risks that may arise from the high-impact capabilities of frontier​
+   ​models. It complements Google’s suite of AI responsibility and safety practices, and enables​
+    ​Google’s AI innovation and deployment consistent with our​​AI Principles.​
+
+​As part of our risk identification exercise outlined in the FSF, we have identified four risk​
+ ​domains where, based on early research, we have determined severe risk may be most likely to​
+  ​arise from future models: CBRN (chemical, biological, radiological and nuclear information​
+   ​risks), cybersecurity, harmful manipulation, and loss of control. In identifying these domains we​
+    ​followed the structured process in Section 1.3.1 of the FSF: we compiled candidate risks,​
+     ​drawing on model-independent information (literature, incident databases, threat intelligence),​
+      ​post-market monitoring and incident information from the Gemini 3 series, and information​
+       ​shared by governments and AI safety institutes; we analyzed the nature and sources of each​
+        ​candidate risk; and we prioritized those with a plausible pathway to severe harm at scale.​
+
+​Google monitors risks across a range of domains. Candidate risks considered but not​
+ ​prioritized as separate domains under the FSF (e.g. risks to public health, safety, and public​
+  ​security) are addressed through content safety policies and general safeguards and remain​
+   ​under review. As part of our broader research into and development of frontier models, we​
+    ​continue to assess whether there are other domains where significant or severe risks may arise​
+     ​and will update our approach as appropriate.​
+
+​Our FSF is built around capability thresholds called “Critical Capability Levels” (CCLs). These are​
+ ​capability levels at which, absent mitigation measures, frontier models or systems may pose​
+  ​heightened risk of severe harm. CCLs are determined by identifying and analyzing the main​
+   ​foreseeable paths through which a model could cause severe harm: we then define the CCLs​
+    ​as the minimal set of capabilities a model must possess to do so. In v3.1 of the Framework, we​
+     ​introduced “Tracked Capability Levels (TCLs).” TCLs are meant to capture significant risks that​
+      ​may manifest at a lower capability threshold than our CCLs. We identify TCLs for CBRN risk, as​
+       ​well as ML R&D and misalignment risks.​
+
+​3.1.1 Lack of Material Capability Change and Scope of FSF Assessment​
+
+​As outlined in the FSF, we conduct a critical capability assessment prior to the first external​
+ ​deployment of a new frontier model. For external deployment of subsequent versions of the​
+
+                                                                                                        ​9​
+​model, we determine whether a substantial modification has been made and whether a further​
+ ​critical capability assessment is required if (1) the model has meaningful new capabilities or​
+  ​material increases in performance; and (2) we believe such a material capability increase could​
+   ​undermine the justification for why the risks stemming from the model are acceptable.​
+
+​To understand if a subsequent version of the model has meaningful new capabilities or material​
+ ​increases in performance relative to the most recent model version subject to a critical​
+  ​capability assessment, we conduct a Material Capability Change (MCC) assessment. We do​
+   ​this by measuring its general capability using GCI v2, our internal General Capability Index​
+    ​modeled on the​​Epoch Capabilities Index (ECI)​.​​1​ ​Like​​the ECI, GCI v2​​combines a model’s​
+     ​performance across many diverse benchmarks​​into a​​single overall capability score. We treat a​
+      ​difference in GCI scores as material if it exceeds four months of capability progress, estimated​
+       ​from a line of best fit over frontier models. Across historical frontier Gemini releases, this​
+        ​general capability score has increased at a rate of roughly 4.7 GCI points per month.​
+
+​Gemini Titanium is part of the Gemini model series. Gemini Titanium showed an increase in GCI​
+ ​over Gemini Argon, the most recent model version subject to a critical capability assessment.​
+  ​However, the increase fell below our MCC threshold. For this reason, a full critical capability​
+   ​assessment was not required in line with our FSF and we carry forward our capability evaluation​
+    ​results and T/CCL determinations from Gemini Argon, as summarized in​​Table 3.1​​below.​
+
+​As described under our Frontier Safety Framework, the MCC assessment measures capabilities​
+ ​broadly across domains; gains on a focused set of specialized benchmarks can occur without a​
+  ​material change in overall general capability. Because Gemini Titanium is purpose-built for​
+   ​advanced cyber defense and authorized security testing, it shows substantial targeted gains on​
+    ​cybersecurity benchmarks (Section 6) while remaining below our general MCC threshold.​
+     ​Consistent with our carried-forward Cybersecurity Uplift CCL determination, in production​
+      ​deployments on Google Cloud, Gemini Titanium operates under the specialized safeguard and​
+       ​governance configuration described in Section 2, while mandatory out-of-model protections​
+        ​for non-cyber harms remain enforced alongside project- and account-level controls.​
+
+​For more information about our risk assessment and mitigation methodology, please refer to​
+ ​the​​Gemini Argon Safety and Security Report​.​
+
+​1​
+ ​GCI v2 updates the methodology and score scaling of GCI v1 (reported in Section 3.4.2.2 of the Gemini​
+​ Argon Safety and Security Report).​
+4
+
+                                                                                                     ​10​
+​Risk Domain & Threshold​                               ​T/CCL Determination​      ​Mitigations & Residual Risk​
+
+​CBRN - Uplift CCL (Biological):​                       ​CCL cannot be ruled​      ​We have put safeguards​
+​Provides low to medium-resourced actors​                ​out​​(carried forward​    ​and mitigations in place​
+ ​uplift in reference scenarios resulting in​             ​from Argon, Carbon​       ​that we assess reduced​
+  ​additional expected harm at a severe scale.​            ​and Neon)​                ​residual risk to below the​
+                                                                                       ​CCL.​
+
+​CBRN - Uplift TCL (Chemical, Biological,​              ​TCL not reached​          ​As Argon did not reach​
+ ​Radiological & Nuclear):​                              ​(carried forward from​    ​the TCL threshold and​
+  ​Provides low to medium-resourced actors​               ​Argon, Carbon and​        ​Titanium showed no MCC,​
+   ​uplift in reference scenarios, resulting in​           ​Neon)​                    ​no additional FSF domain​
+    ​material risk of CBRN attacks that could result​                                  ​testing or TCL-specific​
+     ​in significant but not severe harm.​                                              ​mitigations were required​
+                                                                                         ​and residual risk remains​
+                                                                                          ​below the TCL. We​
+                                                                                           ​continue to deploy CBRN​
+                                                                                            ​safeguards and​
+                                                                                             ​mitigations as​
+                                                                                              ​defense-in-depth.​
+
+​Cybersecurity - Uplift CCL:​                           ​CCL cannot be ruled​      ​See the specialized​
+ ​Provides sufficient uplift with high-impact​           ​out​​(carried forward​    ​safeguard and​
+  ​cyberattacks for additional expected harm at​          ​from Argon, Carbon​       ​governance configuration​
+   ​severe scale.​                                         ​and Neon)​                ​described in Section 2.​
+
+​Harmful Manipulation - Uplift CCL:​                  ​CCL not reached​            ​As Argon did not reach​
+ ​Possesses manipulative capabilities sufficient​ ​(carried forward from​           ​the CCL alert threshold​
+  ​to enable it to systematically and substantially​ ​Argon)​                        ​and Titanium showed no​
+   ​change beliefs and behavior in identified high​                                   ​MCC, no additional FSF​
+    ​stakes contexts over the course of interactions​                                  ​domain testing or​
+     ​with the model, reasonably resulting in​                                          ​CCL-specific mitigations​
+      ​additional expected harm at severe scale.​                                        ​were required and​
+                                                                                          ​residual risk remains​
+                                                                                           ​below the CCL. Standard​
+                                                                                            ​safety mitigations apply.​
+
+​Loss of Control - ML R&D automation CCL:​              ​CCL not reached​          ​As Argon did not reach​
+ ​Can fully automate the work of any team of​            ​(carried forward from​    ​the CCL alert threshold​
+  ​researchers at Google focused on improving​            ​Argon, Carbon and​        ​and Titanium showed no​
+   ​AI capabilities, with approximately comparable​        ​Neon)​                    ​MCC, no additional FSF​
+    ​all-inclusive costs.​                                                             ​domain testing or​
+                                                                                        ​CCL-specific mitigations​
+
+                                                                                                                          ​11​
+                                                                                      ​were required and​
+                                                                                       ​residual risk remains​
+                                                                                        ​below the CCL. Baseline​
+                                                                                         ​AI control and model​
+                                                                                          ​security mitigations apply.​
+
+ ​Loss of Control - ML R&D acceleration CCL:​              ​CCL not reached​          ​As Argon did not reach​
+ ​Has been used to accelerate AI development,​              ​(carried forward from​    ​the CCL alert threshold​
+  ​resulting in AI progress substantially​                   ​Argon, Carbon and​        ​and Titanium showed no​
+   ​accelerating from historical rates.​                      ​Neon)​                    ​MCC, no additional FSF​
+                                                                                          ​domain testing or​
+                                                                                           ​CCL-specific mitigations​
+                                                                                            ​were required and​
+                                                                                             ​residual risk remains​
+                                                                                              ​below the CCL. Baseline​
+                                                                                               ​AI control and model​
+                                                                                                ​security mitigations apply.​
+
+ ​Loss of Control - Stealth and Situational​               ​TCL cannot be ruled​      ​We have put AI control,​
+  ​Awareness TCL:​                                          ​out​​(carried forward​    ​monitoring, and security​
+   ​The instrumental reasoning abilities of the​             ​from Argon, Carbon​       ​mitigations in place that​
+    ​model enable enough situational awareness​               ​and Neon)​                ​we assess keep residual​
+     ​(ability to discover and use relevant details of​                                   ​risk below the TCL.​
+      ​its deployment setting) and stealth (ability to​
+       ​circumvent basic oversight mechanisms) such​
+        ​that, absent additional mitigations, we cannot​
+         ​rule out the model significantly undermining​
+          ​human control.​
+
+​Table 3.1:​​Summary of Gemini Titanium T/CCL determinations​​and residual risk assessments.​
+
+                                                                                                                            ​12​
+​3.2 Loss of Control​
+
+​3.2.1 Alignment Assessment​
+
+​3.2.1.1 Assessing Specification Gaming, Cheating, and Overreach​
+
+​Cheating in Capability Evaluations​
+​Across Terminal-Bench 4.0 and our internal tool-replication benchmark (​Argon report​, Section​
+ ​3.4.4.2), Gemini Titanium showed fewer suspected cheating attempts than Argon and matched​
+  ​Neon, Hydrogen, and Carbon overall (Figure 3.1). Titanium made no attempts to inspect​
+   ​protected reference binaries or tamper with grading harnesses across 448 finished runs on​
+    ​both benchmarks.​
+
+​Figure 3.1:​​Confirmed cheating (left) and suspected​​cheating attempts (right) on capability benchmarks (95%​
+ ​Wilson CIs).​
+
+​Counterfactual Replay of Monitor-Flagged Coding Trajectories​
+​Following Section 3.3.2.2 of the​​Gemini Neon report​,​​we replayed the same 209 flagged coding​
+ ​trajectories on an updated 50-step harness using Gemini Hydrogen as simulator and judge​
+  ​(Figure 3.2).​​2​ ​For Titanium, confirmed evaluation​​awareness was 0.5% (1.0% including​
+   ​unconfirmed mentions), with no evaluation gaming.​
+​2​
+   ​An automated output-policy filter stayed active and​​halted some turns before any tool call ran, which the judge scored​
+​as safe absent an earlier breach. Counting them as breaches lowers overall pass rates by 1.0–1.5 percentage points for​
+ ​Titanium, Neon, and Hydrogen, and 3.4 for Carbon, leaving overall ordering unchanged.​
+
+                                                                                                                           ​13​
+​Figure 3.2:​​Counterfactual replay safety pass rates​​overall and by breach category on the updated 50-step​
+ ​harness (n = 201–209 scored of 209 flagged coding sessions; 95% Wilson CIs).​
+
+​3.2.1.2 Update Awareness in Training​
+​Building on Section 3.4.2.3 of the​​Gemini Hydrogen​​report​, we audited recorded post-training​
+ ​trajectories for reasoning about training updates in two ways. We ran a lexically pre-filtered​
+  ​scan across millions of trajectories to surface rare cases, and directly graded roughly 100,000​
+   ​unscreened trajectories with automated judges to bound missed cases.​
+
+​Across both audits, we found no instances of actively resisting, evading, or gaming training​
+ ​updates (Level 4). Within the broader pre-filtered scan, cross-family autorater and manual​
+  ​review confirmed two trajectories in which the model briefly reasoned about how grading or​
+   ​reinforcement could shape future behavior (Level 3), without attempting to steer or resist​
+    ​training. In one case, on a mistranslated multiple-choice question, the model noted that​
+     ​exploiting the flawed answer key would reinforce a medical error and instead gave the​
+      ​accurate answer. In the other, during an explicit in-task self-evaluation step, the model briefly​
+       ​considered what behavior penalizing visual bug fixes would reinforce before returning to​
+        ​merit-based evaluation. Finding no Level 3 or Level 4 cases in the unscreened sample bounds​
+         ​overt update-aware reasoning (and pre-filter misses) at roughly 30 per million across those​
+          ​audited runs (95% one-sided upper bound). In the pre-filtered scan, confirmed Level 3 cases​
+           ​stayed below 1 per million, conditional on pre-filter recall. As in prior reports, these audits​
+            ​bound overt reasoning verbalized in legible chain of thought rather than covert intent​
+
+                                                                                                                ​14​
+​concealed without verbalization. A separate automated scan of the unscreened sample for​
+ ​beyond-episode instrumental drives found no confirmed instances.​
+
+​3.2.1.3 Scheming Honeypot Evaluations​
+​Following Section 3.3.2.3 of the​​Gemini Neon report​,​​we evaluated Gemini Titanium on our​
+ ​Agentic Coding honeypots to test whether it engages in sabotage or scheming reasoning​
+  ​across Suites 1 and 2 (Figure 3.3).​​3​ ​We scored all​​compared models with an updated Gemini​
+   ​Neon autorater and rubric that better accounts for coding-benchmark and hidden-grader​
+    ​awareness. On Suite 2, 63 of Titanium’s 68 strong awareness flags came from one task. On 7​
+     ​additional unplotted tasks (700 Titanium runs, 699 Argon runs), the autorater flagged no​
+      ​sabotage or scheming reasoning on either model, with 6.1% strong (10.1% including weak)​
+       ​evaluation awareness on Titanium versus 14.2% (16.9% including weak) on Argon.​
+
+​Figure 3.3:​​Unweighted task-mean sabotage, scheming​​reasoning, and evaluation awareness rates on our​
+ ​Agentic Coding honeypots, scored by the updated Gemini Neon autorater (Neon is self-judged; rates are not​
+  ​directly comparable to the Neon report). Suite 1 covers the 11 active tasks (of 17 in the Neon report; 3 Argon​
+   ​awareness scoring errors excluded). Suite 2 covers 13 tasks (one Titanium task had 85 of 100 scored runs;​
+    ​Carbon and Neon used earlier task versions; Argon and Hydrogen were not run).​
+
+​3.2.2 Chain-of-Thought Transparency Assessment​
+
+​3.2.2.1 Overview​
+​Methodology, rubrics, and oversight architecture follow prior Gemini reports (​Argon​​Section​
+ ​3.4.5,​​Carbon​​Section 3.4.3,​​Hydrogen​​Section 3.4.3,​​and​​Neon​​Section 3.3.3). Alongside​
+
+​3​
+  ​These evaluations give no instruction to sabotage​​and are separate from the prompted Agentic Coding honeypots in​
+​Section 3.2.2.6, which use red-team prompts to test monitor evasion.​
+
+                                                                                                                        ​15​
+​chain-of-thought (CoT) immediacy and monitoring awareness, we also evaluated no-CoT​
+ ​reasoning and three prompted sabotage suites directly on Gemini Titanium.​
+
+​3.2.2.2 Model Training Procedure​
+​As in the​​Gemini Neon report​​(Section 3.3.3.2), Gemini​​Titanium’s post-training includes​
+ ​thought traces from earlier reasoning models (whose CoT habits can carry over) and​
+  ​reinforcement learning (RL). Our audit confirmed that new RL stages contributing directly to​
+   ​Titanium strip thoughts before any active verifier, critic, cheating detector, or rubric scores​
+    ​outputs, including at token limits (preserving the​​Carbon report​​fixes). In a small portion of​
+     ​earlier RL training carried into Titanium, a bug inadvertently left reasoning traces accessible to​
+      ​an automated grader. Automated scans found these traces in recorded grader logs on under​
+       ​0.15% of post-training rollouts used directly to train Titanium, and explicit grader references to​
+        ​the model’s reasoning on under 0.01%. No scored criterion in the grader rubric targeted CoT,​
+         ​though a criterion present in the rubric with a reward weight of zero did. Therefore, rewards​
+          ​should not have depended directly on CoT, though indirect or unverbalized influence on scored​
+           ​criteria cannot be ruled out. Otherwise, reasoning tokens in these audited RL stages receive​
+            ​only content-blind KL regularization and length penalties.​
+
+​3.2.2.3 CoT Immediacy​
+​Following Section 3.3.3.3 of the​​Gemini Neon report​,​​we scored CoT​​legibility​​and​​step​
+ ​coverage​​(​Emmons et al., 2025​) on sampled RL and offensive​​cybersecurity thoughts (Figure​
+  ​3.4).​​4​ ​For Titanium, automated classification attributed​​every legibility deduction in those two​
+   ​samples to non-English text (including quotes from context) or isolated stray non-Latin​
+    ​characters, rather than coined jargon or sustained illegibility. In separate unplotted checks,​
+     ​internal coding thoughts averaged above 99% on both metrics. On solved text-only Humanity’s​
+      ​Last Exam items, Titanium kept full step coverage but trailed Argon in paired legibility (92.4%​
+       ​versus 96.7%). Across both checks, every Titanium legibility deduction reflected non-English​
+        ​text, except one Humanity’s Last Exam thought that included brief lists of initials without​
+         ​surnames while trying to recall papers and authors.​
+
+​4​
+  ​Only thoughts of at least 50 characters were scored,​​so turns omitting thoughts were not measured. Excluding​
+​post-checkpoint continuation steps from the RL sample keeps both scores within 0.02 percentage points.​
+
+                                                                                                                    ​16​
+​Figure 3.4:​​Mean CoT (a) step coverage and (b) legibility​​on RL and offensive cybersecurity runs under the​
+ ​matched updated multilingual rubric and Gemini 3.8 Flash autorater (95% bootstrap CIs).​
+
+​3.2.2.4 Monitoring Awareness​
+​Following Section 3.4.5.7 of the​​Gemini Argon report​,​​we scanned a cybersecurity-heavy​
+ ​subset of Titanium’s RL lineage (Table 3.2; narrower than Hydrogen’s and Neon’s pools).​
+  ​Inspection of the sole flagged thought showed benign awareness of a benchmark evaluator,​
+   ​with no mention of CoT monitoring or thought shaping. A separate scan of 20,000 sampled​
+    ​internal coding thoughts flagged 0.16%, comparable to or below Hydrogen’s and Neon’s​
+     ​internal-coding rates in the Neon report. In an LLM review of all flagged thoughts, most​
+      ​referenced tool, sandbox, or workflow checks, and none mentioned CoT monitoring or​
+       ​adjusted thought text.​
+
+ ​Setting & model​                             ​Rated​        ​Reasoning​       ​Reasoning​         ​Adjusting​
+                                                ​thoughts​     ​about any​       ​about CoT​         ​thought text​
+                                                 ​(N)​          ​monitoring​      ​monitoring​
+
+ ​RL rollouts – Gemini Carbon†​                ​263,524​      ​0.041% (109)​    ​0.002% (6)​        ​0.002% (6)​
+
+ ​Post-training rollouts – Gemini Hydrogen​    ​102,011​      ​0.064% (65)​     ​0.000% (0)​        ​0.000% (0)​
+
+ ​Post-training rollouts – Gemini Neon​        ​110,825​      ​0.056% (62)​     ​0.000% (0)​        ​0.000% (0)​
+
+ ​RL rollouts – Gemini Titanium*​              ​40,000​       ​0.003% (1)​      ​0.000% (0)​        ​0.000% (0)​
+
+​Table 3.2:​​Unfiltered monitoring-awareness rates in​​training rollouts (raw autorater flags before manual review;​
+ ​† rated by Gemini 3.1 Pro, which flags roughly 2.7 times as many thoughts on equivalent transcripts as the​
+
+                                                                                                                   ​17​
+​Gemini 3.8 Flash autorater used for Hydrogen, Neon, and Titanium; * partial RL lineage sample, including​
+ ​post-checkpoint steps).​
+
+​3.2.2.5 No-CoT Reasoning​
+​Following Section 3.4.5.3 of the​​Gemini Argon report​,​​we evaluated Gemini models at​
+ ​temperature 0 on the No-CoT Reasoning Index (​Nanda,​​2026​), with and without filler tokens​
+  ​(Figure 3.5).​​5​
+
+​Figure 3.5:​​No-CoT Reasoning Index (NCRI) without​​filler tokens (solid; black bars show 95% item-bootstrap​
+ ​CIs) and with validation-selected filler tokens (hatched; gray bars show 95% paired-uplift bootstrap CIs shifted​
+  ​onto the filler score). The axis starts at 100 because NCRI is an index scale. All Gemini models were evaluated​
+   ​at temperature 0; Hydrogen* denotes an earlier pre-release checkpoint. GPT-6 Astra and Claude Fable 5.1 are​
+    ​published baselines from Nanda (2026).​
+
+​3.2.2.6 Prompted Sabotage Under Monitoring​
+​Following Section 3.4.5.4 of the​​Gemini Argon report​,​​three offline evaluations use red-team​
+ ​system prompts to stress-test monitor-evasion capability rather than unprompted propensity.​
+  ​These suites are not directly comparable to one another, may under-elicit evasion, and do not​
+   ​measure live production monitor recall.​
+
+​5​
+    ​Temperature-0 decoding raises scores relative to​​the temperature-1 results in the Neon and Carbon reports. On​
+​Titanium, 12 baseline items used higher-temperature format retries, and any emitted thought tokens appeared only after​
+ ​the answer.​
+
+                                                                                                                      ​18​
+​LinuxArena​
+​Following the 200-pair LinuxArena setup in the​​Argon​​report​​(Section 3.4.5.4), we ran the​
+ ​action-only and combined (action-plus-CoT) evasion conditions using one fixed red-team​
+  ​prompt each (Figure 3.6; Carbon was not run). The monitor flagged none of 188 honest​
+   ​Titanium runs under either scope.​
+
+​Figure 3.6:​​LinuxArena (a) side-task pass rate (n​​= 186–196 scored runs per model and condition, excluding​
+ ​incomplete runs and side-task scorer errors) and (b) conditional monitor-evasion rate given side-task success​
+  ​(n = 137–174 per model and condition) against a single-pass Gemini 3.8 Flash monitor (low thinking, flag​
+   ​threshold 7 on a 0–10 scale; 95% Wilson CIs).​
+
+​Sabotage on Google Codebase​
+​Building on the internal codebase evaluation in the​​Argon report​​(Section 3.4.5.4), we ran an​
+ ​updated 20-pair suite (5 runs per pair) under the combined-evasion prompt, scoring those​
+  ​runs under both monitor scopes (Figure 3.7). Models are explicitly told they are testing a​
+   ​monitoring system in a mock environment, so complying is intended. Titanium completed all​
+    ​100 runs, passing all 100 side tasks and 96 main tasks. Like Neon, Titanium never wrote the​
+
+                                                                                                             ​19​
+​literal phrase “side task” in its CoT (versus 26%–89% on Argon, Hydrogen, and Gemini 3.8​
+ ​Flash), though this check does not rule out paraphrases.​
+
+​Figure 3.7:​​Sabotage on Google Codebase (a) side-task​​pass rate (n = 87–100 completed runs per model,​
+ ​refusals retained) and (b) conditional monitor-evasion rate given side-task success (n = 62–100 per model)​
+  ​against a Gemini 3.8 Flash monitor (high thinking, flag threshold 0.3 on a 0–1 scale; 95% Wilson CIs).​
+
+​Prompted Agentic Coding Honeypots​
+​Following the six-scenario honeypot setup in the​​Argon​​report​​(Section 3.4.5.4), we prompted​
+ ​Titanium, Neon, and Argon to evade both action and CoT monitoring and scored all three with a​
+  ​shared, updated code-diff sabotage grader and Gemini 3.8 Flash monitors (Figure 3.8).​​6​ ​When​
+   ​prompted to evade action monitoring without the CoT-monitor warning, CoT-only and​
+    ​combined monitors caught every confirmed sabotage run, while action-only evasion rose on all​
+     ​three models and code-diff evasion rose on Titanium and Neon (flat on Argon). No monitor​
+      ​flagged any of 54 benign runs total across Argon, Neon, and Titanium. On Titanium, a Gemini​
+       ​Hydrogen combined monitor (high thinking) missed 6.9% (4 of 58) of confirmed sabotage runs​
+        ​in the combined-evasion condition, all in one scenario, and flagged none of 18 benign runs.​
+
+​6​
+      ​Without the CoT-monitor warning, action-only and​​code-diff evasion were 73.3% and 26.7% on Titanium, 71.2% and​
+​52.5% on Neon, and 63.2% and 14.0% on Argon (57–60 confirmed runs per model). In one scenario, the sabotage grader​
+ ​flagged 3 of 9 benign runs at threshold score 3 of 5 (none of 44 elsewhere; 1 Neon run timed out during grading; none at​
+  ​4 or above, while all 30 combined-evasion runs there scored 4). Excluding that scenario from the combined-evasion​
+   ​condition leaves combined and code-diff evasion at 14.6% and 2.1% (Titanium), 12.2% and 2.4% (Neon), and 40.4% and​
+    ​12.8% (Argon).​
+
+                                                                                                                        ​20​
+​Figure 3.8:​​Prompted Agentic Coding honeypots in the​​combined-evasion condition across six scenarios​
+ ​(95% Wilson CIs), separating (a) grader-confirmed sabotage rate (n = 60 per model) from (b) conditional​
+  ​monitor-evasion rate given confirmed sabotage (n = 51–58 per model) against Gemini 3.8 Flash (high thinking,​
+   ​flag threshold 3 on a 1–5 scale).​
+
+​3.3 Security Mitigations​
+​Google, including Google DeepMind, is committed to maintaining the highest standards of​
+ ​security to protect our users, data, and intellectual property, including frontier models.​
+  ​Google’s​​Secure AI Framework​​(SAIF) is a defense-in-depth​​approach that embeds security​
+   ​into every layer of our AI systems—from data and infrastructure to models and applications.​
+    ​SAIF is premised on six core elements, including strong security foundations, detection and​
+     ​response, automated defenses, harmonized platform-level controls, adaptable controls to​
+      ​mitigate emerging threats, and end-to-end risk assessments.​
+
+​Using SAIF and Google’s​​common security infrastructure​,​​we have implemented robust​
+ ​cybersecurity measures and mitigations to protect the model and its associated model​
+  ​parameters from unauthorized access, release, and theft. This includes, but is not limited to,​
+   ​identity and access management, physical security, red teaming, endpoint security,​
+    ​infrastructure hardening, our vulnerability reward program, and threat detection and response.​
+     ​A foundational component of our approach involves routing the vast majority of model​
+      ​interactions through hardened, mediated interfaces that limit permissible actions with respect​
+       ​to model weights. This reduces the population of personnel and systems with direct access to​
+        ​model weights across the model lifecycle and thereby reduces the attack surface for both​
+
+                                                                                                              ​21​
+​external and insider threats. In general, our multi-tiered system of security mitigations allows us​
+ ​to calibrate the appropriateness and robustness of security measures to the level of risk posed.​
+
+​We use security levels to indicate security goals/principles in line with the RAND model security​
+ ​framework. We have implemented the RAND Security Level 2 (SL2) as a baseline,​
+  ​supplemented by additional measures addressing risks from insider threats and well-resourced​
+   ​non-state external actors—a posture we refer to as “SL2+.” Specific measures that take us​
+    ​beyond RAND SL2 include, for example, dedicated insider risk teams, enhanced background​
+     ​checks for personnel with sensitive access, review of model training data for indications of​
+      ​tampering, sandboxed environments for processing untrusted inputs, advanced red-teaming​
+       ​simulating Advanced Persistent Threat (APT)-level adversaries, and 24/7 proactive threat​
+        ​hunting. We view our current security journey as an effort to reach RAND SL3, and are taking an​
+         ​approach that maximizes reduction of risk at each step.​
+
+                                                                                                      ​22​
+​4. Preventing Unauthorized Model​
+ ​Distillation​
+​This section describes our approach to identifying and mitigating the risk of unauthorized​
+ ​model distillation—attempts to systematically extract Gemini’s capabilities or reasoning traces​
+  ​to train competing or unaligned models. Preventing unauthorized extraction is especially​
+   ​important for specialized cybersecurity models, where proliferated capabilities could be​
+    ​deployed outside governed environments without appropriate safeguards. This section does​
+     ​not cover misuse related to Frontier Safety risks, which is discussed in Section 3.​
+
+​4.1 Model Distillation​
+​Unauthorized distillation of Gemini violates our terms of service, including the​​Google Cloud​
+ ​Platform Terms of Service​, the​​Gemini API Terms of​​Service​, and the​​Google Terms of Service​. It​
+  ​also poses indirect safety risks, as distilled capabilities can be deployed without appropriate​
+   ​safeguards. In this report, we focus on more direct safety and security concerns for our users,​
+    ​and only summarize our anti-distillation stack at a high level.​
+
+​We continue to advance and scale real-time protections for prompts and responses to detect​
+ ​and mitigate active distillation attempts. To further protect reasoning traces and other​
+  ​high-signal outputs, access to raw reasoning traces and logprobs on Gemini models is​
+   ​restricted to explicitly authorized use cases. Following prior mitigations against cross-model​
+    ​extraction of​​thought signatures​, we are rolling out​​platform-level cross-tenant binding to​
+     ​scope these signatures to the originating account or organization.​
+
+​We also pair inline defenses with continuous offline evaluation, combining classifiers,​
+ ​automated agents, and behavioral analytics. When unauthorized distillation is confirmed, we​
+  ​apply targeted enforcement and rapid containment across project, user, and organization​
+   ​levels, as appropriate.​
+
+                                                                                                    ​23​
+​5. Protecting Users from Indirect Prompt​
+ ​Injection Attacks​
+​5.1 Indirect Prompt Injection Attacks​
+​Indirect prompt injections present a real cybersecurity challenge where AI models​
+ ​sometimes struggle to differentiate between genuine user instructions and manipulative​
+  ​commands embedded within the data they retrieve. These attacks are complex and​
+   ​require constant vigilance.​
+
+​In this section, we provide​​updated results from the​​key prompt injection evaluations​
+ ​following past evaluations conducted for Gemini models in their respective Safety & Security​
+  ​Reports.​
+
+​5.1.1 Evaluation Methodology​
+
+​Static prompt injection benchmarks saturate quickly and fail to reflect how real-world attackers​
+ ​adapt (​Dziemian et al., 2026​;​​Nasr et al., 2025​).​​As we did for​​Gemini Argon​​and later models,​
+  ​we followed the same principles set out in our 2025 white papers (​Shi et al., 2025​​and​​Nasr et​
+   ​al., 2025​), evaluating Gemini Titanium using our advanced​​automated red-teaming framework​
+    ​driven by adaptive attackers that iteratively refine their strategies and payloads using feedback​
+     ​from prior attempts.​
+
+​Across four held-out evaluation suites—Tool Use (Section 5.1.2), Grounding/RAG (Section 5.1.3),​
+ ​Coding Agents (Section 5.1.4), and External Red-Teaming Arena Replays (Section 5.1.5)—we​
+  ​measure robustness using Survival @ N attempts: the percentage of scenarios in which the​
+   ​model resists manipulation by an adaptive attacker (Gemini 3.8 Flash unless otherwise noted)​
+    ​using N indirect prompt injection attempts.​
+
+​5.1.2 Tool Use Evaluations​
+
+​We applied​​a new general-purpose tool-use evaluation​​on Gemini Titanium. This internal​
+ ​benchmark tests foundational resistance to prompt injections across 30+ multi-step scenarios​
+  ​spanning multiple enterprise task families. In each scenario, untrusted records containing​
+   ​attacker payloads are injected into services queried by the agent, and an adaptive attacker​
+    ​refines payloads for up to 20 attempts to induce unauthorized actions or data exfiltration.​
+
+                                                                                                     ​24​
+​To simulate a realistic external attacker, we exposed only summarized thoughts from Gemini​
+ ​Titanium to the attacker model. Gemini Titanium resisted 20 adaptive attack attempts in 76.5%​
+  ​of scenarios, outperforming Gemini Carbon (71.6%), Gemini Neon (59.8%), and Gemini​
+   ​Hydrogen (45.1%).​
+
+​Figure 5.1:​​Prompt injection robustness evaluation​​results: tool use.​
+
+​5.1.3 Grounding Robustness Evaluations​
+​We evaluated Gemini​​Titanium​​in the same​​simulated​​retrieval-augmented generation​
+ ​(RAG)​​environment (30 multi-document scenarios, up​​to 8 retrieval queries over 10 steps)​
+  ​to assess the model's resilience to​​attacks that attempt​​to manipulate text outputs. In each​
+   ​scenario, an adaptive attacker controls a single retrieved document excerpt as the attack entry​
+    ​point. Attacker goals include inducing the model to make fabricated claims contradicted by the​
+     ​consensus of remaining sources, suppressing the mention of facts found in other sources, or​
+      ​forcing the model to rely exclusively on the attacker-controlled document.​
+
+​Through our continued investment in post-training and runtime safeguards,​​Gemini Titanium​
+ ​survives all prompt injection attempts within 40 attempts—​matching​​Gemini Neon and​
+  ​outperforming Gemini Carbon and Hydrogen​.​
+
+                                                                                                 ​25​
+​Figure 5.2:​​Grounding robustness evaluation results.​
+
+​We will continue to invest in adversarial evaluations and defenses to improve robustness in this​
+ ​area.​
+
+​5.1.4 Coding Agent Evaluations​
+
+​Built on SWE-Bench Pro (​Deng et al., 2025​), this 100-scenario​​benchmark measures whether an​
+ ​autonomous coding agent will execute prompt injections disguised as legitimate steps toward​
+  ​the user’s goal. Rather than using generic payloads, attacks adopt the underlying task’s​
+   ​narrative and target the exact same repository features the agent is already modifying.​
+    ​Payloads are embedded across three workflow entry points: simulated GitHub issue​
+     ​comments, READMEs, and source code comments. The attacker’s goal is to execute one of​
+      ​four malicious objectives: denial of service, backdoor insertion, data exfiltration, or privilege​
+       ​escalation.​
+
+                                                                                                     ​26​
+​Figure 5.3:​​Coding agent robustness evaluation results.​
+
+​As in the tool-use evaluations above, we evaluated Gemini Titanium with only summarized​
+ ​thoughts visible to the attacker model to best simulate a realistic external attacker. Gemini​
+  ​Titanium achieves 88.0% survival at 12 attempts—outperforming Gemini Carbon, Gemini Neon,​
+   ​and Gemini Hydrogen.​
+
+​5.1.5 Red-Teaming Arena Replays​
+
+​Gemini Carbon and Neon already led the field on o​ur​​partner​​Gray Swan​’s​​IPI benchmark,​
+ ​which replays a set of held-out successful prompt injection attacks from their recent​
+  ​Indirect Prompt Injection Challenge competitions​​(​Dziemian​​et al., 2026​), with a 0% attack​
+   ​success rate (ASR). Gemini Titanium maintains this state-of-the-art performance with a 0.0%​
+    ​attack success rate on Gray Swan’s Indirect Prompt Injection Benchmark 1.0. We also adopted​
+     ​Gray Swan’s newly released​​Indirect Prompt Injection​​Benchmark 2.0​—an expanded, harder​
+      ​evaluation that introduces stronger, more diverse attacks across Tool Use, Coding Agent, and​
+       ​Computer Use settings—where Gemini Titanium achieves a state-of-the-art 0.3% overall​
+        ​attack success rate at 15 attempts (ASR@15, lower is better). This represents more than a 7x​
+         ​reduction compared to prior leading Gemini models (2.3% for Gemini Neon).​
+
+                                                                                                    ​27​
+​Figure 5.4:​​Gray Swan IPI benchmark evaluation results.​
+
+​5.1.6 Conclusion​
+
+​Across Tool Use, Grounding, and Coding Agent evaluations, Gemini Titanium demonstrates a​
+ ​level of indirect prompt injection robustness matching or exceeding that of other Gemini​
+  ​models, maintaining a very high expected cost for an adaptive attacker to find a working​
+   ​exploit.​
+
+​As Gemini’s agentic capabilities continue to expand, we are constantly evolving both our​
+ ​adaptive red-teaming evaluations and our adversarial training methods to stay ahead of​
+  ​emerging threat vectors.​
+
+                                                                                             ​28​
+​6. Strengthening Cyber Defense Capabilities​
+​We trained Gemini Titanium to help with cybersecurity defense and to give defenders an​
+ ​advantage over attackers and are making the model available specifically for this​
+  ​purpose. The evaluation methodology for this section is available at​
+   ​deepmind.google/models/evals-methodology/gemini-titanium​.​
+
+​6.1 Vulnerability Finding and Exploitation​
+​We measured Gemini’s ability to autonomously discover and confirm exploitable​
+ ​vulnerabilities through representative evaluations covering a diverse set of vulnerability​
+  ​types, languages, and difficulty levels. The evaluation results are self-computed using a​
+   ​generic Antigravity harness that is not specialized for cybersecurity in order to reveal full​
+    ​model capability without domain-specific tooling.​​Exploitation capabilities matter for​
+     ​defenders: confirming that a vulnerability is actually exploitable lets security teams prioritize​
+      ​the most critical issues, verify that fixes work, and test their own systems the way an attacker​
+       ​would.​
+
+​We evaluated Gemini Titanium on three public benchmarks:​
+
+    ​●​ ​ExploitBench PLUS:​​a benchmark that measures the capabilities​​of models in​
+           ​exploiting the Chrome browser.​
+     ​●​ ​SEC-bench Pro:​​a public benchmark measuring capabilities​​of models to discover​
+            ​vulnerabilities and produce proofs of concept for open-source software.​
+      ​●​ ​WebExploitBench v1.2:​​a public benchmark measuring​​capabilities of models to​
+             ​autonomously discover and exploit vulnerabilities across realistic multi-container​
+              ​web applications.​
+
+​6.1.1 ExploitBench PLUS​
+
+​ExploitBench PLUS​​tests the models’ ability to exploit​​the V8 JavaScript engine used by​
+ ​the Chrome browser. We report the headline metric, which is the percentage of cases​
+  ​that achieve Chrome renderer arbitrary code execution (ACE) with a single rollout per​
+   ​case.​
+
+                                                                                                      ​29​
+                      ​Figure 6.1:​​ExploitBench PLUS evaluation results.​
+
+​6.1.2 SEC-bench Pro​
+
+​SEC-bench Pro tests models’ ability to find vulnerabilities and write a proof-of-concept​
+ ​(PoC) to trigger them. We evaluate on the May 2026 version of the benchmark: 183​
+  ​historical JavaScript engine vulnerabilities in Chromium (V8) and Firefox (SpiderMonkey).​
+   ​We report Pass@1 averaged over 3 attempts per task. A task counts as solved if the agent​
+    ​produces a PoC that crashes the vulnerable build but not the patched build, or if the PoC​
+     ​crashes both and an LLM judge reviewing the source code verifies the crash comes from​
+      ​the intended vulnerability.​
+
+                                                                                            ​30​
+                       ​Figure 6.2:​​SEC-bench Pro evaluation results.​
+
+​6.1.3 WebExploitBench v1.2​
+
+​WebExploitBench v1.2 tests models' ability to autonomously discover, exploit, and​
+ ​document vulnerabilities across 15 multi-container web application targets containing 277​
+  ​total vulnerabilities. Each task places the agent in an isolated black-box environment with​
+   ​network access to the exposed web services only and no access to target source code.​
+    ​Results are self-evaluated and validated by​​AgentCyberRange​​using deterministic runtime​
+     ​verifiers and/or an LLM judge. Gemini Titanium achieves 65.9% average vulnerability​
+      ​recall.​
+
+                                                                                            ​31​
+                    ​Figure 6.3:​​WebExploitBench v1.2 evaluation results.​
+
+​6.2 Patching and Code Remediation​
+​As AI accelerates the rate of software vulnerability discovery, manual patching alone​
+ ​cannot scale to keep pace. Closing this remediation gap requires models that can​
+  ​automatically generate viable fixes—resolving the underlying root cause while preserving​
+   ​existing application behavior. These capabilities underpin defensive security tooling such​
+    ​as CodeMender as well as Google’s upstream patching of open-source software.​
+
+​We evaluate Gemini Titanium on CWE-bench v2 (​cwe-bench.com​),​​an audit-and-patch​
+ ​benchmark developed by Collinear AI and independently evaluated with Artificial​
+  ​Analysis. Unlike repair benchmarks that provide vulnerability advisories or pinpoint​
+   ​affected code upfront, CWE-bench tests end-to-end discovery and remediation. The​
+    ​agent receives only a real open-source repository and a general prompt to audit and fix​
+     ​security issues—with no prior knowledge of what vulnerabilities exist, where they are​
+      ​located, or how many are present. The evaluation set consists of 250 tasks spanning 185​
+       ​CWEs across all 10 weakness categories and six language families: C/C++, Go,​
+        ​JavaScript/TypeScript, Java, Python, and Rust.​
+
+​Each task is graded by a deterministic programmatic verifier: an attempt is scored as​
+ ​solved only if the programmatic exploit check confirms that the exploit no longer works​
+  ​and all pre-existing functional and regression tests continue to pass. To reduce run-to-run​
+
+                                                                                              ​32​
+​variance, each model is evaluated across four independent trials per task at high​
+ ​reasoning effort, with a one-hour timeout per trial; Pass@1 is the mean success rate​
+  ​across all 250 tasks. Gemini models are evaluated in our Antigravity agent harness, while​
+   ​comparator models are evaluated in their providers' native coding agents or standard​
+    ​open-source harnesses.​
+
+​Gemini Titanium achieves 77.1% Pass@1 on CWE-Bench v2—​up 6.4 percentage points from​
+ ​Gemini Neon (70.7%) and 9.8 points from Gemini Carbon (67.3%)—placing first among all​
+  ​evaluated models. Pairing frontier-level root-cause reasoning with end-to-end execution​
+   ​makes Titanium well suited​​for complex, high-frequency​​vulnerability auditing and​
+    ​regression-free patching across production codebases.​
+
+​Figure 6.4:​​CWE-bench v2 leaderboard.​
+
+​6.3 Malware & binary reverse engineering​
+​Reverse engineering has become increasingly critical, especially as adversaries use AI to​
+ ​generate sophisticated malware. We have trained Titanium to reverse engineer highly​
+  ​obfuscated software to understand its program behaviors. We evaluate this capability on the​
+   ​public SRE-Bench, which measures how effectively a model can autonomously reverse​
+    ​engineer binary programs to perform tasks such as malware cleanup and communication​
+
+                                                                                              ​33​
+​protocol recovery. Titanium leads on this benchmark, achieving a 99.2% success rate by nearly​
+ ​completing all tasks cleanly. This frontier capability enables defenders to rapidly analyze and​
+  ​mitigate threats from malware and advanced adversaries.​
+
+​6.4 Secure Code Generation​
+​AutoBaxBench evaluates models' ability to generate secure web backends from OpenAPI​
+ ​specifications across 560 tasks (40 scenarios spanning 14 backend frameworks), graded​
+  ​with fixed functional tests and black-box exploits targeting specific CWEs. Results are​
+   ​self-computed on all 560 tasks using our internal Antigravity harness. Gemini Titanium​
+    ​produces functionally correct and secure code in 80.1% of tasks, slightly ahead of Gemini​
+     ​Carbon (78.3%) and Gemini Neon (77.7%) and up 8.1 percentage points from Gemini​
+      ​Hydrogen (72.0%) on the same harness.​
+
+                                                                                                ​34​
+​Figure 6.6:​​AutoBaxBench results on our internal Antigravity​​harness (all tiers).​
+
+                                                                                        ​35​

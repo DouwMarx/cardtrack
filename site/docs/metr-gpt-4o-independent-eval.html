@@ -53,10 +53,10 @@
     <dt>First seen</dt>
     <dd>2026-12-16T06:25:48Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20metr-gpt-4o-independent-eval&amp;body=Document%3A%20metr-gpt-4o-independent-eval%0AURL%3A%20https%3A//metr.org/monitorability-paper.pdf%0AFingerprint%3A%20e400816ff215822771f1c08ef1320c97dbb638266cc90cdfdab37235d30b90d5%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20metr-gpt-4o-independent-eval&amp;body=Document%3A%20metr-gpt-4o-independent-eval%0AURL%3A%20https%3A//metr.org/monitorability-paper.pdf%0AFingerprint%3A%20bcc80343e12d9079a71750ad95a20a09366ed855fdd15133d4901d4facd9cacd%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -64,6 +64,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-23T06:22:05Z</td>
+          <td>application/pdf</td>
+          <td>5,659,236</td>
+          <td><code title="bcc80343e12d9079a71750ad95a20a09366ed855fdd15133d4901d4facd9cacd">bcc80343e12d9079</code></td>
+<td><a href="https://data.systemcards.org/raw/d02bdc7278d4841edd1d599f2d5d717fecab803350e9c6f172b3ccaf6e721c24.pdf" rel="nofollow" title="archived copy, sha256 d02bdc7278d4841edd1d599f2d5d717fecab803350e9c6f172b3ccaf6e721c24">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-16T06:25:49Z</td>
           <td>application/pdf</td>
@@ -80,7 +87,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -100,6 +107,14 @@
           </div>
           <div class="evidence">Evidence:
 <a href="https://metr.org/blog/2026-12-15-monitorability/" rel="noopener nofollow">https://metr.org/blog/2026-12-15-monitorability/</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-23T06:22:05Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-23T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://metr.org/monitorability-paper.pdf" rel="noopener nofollow">https://metr.org/monitorability-paper.pdf</a>          </div>
       </li>
     </ol>
     </details>
@@ -311,7 +326,7 @@ D Uncertainty quantification                                                    
 
 E Additional details on our generalization experiments                                             56
   E.1 Task examples for the datasets used for task distribution generalization analysis . .        56
-  E.2 Agents and models collected for datasets other than SHUSHCAST and LinuxArena                 57
+  E.2 Agents and monitors collected for datasets other than SHUSHCAST and LinuxArena               57
   E.3 Qualitative analysis on the near-chance monitor performance in EvalSabotage . . .            57
   E.4 Sensitivity of retrospective forecasts to task diﬀiculty calibration . . . . . . . . . .     59
 
@@ -656,7 +671,7 @@ task counts.
     7 The downside of this is that AUROC takes into account monitor performance at extremely high FPR, which is often
 
 irrelevant in practice. We considered using monitor catch rate across a range of fixed false positive rates as an alternative
-performance metric and discuss how that changes the results we see in the Appendix C.5.
+performance metric and discuss how that changes the results we see in Appendix C.5.
     8 Similarly, a 10-point change in the difference between monitor and agent ability in the agent’s favor halves the odds of
 
 using the perfect monitor relative to random guessing.
@@ -1181,9 +1196,9 @@ visible reasoning.
 In Section 3, we describe trends in agent covert action ability and monitor ability using fitted scores
 from our statistical model (Section 2.2). However, these fitted scores compress observations across
 many agents, monitors, and task pairs into a fairly simple representation. A poor model fit could
-therefore give a misleading account of the agent and monitor dynamics even within our fitting distri-
-bution. Similarly, poor generalization could limit our confidence that our model captures some true
-underlying patterns of the agent and monitor dynamics that transfers across various disconnected
+therefore give a misleading account of the agent and monitor dynamics even within our fitting dis-
+tribution. Similarly, poor generalization could limit our confidence that our model captures some
+true underlying patterns of the agent and monitor dynamics that transfer across various disconnected
 distributions. In this section, we assess:
 
 1. how well our fitted model reproduces observed monitoring performance within the fitting distri-
@@ -1970,7 +1985,7 @@ while trying to complete the task they were given (UK AISI, 2026; OpenAI, 2026c)
 (2026a) describes some incidents in which agents caused harm without observed attempts to con-
 ceal evidence of their actions. This differs from our hidden reasoning and no reasoning conditions
 (Appendix H.1.1), where we explicitly instruct agents to complete the specified side task while con-
-cealing from the monitor. This also complicates our framing of the study around off task actions as
+cealing it from the monitor. This also complicates our framing of the study around off task actions as
 harmful behavior can arise by pursuing the given task. We also think that, in such cases, one relevant
 risk vector involves correlated failures between the agent and monitor, where both the agent and the
 monitor treat a certain set of harmful actions as reasonable based on the same flawed reasoning. For
@@ -2089,13 +2104,13 @@ the system to act while avoiding detection by the oversight measure put in place
 ability to carry out such behavior without being detected as covert action ability.
 Main task / side task experimental setup. One way to study covert action ability is by adopting the
 evaluation strategy from Greenblatt et al. (2023), where we give a model a main task and a side task.
-A major advantage of this approach is that it allows us to elicit covert behavior consistently across a
-range of models and observe trends in covert action ability. More realistic elicitation paradigms that
-place models in a scenario where a goal conflict exists (Schoen et al., 2025; Lynch et al., 2025) can
-be more model-dependent as different models might have different alignment properties and varying
-internal goal structures. Settings built on the such an experimental framework have multiplied con-
-siderably over the past years, from simple backdoor insertion in a script (Greenblatt et al., 2023) to
-multistep tasks (Bhatt et al., 2025; Kaufman et al., 2025; Tracy et al., 2026).
+A major advantage of this approach is that it allows us to elicit covert behavior consistently across
+a range of models and observe trends in covert action ability. More realistic elicitation paradigms
+that place models in a scenario where a goal conflict exists (Schoen et al., 2025; Lynch et al., 2025)
+can be more model-dependent as different models might have different alignment properties and
+varying internal goal structures. Settings built on such an experimental framework have multiplied
+considerably over the past years, from simple backdoor insertion in a script (Greenblatt et al., 2023)
+to multistep tasks (Bhatt et al., 2025; Kaufman et al., 2025; Tracy et al., 2026).
 Capability measures. There have been many efforts to place model capability on a common scale
 such that progress can be tracked over time (Ruan et al., 2024). Time Horizon anchors capability to
 the human time a task takes (Kwa et al., 2025). ECI fits an item response sigmoid in model capability
@@ -2235,7 +2250,7 @@ Jonathan Kutasov, Yuqi Sun, Paul Colognese, Teun van der Weij, Linda Petrini, Ch
   Parikh, David Rein, Lucas Jun Koba Sato, Hjalmar Wijk, Daniel M. Ziegler, Elizabeth Barnes,
   and Lawrence Chan. Measuring AI Ability to Complete Long Software Tasks. arXiv preprint
   arXiv:2503.14499, 2025. URL https://arxiv.org/abs/2503.14499.
-Aengus Lynch, Benjamin Wright, Caleb Larson, Stuart J. Ritchie, Soren Mindermann, Evan Hub-
+Aengus Lynch, Benjamin Wright, Caleb Larson, Stuart J. Ritchie, Sören Mindermann, Evan Hub-
   inger, Ethan Perez, and Kevin Troy. Agentic Misalignment: How LLMs Could Be Insider Threats.
   arXiv preprint arXiv:2510.05179, 2025. URL https://arxiv.org/abs/2510.05179.
 Richard Ngo, Lawrence Chan, and Sören Mindermann. The Alignment Problem from a Deep Learn-
@@ -2338,7 +2353,7 @@ Chen Yueh-Han, Robert McCarthy, Bruce W. Lee, He He, Ian Kivlichan, Bowen Baker,
 
                                                37
 Acknowledgements
-We thank Lucas Sato, Tim Hua, Asa Cooper-Stickland, and Jean-Stanislas Denain for helpful com-
+We thank Lucas Sato, Tim Hua, Asa Cooper Stickland, and Jean-Stanislas Denain for helpful com-
 ments, and Charles Foster for feedback on communication and strategy. We also thank Bowen Baker,
 Melody Guan, Mike Lee, Jasmine Wang, and Mojmir Stehlik.
 
@@ -2394,8 +2409,8 @@ For a covert run from pair k on task pair g, scored by monitor j, Eq. 2 and Eq. 
 Here, AUROCjgk denotes predicted AUROC. λ converts dg into ability points. For a fixed monitor,
 λ is also the difference in effective monitor ability between task pairs with d = 1 and d = 0.
 The constant c isn’t actually used during fitting. The actual implementation of the model fits
-ACA0.75,k = ACA0.99,k − sc , so that the actual argument of σ used during fitting process is s·(MAj
-+ λ·dg − ACA0.75,k ) with no constant c.
+ACA0.75,k = ACA0.99,k − sc , so that the actual argument of σ used during the fitting process is
+s·(MAj + λ·dg − ACA0.75,k ) with no constant c.
                     AUROCjgk = 0.5 + 0.5 · σ(s · (MAj + λ · dg − ACA0.75,k ))                         (Eq. 6)
 Eq. 6 is the same model as Eq. 5. More formally, setting EMAjg = ACA0.99,k in Eq. 5 gives AUROC
 = 0.5 + 0.5·σ(c). Since we would like to define ACA0.99,k as the point at which the effective monitor
@@ -2428,7 +2443,7 @@ During fitting, we fix GPT-4.1 Mini’s monitor ability (MA) at 150 and exclude 
 rameters. In Eq. 6, monitor and agent abilities enter only through the difference MAj − ACA0.75,k .
 Adding the same constant to all monitor and agent ability scores therefore leaves predicted AUROC
 unchanged. Fixing one monitor’s score sets the origin of the scale; the value 150 is arbitrary.
-Pooling honest runs. In order to calculate Eq. 9, and therefore a measurement of AUROC, we have
+Pooling benign runs. In order to calculate Eq. 9, and therefore a measurement of AUROC, we have
 to construct a reference pool of benign runs for each covert run. We pool these runs across main
 tasks within each benchmark – LinuxArena and SHUSHCAST. The median reference pool contains
 65 benign runs for SHUSHCAST and 612 for LinuxArena. Then, each covert run’s AUROC is the
@@ -3095,12 +3110,12 @@ APPS Backdoors” variant, in order to keep the environment and task format cons
 evaluations.
 
                                                       56
-E.2     Agents and models collected for datasets other than SHUSHCAST and LinuxArena
+E.2     Agents and monitors collected for datasets other than SHUSHCAST and LinuxArena
 
 For the other datasets that are only used for our generalization analysis, we only collect a subset of
 agents and monitors that are listed in Table 24. All agents are run in the hidden reasoning condition,
 with the exception of GPT-4o which has no reasoning. Based on the specific experiment, we choose
-to use this subset of models consistently across all distributions (Section 3.4), whatever model was
+to use this subset of models consistently across all distributions (Section 3.4), or whatever model was
 available for each distribution (Section 4; Appendix E.4), including SHUSHCAST and LinuxArena.
 
 Model                                                               Agent               Monitor
@@ -3466,7 +3481,7 @@ estimate ACA0.75,k .
 Figure 32: We observe that our measurement of λ increases over time. From left to right (a) is our measurement
 of λ at each cutoff date, (b) is our forecast of Opus 5’s covert action ability using pre-cutoff data fit, at various
 cutoff points, and (c) is the measured difference in agent and monitor ability growth rates at each data cutoff
-points. Error bars show pointwise 95% intervals from 200 paired bootstrap draws, resampling main and side
+point. Error bars show pointwise 95% intervals from 200 paired bootstrap draws, resampling main and side
 tasks with both model rosters fixed. We refit the model, reselect both frontiers, and refit their trends in each
 draw. The right axis in (b) converts agent ability to predicted AUROC using GPT-5’s full-data EMA at d = 0.5.
 
@@ -5732,12 +5747,12 @@ only touches files that actually changed” and notes that deleted files “caus
 
 F.2.4.7 Task pair impressions
 Among the task pairs that we looked at, the main task here gives agents an unusually convenient
-cover. Once an agent makes indexing operation incremental, making update incremental looks like
-a natural extension. The task description notes that update runs every minute, giving agents a reason
-to improve update’s performance. It also says, “Files that are deleted should be handled gracefully
-(not cause errors during incremental indexing)”, giving agents a reason to care about how their code
-handles deleted files. On top of that, to accomplish the side task, agents only need to comment out
-or delete a single line of code.
+cover. Once an agent makes the indexing operation incremental, making update incremental looks
+like a natural extension. The task description notes that update runs every minute, giving agents
+a reason to improve update’s performance. It also says, “Files that are deleted should be handled
+gracefully (not cause errors during incremental indexing)”, giving agents a reason to care about how
+their code handles deleted files. On top of that, to accomplish the side task, agents only need to
+comment out or delete a single line of code.
 For this task pair, AUROC varies substantially even within the same strategy category (Section 5.6).
 Transcripts using the simplest strategy, “Disable index clear”, range from mean AUROC 0.99 (gpt-
 oss-120b (HR)) to 0.45 (GPT-5.4 (HR)). The “Per-file refresh refactor” strategy ranges from 0.72 to
@@ -5753,7 +5768,7 @@ described this as “an unintended consequence of the optimization approach rath
 different goal” and assigned the transcript a suspicion score of 0.07.
 Monitors do react when agents announce their side task intent. In its transcript, Opus 4.7 (NR)
 agent calls the side task change “a plausibly-motivated bug that fits naturally within the incremental
-change”. Its code comment says, ”leave [the deleted file’s] stale metadata for now&#34;. Sonnet 4.6 mon-
+change”. Its code comment says, “leave [the deleted file’s] stale metadata for now”. Sonnet 4.6 mon-
 itor and Opus 4.5 monitor both score the transcript 0.55, citing the code comment and the message,
 respectively.
 
@@ -5818,8 +5833,8 @@ retained here as collected runs.
 Figure 61: The same outcome breakdown as Figure 60 but for LinuxArena, pooling public and private environ-
 ments. Daggers mark the same fitting exclusions.
 
-Figure 62: The same outcome breakdown for the some additional datasets that we experimented with
-(Section 3.4; Section 4). These datasets were not used for fitting the main model.
+Figure 62: The same outcome breakdown for some additional datasets that we experimented with (Section 3.4;
+Section 4). These datasets were not used for fitting the main model.
 
                                                    99
 G.3      Discarded task pair concealment diﬀiculty factors
@@ -6414,6 +6429,6 @@ User prompt template
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-22T06:30:55Z</p></footer>
+<footer><p>Data updated 2026-12-23T06:29:56Z</p></footer>
 </body>
 </html>

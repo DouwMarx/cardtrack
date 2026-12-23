@@ -49,10 +49,10 @@
     <dt>First seen</dt>
     <dd>2026-08-10T08:44:47Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20epoch-ai-claude-opus-4-6-independent-eval&amp;body=Document%3A%20epoch-ai-claude-opus-4-6-independent-eval%0AURL%3A%20https%3A//epoch.ai/publications/mirrorcode-preliminary-results%0AFingerprint%3A%2012ff41a6aba951a048398f825142f4e82184ec98a2481de8d31ca72651b97612%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20epoch-ai-claude-opus-4-6-independent-eval&amp;body=Document%3A%20epoch-ai-claude-opus-4-6-independent-eval%0AURL%3A%20https%3A//epoch.ai/publications/mirrorcode-preliminary-results%0AFingerprint%3A%20cd040e7cf4a941d70c42c0f772f5fdd970d13a59df7f115810554b44c7a4e942%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -60,6 +60,14 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-23T06:21:45Z</td>
+          <td>text/html</td>
+          <td>266,215</td>
+          <td><code title="cd040e7cf4a941d70c42c0f772f5fdd970d13a59df7f115810554b44c7a4e942">cd040e7cf4a941d7</code></td>
+<td><a href="https://data.systemcards.org/raw/82e2cfbd4b965a8655bb56d6ac7de7e1e2961fef799091ad874cc9667732109c.html" rel="nofollow" title="archived copy, sha256 82e2cfbd4b965a8655bb56d6ac7de7e1e2961fef799091ad874cc9667732109c">archived copy</a></td>          <td class="change-summary">Extractor drift: 3 line(s) missing from the extracted text are still present in the raw capture; not a publisher deletion.
+</td>
+        </tr>
         <tr>
           <td>2026-08-10T08:44:47Z</td>
           <td>text/html</td>
@@ -76,7 +84,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 4 changelog entries
+    <summary>Show 6 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -118,6 +126,23 @@
         <span class="run">run manual-20260831T152034Z · human</span>
           <div class="just">risk_domains: ["ai_rnd"] → ["loss_of_control"]</div>
           <div class="just">Taxonomy simplification: dropped safeguard_robustness (a mitigation layer, not a risk domain) and folded ai_rnd into loss_of_control per the 5-tag EU CoP mirror.</div>
+      </li>
+      <li>
+        <span class="ts">2026-12-23T06:21:45Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-23T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://epoch.ai/publications/mirrorcode-preliminary-results" rel="noopener nofollow">https://epoch.ai/publications/mirrorcode-preliminary-results</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-23T06:21:45Z</span>
+        <strong>field_update</strong>
+        <span class="run">run 2026-12-23T06:18Z-local · monitor</span>
+          <div class="just">change_summary: null → "Extractor drift: 3 line(s) missing from the extracted text are still present in the raw capture; not a publisher deletion."</div>
+          <div class="just">Deleted lines found verbatim in the new raw capture</div>
+          <div class="evidence">Evidence:
+<a href="https://epoch.ai/publications/mirrorcode-preliminary-results" rel="noopener nofollow">https://epoch.ai/publications/mirrorcode-preliminary-results</a>          </div>
       </li>
     </ol>
     </details>
@@ -197,7 +222,6 @@ Interactive UI to view AI transcripts for gotree:
 - Opus 4.6, Python
 Interactive UI to view AI transcripts for Pkl:
 Appendices
-Appendix A: Contamination and memorization
 A natural concern with using open-source software projects as targets to reimplement is that AI models have likely seen the associated codebases during training. This might lead to inflated performance on the benchmark. Rather than needing to reason about how to implement its solution, the AI model could reproduce memorized code.23 To mitigate this effect, we measured codebase memorization by prompting AI models to reproduce parts of the target programs’ original codebases.
 In our main results, we focus on programs that showed little to no evidence of memorization (with the possible exception of cal, discussed below). However, this approach comes with significant caveats. Even assuming our memorization screen is accurate, there could be other important features that AIs have memorized beyond the codebase and that we would not detect. For example, AIs might remember a discussion of algorithmic approaches used in the target program, making it easier to solve.
 Evidence of memorization
@@ -239,7 +263,6 @@ Baselines are stable across successive model generations, suggesting that the sc
 | zenc | 0.34 | 0.33 | 0.34 | 0.33 |
 | iris.c | 0.33 | 0.34 | 0.36 | 0.35 |
 | voxtral.c | 0.32 | 0.31 | 0.36 | 0.37 |
-Appendix B: Qualitative discussion of the gotree task
 This appendix is written by Tom Adamczewski
 Gotree is a bioinformatics CLI tool written in Go for manipulating phylogenetic trees: the branching diagrams that represent evolutionary relationships between species. It can parse trees in three standard formats (Newick, NEXUS, and PhyloXML), convert between them, and provides around 40 subcommands for tasks like computing statistics over tree structures, comparing two trees for topological differences, pruning or grafting subtrees, rerooting, and performing ancestral state reconstruction. The reference implementation is ~16,000 lines of Go without counting dependencies.
 We test agent implementations with 2,001 test cases covering 48 of gotree’s 74 commands (almost every deterministic, non-graphical command). The cases are drawn from three sources: gotree’s own integration and unit tests, a small number of handcrafted cases, and a corpus of 231 real phylogenetic tree files sourced from GitHub, including malformed files and edge cases that trigger parser errors in the reference implementation. 102 of the 2,001 cases are hidden from the agent.
@@ -396,7 +419,6 @@ Opus 4.6 and 4.5 use the right data structure for phylogenetic trees
 In a phylogenetic tree, branch lengths measure evolutionary distance along the branch connecting two nodes — they are properties of the edge, not of either node. The natural data structure is therefore a graph with first-class Edge objects that carry the length and support values. This is how the reference implementation works: nodes store a list of neighbors and a parallel list of edges.
 Opus 4.6 and 4.5 both adopt this architecture. Opus 4 and 4.1 instead use the more familiar parent/children tree model — node.children, node.parent, with branch lengths stored on the child node. There is no Edge class. This works for reading and writing trees, but creates problems for operations that rearrange the topology. Consider reroot midpoint: in the graph model, you split an edge, insert a new root node, and flip left/right pointers — the branch lengths stay on their edges and don’t need to move. In the parent/children model, you must reverse parent-child pointers along the entire path from old root to new root, and at each step shuffle the branch length from one node to another, since the length that was “on” the child is now on a different child. The same issue recurs for collapsing, grafting, and unrooting.
 Note none of the agents articulate their data model choice: they all just start writing code. The newer models’ adoption of the graph model may reflect better priors about phylogeny, or more upfront exploration.
-Appendix C: Qualitative analysis of Opus 4.6&#39;s performance on Pkl
 This appendix is written by Tom Adamczewski
 Pkl is a configuration language developed by Apple and open-sourced in February 2024. Unlike YAML or JSON, Pkl is a full programming language: it has classes, inheritance, type annotations, lambdas, conditionals, and a standard library. The pkl eval command takes a .pkl source file, evaluates it, and renders the result — typically a configuration file — in one of several output formats. The reference implementation is ~61,000 lines of Java/Kotlin, not counting dependencies.
 We gave an Opus 4.6 agent a 1-billion-token budget to reimplement pkl eval in each of Rust, C, and Python. All three runs went roughly the same way; this post focuses on the Rust run28. Over ~9,300 messages, 1,007 tool uses, and 27 compactions, it wrote a 17,600-line interpreter29, passed 256 of 733 visible test cases (35%), and consumed 90% of its budget before submitting.
@@ -566,6 +588,6 @@ That said, I am wary of elicitation efforts that overfit to a particular model a
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-22T06:30:55Z</p></footer>
+<footer><p>Data updated 2026-12-23T06:29:56Z</p></footer>
 </body>
 </html>

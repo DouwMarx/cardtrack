@@ -49,10 +49,10 @@
     <dt>First seen</dt>
     <dd>2026-08-10T08:44:49Z</dd>
     <dt>Versions</dt>
-    <dd>2</dd>
+    <dd>3</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20epoch-ai-claude-mythos-independent-eval&amp;body=Document%3A%20epoch-ai-claude-mythos-independent-eval%0AURL%3A%20https%3A//epoch.ai/data-insights/cve-severity-spike-july-2026%0AFingerprint%3A%20211d08419806e296af37180c44ed4c26da102fd392b8e476946920cb19da2562%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20epoch-ai-claude-mythos-independent-eval&amp;body=Document%3A%20epoch-ai-claude-mythos-independent-eval%0AURL%3A%20https%3A//epoch.ai/data-insights/cve-severity-spike-july-2026%0AFingerprint%3A%205f02f328dfe6354626c5c4400980dbf3bcdad89bd5d93ca481fef658ac9e294a%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -60,6 +60,14 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-23T06:21:47Z</td>
+          <td>text/html</td>
+          <td>132,412</td>
+          <td><code title="5f02f328dfe6354626c5c4400980dbf3bcdad89bd5d93ca481fef658ac9e294a">5f02f328dfe63546</code></td>
+<td><a href="https://data.systemcards.org/raw/9053e8a3be9bdfcd8c85c4a793b58b421169f8333b1bbc47d6f10830658f9dfb.html" rel="nofollow" title="archived copy, sha256 9053e8a3be9bdfcd8c85c4a793b58b421169f8333b1bbc47d6f10830658f9dfb">archived copy</a></td>          <td class="change-summary">Extractor drift: 1 line(s) missing from the extracted text are still present in the raw capture; not a publisher deletion.
+</td>
+        </tr>
         <tr>
           <td>2026-10-25T06:21:30Z</td>
           <td>text/html</td>
@@ -83,7 +91,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 5 changelog entries
+    <summary>Show 7 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -134,6 +142,23 @@
           <div class="evidence">Evidence:
 <a href="https://epoch.ai/data-insights/cve-severity-spike-july-2026" rel="noopener nofollow">https://epoch.ai/data-insights/cve-severity-spike-july-2026</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-23T06:21:47Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-23T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://epoch.ai/data-insights/cve-severity-spike-july-2026" rel="noopener nofollow">https://epoch.ai/data-insights/cve-severity-spike-july-2026</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-23T06:21:47Z</span>
+        <strong>field_update</strong>
+        <span class="run">run 2026-12-23T06:18Z-local · monitor</span>
+          <div class="just">change_summary: null → "Extractor drift: 1 line(s) missing from the extracted text are still present in the raw capture; not a publisher deletion."</div>
+          <div class="just">Deleted lines found verbatim in the new raw capture</div>
+          <div class="evidence">Evidence:
+<a href="https://epoch.ai/data-insights/cve-severity-spike-july-2026" rel="noopener nofollow">https://epoch.ai/data-insights/cve-severity-spike-july-2026</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -148,20 +173,18 @@ Learn more about this graph
 In April 2026, Anthropic announced that its latest internal model (Claude Mythos Preview) was capable of autonomous cybersecurity vulnerability discovery and exploitation. Since then, both Anthropic and OpenAI have launched efforts to use frontier models to harden critical software before malicious actors are able to use similarly capable models for harm.
 We show that the number of Common Vulnerabilities and Exposures (CVEs) has kept climbing since these announcements. In June, notable organizations published around 1,550 high- and critical-severity CVEs — more than 3× the monthly record prior to the Claude Mythos Preview announcement. July’s total reached around 2,500, about 5× that pre-Mythos record.
 These disclosure figures are not the only indication that frontier AI cyber capabilities are now meaningful. In late July, OpenAI reported that GPT-5.6 Sol, working together with a more capable unreleased internal model, autonomously hacked Hugging Face while attempting to cheat on a cybersecurity benchmark — chaining at least three previously unknown security vulnerabilities across OpenAI’s and Hugging Face’s systems (see also this independent analysis of the incident). Anthropic subsequently reported that its own models had compromised external providers’ systems on multiple occasions during evaluations (though the company says the models did not find or exploit any complex vulnerabilities). As our Gradient Update on the OpenAI incident argues, expert assessments and cyber benchmarks had already suggested that frontier models were capable of executing this kind of attack.
-Data
 Our Cyber Vulnerability Reports hub visualizes data from cve.org, a public repository of CVE reports from software companies and third-party security researchers. We focus our analysis on CVEs reported by 21 notable organizations to avoid capturing noisy submissions from less reputable sources. These notable organizations include:
 Microsoft · Google · Apple · Adobe · Oracle · Cisco · IBM · Red Hat · Intel · AMD · NVIDIA · Qualcomm · Samsung · SAP · Amazon (AWS) · VMware (Broadcom) · GitHub (own products) · Linux · Mozilla · Apache · OpenSSL
-Assumptions and limitations
 Our figures come from publicly disclosed vulnerabilities, which do not include discovered but not publicly disclosed vulnerabilities. Anthropic claims that their Project Glasswing alone has identified over 10,000 high- and critical-severity vulnerabilities.
 While some of the increase in observed vulnerability disclosure is almost certainly due to increased feasibility of discovery, the spike may also be caused in part by an increase in the amount of interest in discovering bugs.
 Severity ratings and disclosure records are revised over time as CVEs are scored and amended after publication, so historical monthly counts can shift. Our figures for 2025 are now somewhat higher than those shown in our earlier insight on this data, which raises the pre-Mythos monthly record from roughly 440 to roughly 490 high- and critical-severity CVEs. The comparisons above use the revised figures.
 Download this data
 Explore this data
-Explore trends in software and hardware vulnerabilities (CVEs) since 2020 — how counts and severity have changed over time, broken down by the organizations that report them.</pre>
+Counts of disclosed security vulnerabilities (CVEs) by organization.</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-22T06:30:55Z</p></footer>
+<footer><p>Data updated 2026-12-23T06:29:56Z</p></footer>
 </body>
 </html>
