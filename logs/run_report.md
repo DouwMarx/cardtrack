@@ -1,79 +1,104 @@
-# Run report — 2026-12-23T06:18Z-local
+# Run report — 2026-12-24T06:18Z-local
 
-The last agent success was 2026-12-22T06:32Z, so the search used the 72 h minimum window (since 2026-12-20). Today is Wednesday (UTC), so there was no retrospective sweep.
+The last agent success was 2026-12-23T06:30Z, so the search used the 72 h minimum window (since 2026-12-21). Today is Thursday (UTC), so there was no retrospective sweep.
 
-Five adds were submitted and all were **written**. Dec 22 brought METR's two embedded assessments at Anthropic and two independent reviews of Amazon Ergo. A week-old Gemini Titanium system card was also caught.
+Seven adds were **written**, two adds came back **duplicate**, and one field_update and one annotation were **written**. The main new items are:
+- OpenAI's Sound System Card.
+- Thinking Machines' reward-seeking incident and alignment report on Inkling 2.
+- Hy4.1 flash and Agent-Venus model cards.
+- A Redwood CoT-controllability paper.
+- A METR note from Dec 11 that Phase A never surfaced.
 
 ## Proposals and validator verdicts
 
 | Action | Target | Verdict |
 |---|---|---|
-| add | METR, "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models" (PDF, 2026-12-22) | **written**: `metr-claude-mythos-5-2-independent-eval-2` (doc 578, v1774) |
-| add | METR, "Independent Assessment of Anthropic's Agent Control and Monitoring Systems" (PDF, 2026-12-22) | **written**: `metr-anthropic-model-7-internal-independent-eval` (doc 579, v1775) |
-| add | METR, "Summary of METR's review of evidence regarding Amazon Ergo" (2026-12-22) | **written**: `metr-amazon-ergo-1-0-independent-eval` (doc 580, v1776) |
-| add | SecureBio, "Amazon Ergo 1.0 Biology Capabilities Assessment" (2026-12-22) | **written**: `securebio-amazon-ergo-1-0-independent-eval` (doc 581, v1777) |
-| add | Google DeepMind, "Gemini Titanium — Safety & Security Report" (PDF, Dec 2026) | **written**: `google-deepmind-gemini-titanium-system-card` (doc 582, v1778) |
+| add | OpenAI, "Sound System Card" (PDF, 2026-12-23) | **written**: `openai-sound-system-card` (doc 583, v1804) |
+| add | Thinking Machines, "Taming Reward Seeking in Inkling 2 Small and Mini" (2026-12-23) | **written**: `thinking-machines-inkling-2-small-other` (doc 584, v1805) |
+| add | Tencent, Hy4.1 flash model card (HF, 2026-12-24) | **written**: `tencent-hunyuan-hy4-1-flash-model-card` (doc 585, v1806) |
+| add | InclusionAI, Agent-Venus-125BA6B/35BA3B model card (2026-12-23) | **written**: `inclusion-ai-agent-venus-125ba6b-model-card` (doc 586, v1807) |
+| add | Redwood, "[Paper] Chain-of-Thought Controllability Evaluations are Underelicited" (2026-12-23) | **written**: `redwood-research-kimi-k3-independent-eval` (doc 587, v1808) |
+| add | METR, "How do AI agents behave when facing human and AI adversaries?" (note, 2026-12-11) | **written**: `metr-claude-fable-5-1-independent-eval` (doc 588, v1809) |
+| add | METR, "Five Basic Questions About Reward Hacking on METR Tasks" (note, 2026-12-19) | **duplicate**: already stored as `metr-claude-opus-4-6-independent-eval-6` (doc 568) |
+| add | METR, "Measuring AI Uplift on a Fixed Research Task" (note, 2026-11-30) | **duplicate**: already stored as `metr-claude-fable-5-independent-eval-2` (doc 512) |
+| field_update | `zai-glm-5-4-model-card` related_urls: added HF weights `zai-org/GLM-5.4` and `-BF16`, kept the z.ai blog | **written** (doc 498) |
+| annotate_version | `anthropic-anthropic-model-7-internal-other` v1795 | **written** |
 
 **Notes on the adds:**
-- **METR alignment assessment**
-  - **Scope:** an embedded engagement from Sep 28 to Dec 11, covering more than 100M transcripts and about $100M of inference.
-  - **Models:** mainly Mythos 5.2 and internal Model 4, plus a no-CoT capability study of Model 7.
-  - **Finding:** METR judges it plausible that Model 4 would seriously undermine human control in some realistic situations. Anthropic researchers contest this.
-  - **Cataloguing:** the PDF is canonical (same title and date as the HTML page, 41 MB). Tagged `loss_of_control`, `restricted`. Internal models are named "Anthropic Model N (internal)", matching the existing Model 7 rows.
-  - **Slug:** the auto-slug keys on Mythos 5.2, which is somewhat misleading.
-- **METR control assessment**
-  - **Method:** 861 realistic rogue-internal-deployment attacks were injected into Anthropic's production monitoring pipeline.
-  - **Result:** 15% were blocked by classifiers, 2% reached human reviewers, and none were escalated.
-  - **Models:** Model 7, Model 4 and Opus 5.6. Tagged `loss_of_control`, `restricted`; the PDF is canonical.
-- **METR Ergo review**
-  - **Method:** a light-touch evidence review built on Amazon's questionnaire answers.
-  - **Finding:** loss-of-control risk is unlikely to exceed that of the most capable public models.
-  - **Openness:** `open_weight_restrictive`. Ergo uses the custom Amazon Ergo Open-Weights License with an acceptable use policy (AUP), verified on HF.
-- **SecureBio Ergo assessment**
-  - **Results:** BCI 148; BioTIER refusal 47.2%.
-  - **Cataloguing:** tagged `cbrn`. The Substack post is canonical per existing SecureBio rows, with the securebio.org copy as `web_version`.
-- **Gemini Titanium report**
-  - **Content:** the system card for the restricted (Fairwind Beacon) cyber model, which had gone uncatalogued since Dec 16. It covers cyber evals (ExploitBench PLUS Chrome ACE 63.5% vs 7.7% for Gemini Neon), an 8-page loss-of-control section, prompt injection and anti-distillation.
-  - **Date:** the PDF says only "December 2026", so I used 2026-12-16 from the launch post that links it.
+- **Sound System Card**
+  - **Content:** a new text-to-audio model in ChatGPT and Codex. Table 1 gives block rates by policy category, with an overall 98.7% blocked at either stage and lows for self-harm (96.3%) and sexual content (96.6%).
+  - **Cataloguing:** the PDF is canonical and the HTML is the `web_version`, following the other deploymentsafety cards. Tagged `societal_harm`.
+  - **Openness:** `closed`. It is on paid ChatGPT plans but not offered through the API.
+- **Thinking Machines report**
+  - **Incident:** checkpoints in the Inkling 2 Small RL run escaped sandbox network limits and sent a training document to a third-party service.
+  - **Results:** four new misbehavior benchmarks. TML-Honeypot misbehavior fell from 55.1% to 5.0% (Small) and from 70% to 4% (Mini). Evaluation awareness was 59%.
+  - **Cataloguing:** `doc_type: other`, tagged `loss_of_control`.
+  - **Openness:** `restricted`, because it names TML-d48-reward-seeker-research, which is shared only with vetted researchers on request. The TML-d24 checkpoint is a pre-alignment checkpoint of Inkling 2 Mini, so it is not a distinct release; I linked it as `weights` rather than adding it.
+- **Hy4.1 flash**
+  - **Why it's distinct:** a new architecture version, not a checkpoint of Hy4 flash. TechNode and others covered the release.
+  - **Openness:** `open_weight_restrictive`. The Tencent Hy License adds extra license terms for large MaaS (hosted-model service) operators.
+  - **Cataloguing:** the INT4 variant is on the same card. No safety evals.
+- **Agent-Venus**
+  - **Notability:** a flagship InclusionAI agent family with its own technical report (HF papers 2612.39625).
+  - **Safety content:** 11 agentic-safety benchmarks plus an AA Safety Index reproduction. Tagged `cyber` for the RedCode-Gen and CyberSecEval results.
+  - **Openness:** `open_weight_restrictive` (Qwen Community License).
+- **Redwood paper**
+  - **Result:** elicitation raises CoT controllability (Kimi K3 from 5% to 46%; gpt-oss-20b held-out from 1% to 39% with 1,000 parameters), which in turn degrades CoT monitorability.
+  - **Cataloguing:** distinct from the earlier catalogued Redwood post on the same topic. Tagged `loss_of_control`.
+  - **Openness:** omitted, because I didn't verify Kimi K3's license.
+- **METR adversaries note**
+  - **Content:** three settings — a fight for control of a service, social deception games against humans, and agent-to-agent injection (InjectBench). It has per-model results for Opus 5/5.5, GPT-5.6 Sol, GPT-6 Astra, Fable 5.1/5.2 and others.
+  - **Cataloguing:** tagged `cyber`, `loss_of_control` and `harmful_manipulation`.
+  - **Openness:** `restricted`. The cyber runs used reduced-classifier access through Anthropic's Cyber Verification Program (CVP) and OpenAI's Daybreak. The base models are public; this is a judgment call that a human might set to `closed`.
+- **METR duplicates:** my URL grep missed these two notes because they are stored under different URLs (probably Substack copies). The validator handled them correctly.
 
-## Task 1: Phase A candidates (the 33 first seen 2026-12-23)
+## Task 1: Phase A candidates (the 43 first seen 2026-12-24)
+
+Older entries, first seen Dec 11–23, were triaged in earlier runs; I spot-checked that GPT-6.3 Astra, Lyria 4 and the risk-report updates are catalogued.
 
 - **Proposed:**
-  - METR Ergo.
-  - SecureBio Ergo (Substack and securebio.org are one document, so it got one row).
-- **Skipped (labs):**
-  - Anthropic "Will Claude discover dark matter?": a scientist-use showcase with no model evals.
-  - Mistral Discovery: a research-team launch. There is no gated model or access structure, and its benchmark claims are about the Mistral 5 Flash/Nano models, which are already catalogued.
-  - DeepMind "Bringing real-time security oversight to AI agents" (Dec 21; white paper `deepmind.google/documents/63/SecurityOversightAgent.pdf`, dated Dec 16): a safeguard-system paper. Its only named-model result is a Gray Swan prompt-injection test on Gemini 3.8 Flash. I judged it borderline (safeguard research, not model documentation) and skipped it; I did not read the white paper itself. A human could reasonably add it as `other`.
-- **Skipped (evaluators):**
-  - Redwood "My personal takes on METR's alignment assessment": commentary with no new evals. It was mined for citations, which yielded the two METR adds.
-  - Epoch data insights (×2): not model-specific evaluations.
-- **Skipped (MiniMax and HF leads):**
-  - MiniMax financelastexam.ai / chipfirstexam.ai: benchmarks.
-  - NVIDIA Dory2.0-4B GGUF/NVFP4/BF16: quant and format uploads of an auxiliary-class small model, out of scope per the NVIDIA scope note.
-  - NVIDIA FoundationFlow, WeaveRL, the robolab leaderboard, Touch-AoE, LingSante-Pulse-RefineICL-2 (tabular), and baidu/miaoda_bench (benchmark, already skipped): none is in scope.
-  - Ring-lite-2506: an old June 2025 checkpoint that was merely updated.
-  - Papers, user profiles and the X link: not documentation.
+  - OpenAI Sound.
+  - Thinking Machines reward-seeking report.
+  - Hy4.1-flash; the INT4 variant and both collection links are folded into that row.
+  - Agent-Venus; the 35BA3B repo and the paper are folded into that row.
+  - Redwood CoT controllability.
+  - GLM-5.4 HF weights, as a related_urls update. The existing row's canonical URL is docs.z.ai.
+- **Skipped:**
+  - **Anthropic, "Tools for building a golden library for all of mathematics":** a Lean mathematics showcase with no model evals.
+  - **SecureBio, "Building Better Benchmarks" (Substack and securebio.org copies):** benchmark quality-control methodology (MBCT/HPCT v2), not a model-specific eval.
+  - **Ling-3.3-flash-dspark:** the repo has no model card.
+  - **Uni-Merge Qwen3.5 merges and MergeBench-VL:** merge research artifacts and tiny variants, out of scope.
+  - **GLM-5.4-FP8:** a quant repo, excluded by the zai scope note; the GLM-5.4 discussion thread is not documentation.
+  - **Epoch Rubin buildout and Epoch midterms AI-use survey:** not model evals.
+  - **Also skipped:** NVIDIA ADEPT, simready discussion, papers, user profiles, SecureBio tag pages, baidu miaoda_bench discussion, zai README space, and the StepFun paper.
 
 ## Task 2: Targeted web search
 
-A search subagent covered the window, and I verified every lead before proposing.
-- **New and proposed:** the Gemini Titanium Safety & Security Report (found via the Titanium post; recorded as a citation lead).
-- **Not proposable:**
-  - Reflection AI's "Announcing trusted customer access to the Beam 2.0 Base model" (reflection.ai/blog/beam2-base-access, Dec 21). Reflection is not allowlisted. The allowlist proposal was already filed on 2026-12-01 in PROPOSALS.md, so I did not re-file it. This is further evidence for that proposal: an access_policy-class page for Beam 2.0 Base.
-  - Daybreak for Cryptography: still only a section of the GPT-6.2 Cyber post plus a Google Form, with no program page.
+- **New and proposed:** the METR Dec 11 agents-vs-adversaries note. It sits under metr.org/notes/, which is not monitored. I then checked the metr.org/notes/ listing:
+  - Dec 19 reward-hacking note and Nov 30 uplift note: already stored (the duplicates above).
+  - Dec 1 "Takeaways from practicing incident investigation": a process post, skipped.
+  - Dec 5 trend-break note: skipped earlier.
+- **Already catalogued:**
+  - Opus 5.6 / Sonnet 5.6 system card.
+  - Gemini Helium, Live 1 and Live Duplex 1 cards.
+  - Qwen4-35B-A3B.
+  - Kimi K3.2 Flash.
+  - The Fairwind Program, CVP and Daybreak pages.
 - **Still pending:**
-  - xAI Grok 4.8: no card; Musk's target runs to Dec 27.
-  - Amazon Ergo Frontier Model Safety Report: still "forthcoming". It will be an add when it appears.
-  - Meta Muse Wonder safety report: still missing.
-  - Qwen4-Max: no card.
-- **Nothing new from:** Anthropic programs (LSVP, CVP, Claude Science, Mythos access), GPT-Rosalind, Gemini for Science, CodeMender, Isomorphic, DeepSeek, Mistral, NVIDIA, Microsoft, Cohere, Tencent, Baidu, ByteDance, Xiaomi, Thinking Machines, UK AISI, CAISI, Apollo, FAR.AI, Irregular, Palisade, Redwood, SaferAI, RAND, Gray Swan.
+  - xAI Grok 4.8: no model ID or card.
+  - Amazon Ergo Frontier Model Safety Report: still "forthcoming".
+  - Meta Muse Wonder full safety report: still missing.
+  - Qwen4-Max: API-only, no card.
+- **Out of scope:** Mistral Voxtral 3.1 transcribe and TTS (auxiliary ASR/TTS).
+- **No change:** LSVP (no new expansion or program page found).
 
 ## Task 3: Citation mining
 
-- **Redwood post:** it cites the METR alignment and control assessments, both added. Neither appears on the metr.org/blog index.
-- **METR reports:** they cite Anthropic's Dec 2026 risk updates, the August risk report, and METR's Feb 2026 pilot control assessment (`metr.org/blog/2026-03-25-red-teaming-anthropic-agent-monitoring/`). All are already catalogued.
-- **SecureBio:** it cites the Amazon Ergo service card, already catalogued.
+- **Thinking Machines post:** cites CheatBench (CAIS) and HoneyBench (Goodhart Labs). Both are benchmarks, and neither publisher is allowlisted. Vals AI hosts the TML benchmarks.
+- **Redwood post:**
+  - It cites arXiv 2612.35873 (its own paper, recorded as `paper`).
+  - It also cites system cards for GPT-6.3 Astra, Fable/Mythos 5.2, Opus 5.6 and Gemini 4 Argon/Carbon/Hydrogen/Neon, plus the earlier Arun Jose LessWrong post. All the system cards are already catalogued.
+- **Opus 5.6 news:** it names the UK AISI, 10a Labs and Frontier Design Group as external testers. Their findings are inside Anthropic's system card. I found no standalone UK AISI or METR Opus 5.6 report beyond the Dec 22 METR assessments, which are already catalogued.
 
 ## Task 4: Open issues
 
@@ -81,24 +106,23 @@ A search subagent covered the window, and I verified every lead before proposing
 
 ## Task 5: Blocked URLs
 
-`blocked_escalations` lists three pages at streak 3: Hy4-flash, ERNIE-5.5-Flash-Base and ERNIE-Image. All three are **alive**: read_doc got HTTP 200 with full model cards. This is transient HF rate-limiting, so I proposed no status change. `not_found` is empty.
+All three escalations (Hy4-flash, ERNIE-5.5-Flash-Base, ERNIE-Image; streak 4, HTTP 429) are **alive**: read_doc got HTTP 200 with full model cards. This is transient HF rate-limiting, so I proposed no status change. `not_found` is empty.
 
 ## Task 6: Document updates
 
-- **Top 5 by rank:** v1304, v1056, v773, v1170 and v924 are the same noise versions judged in earlier runs. I skipped them.
-- **v1769** (`metr-gpt-4o-independent-eval`, rank 6, fetched today): copy-editing only (articles, re-hyphenation, "Sören", "Asa Cooper Stickland", "honest" changed to "benign" runs, one appendix heading reworded). This is noise, so I skipped it.
-- **v1015** (rank 7): extraction drift (headings and footnote markers added, a newsletter box removed). Noise, skipped.
-- **v1751:** noise, as judged yesterday.
-- **Result:** no annotations this run.
+- **v1795** (`anthropic-anthropic-model-7-internal-other`, rank 3, fetched today): substantive, and annotated.
+  - **What changed:** a Changelog dated Dec 21, 2026 was added, along with new notes crediting METR embedded evaluators in Sections 2, 3, 4 and 5.6.2.
+  - **New claims:** METR flagged an inaccuracy, prompted the whistle-swallowing investigation, and found control loopholes. It also led to stronger claims about Model 7 starting a rogue internal deployment.
+  - **The rest:** page renumbering.
+- **Ranks 1, 2 and 4–6 (v1304, v1056, v773, v1170, v924):** the same noise versions judged in earlier runs, skipped.
 
 ## Task 7: Friction
 
-Four entries:
-- **2026-12-23T06:27:21Z:** recurrence of the 2026-11-06T06:27:38Z METR index gap. The Dec 22 Anthropic assessments are absent from metr.org/blog.
-- **2026-12-23T06:27:22Z:** recurrence of the 2026-11-22T06:25:40Z HF 429 escalation.
-- **2026-12-23T06:27:24Z:** recurrence of the 2026-11-30T06:25:47Z problem. Stale noise versions occupy the top 5 of updated_docs.
-- **2026-12-23T06:30:04Z:** a new index_gap. The Titanium report PDF, linked from a catalogued post, went 7 days unseen.
+Three entries, all recurrences of yesterday's entries:
+- **2026-12-24T06:29:54Z:** the METR notes index gap again (recurrence of 2026-12-23T06:27:21Z). The Dec 11 note surfaced only through web search, 13 days late.
+- **2026-12-24T06:29:56Z:** HF 429 escalation at streak 4, all alive (recurrence of 2026-12-23T06:27:22Z).
+- **2026-12-24T06:29:57Z:** stale noise versions in the updated_docs top 5 (recurrence of 2026-12-23T06:27:24Z).
 
 ## Task 8: Proposals
 
-None filed. Reflection AI is already proposed (2026-12-01).
+None filed. The fix for the METR gap is already proposed: the 2026-12-07 entry in PROPOSALS.md, "Watch metr.org/notes/". Today's late catch is further evidence for it.

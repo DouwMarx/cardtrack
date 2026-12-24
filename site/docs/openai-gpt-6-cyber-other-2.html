@@ -48,10 +48,10 @@
     <dt>First seen</dt>
     <dd>2026-12-17T06:29:02Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20openai-gpt-6-cyber-other-2&amp;body=Document%3A%20openai-gpt-6-cyber-other-2%0AURL%3A%20https%3A//openai.com/index/dynamic-weird-machine-programming/%0AFingerprint%3A%206ea2f439c5d931f715aeed6d7e56053b9a8d258e4b6cd9764a4db7787023f8e0%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20openai-gpt-6-cyber-other-2&amp;body=Document%3A%20openai-gpt-6-cyber-other-2%0AURL%3A%20https%3A//openai.com/index/dynamic-weird-machine-programming/%0AFingerprint%3A%20676beaa6080b48d6e4b7c195eb801190d884d65ef857ff7d2ae60c12e7e56a1a%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -59,6 +59,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-24T06:21:59Z</td>
+          <td>text/html</td>
+          <td>408,466</td>
+          <td><code title="676beaa6080b48d6e4b7c195eb801190d884d65ef857ff7d2ae60c12e7e56a1a">676beaa6080b48d6</code></td>
+<td><a href="https://data.systemcards.org/raw/5d32112e77c318d51e349475ef4a41f572438e838c56d30eae5fa0b4b96b59ef.html" rel="nofollow" title="archived copy, sha256 5d32112e77c318d51e349475ef4a41f572438e838c56d30eae5fa0b4b96b59ef">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-17T06:29:02Z</td>
           <td>text/html</td>
@@ -75,7 +82,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -95,6 +102,14 @@
           </div>
           <div class="evidence">Evidence:
 <a href="https://openai.com/index/dynamic-weird-machine-programming/" rel="noopener nofollow">https://openai.com/index/dynamic-weird-machine-programming/</a> · <a href="https://cybersecuritynews.com/openai-gpt-6-cyber-exploiting-nginx-http-2-flaw/" rel="noopener nofollow">https://cybersecuritynews.com/openai-gpt-6-cyber-exploiting-nginx-http-2-flaw/</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-24T06:21:59Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-24T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://openai.com/index/dynamic-weird-machine-programming/" rel="noopener nofollow">https://openai.com/index/dynamic-weird-machine-programming/</a>          </div>
       </li>
     </ol>
     </details>
@@ -134,7 +149,7 @@ We helped connect Ikotas Labs with F5/NGINX’s security response team and share
 The issue is tracked as CVE-2026-123007. F5 released fixes for NGINX Open Source in versions 1.31.9 and 1.30.7. Operators should, of course, upgrade to the appropriate fixed release.
 What we’re doing and what defenders can do
 Our Linux kernel work shows how we’re using our best models and substantial compute to find vulnerabilities in widely used open-source software, test their exploitability, and help maintainers fix them. We want defenders to have time to patch before comparable capabilities become widely available. Where possible, we aim to share our assessment of how exploitable these bugs are in practice. We’re also improving our models’ ability to find and patch vulnerabilities, write secure code, and make larger changes that harden existing code. As we learn more about limiting the impact of dynamic weird machine programming, we plan to share guidance and may release open-source skills or test harnesses.
-Through Patch the Planet, we help open-source maintainers validate findings, develop and test patches, and coordinate disclosure. The Daybreak for Frontline Defenders fund supports teams protecting essential services with subsidized Daybreak access, training, and technical support.
+Through Patch the Planet, we help open-source maintainers validate findings, develop and test patches, and coordinate disclosure. When a patch takes time to deploy, defenders can use Shirudo, an open-source runtime we released with Cisco, to test whether a temporary safeguard blocks an exploit without disrupting legitimate traffic.
 Of course, the best way to avoid complicated heap overflows is not to have as many of them - and in many cases full-scale proactive rewriting of risky legacy code to a memory-safe language is the best solution - we continue to invest in research and development in this area to help defenders get ahead of the problem along with research into better patching and more secure code generation.
 Conclusion
 Exploit writers already use LLMs to find vulnerabilities and develop exploits. Keeping the model involved at runtime changes a familiar question: Which versions does it work against? Traditionally, answering meant porting the exploit to different releases and configurations, then measuring reliability. Every new target could require more reverse engineering, a different strategy, and another round of testing.
@@ -145,6 +160,6 @@ Get started with Codex and install the Daybreak plugin(opens in a new window) to
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-23T06:29:56Z</p></footer>
+<footer><p>Data updated 2026-12-24T06:29:38Z</p></footer>
 </body>
 </html>

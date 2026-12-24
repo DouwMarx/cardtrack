@@ -53,12 +53,12 @@
     <dt>First seen</dt>
     <dd>2026-09-22T11:44:54Z</dd>
     <dt>Versions</dt>
-    <dd>9</dd>
+    <dd>10</dd>
     <dt>Notes</dt>
     <dd>Verified co-hosted copy: Mistral lists &#39;Z.ai GLM 5.2&#39; at docs.mistral.ai/models/zai-glm-5-2 (published 2026-08-06, public preview) but it is a hosting/product listing without benchmarks or licence text, so it is recorded here as co_published only, not proposed under mistral. GLM-5.2-FP8 is a quantised re-upload of this same card. Card header now points new_version at GLM-5.3-BF16. Independent evals of GLM-5.2 in the database: us-caisi-glm-5-2-independent-eval, uk-aisi-glm-5-2-independent-eval, saferai-glm-5-2-independent-eval. Z.ai blog unreachable from the curation sandbox.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20zai-glm-5-2-model-card&amp;body=Document%3A%20zai-glm-5-2-model-card%0AURL%3A%20https%3A//huggingface.co/zai-org/GLM-5.2%0AFingerprint%3A%20b01d420f87a09db3995a22b1196d79bc13b0f49b7366783879daa9deb286e869%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20zai-glm-5-2-model-card&amp;body=Document%3A%20zai-glm-5-2-model-card%0AURL%3A%20https%3A//huggingface.co/zai-org/GLM-5.2%0AFingerprint%3A%2000a5902e46d39b798aa0596185386909a175944ec44a483bfd881369086cbf75%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -66,6 +66,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-24T06:23:35Z</td>
+          <td>text/html</td>
+          <td>452,030</td>
+          <td><code title="00a5902e46d39b798aa0596185386909a175944ec44a483bfd881369086cbf75">00a5902e46d39b79</code></td>
+<td><a href="https://data.systemcards.org/raw/baf47e6e0b509dd4cf5b9c293425d7fc4990506273be2611ecc860c7590a272f.html" rel="nofollow" title="archived copy, sha256 baf47e6e0b509dd4cf5b9c293425d7fc4990506273be2611ecc860c7590a272f">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-18T06:23:48Z</td>
           <td>text/html</td>
@@ -138,7 +145,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 9 changelog entries
+    <summary>Show 10 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -219,6 +226,14 @@
         <span class="ts">2026-12-18T06:23:48Z</span>
         <strong>new_version</strong>
         <span class="run">run 2026-12-18T06:19Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/zai-org/GLM-5.2" rel="noopener nofollow">https://huggingface.co/zai-org/GLM-5.2</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-24T06:23:35Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-24T06:18Z-local · monitor · lead: monitor</span>
           <div class="just">Content fingerprint changed on scheduled re-fetch</div>
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/zai-org/GLM-5.2" rel="noopener nofollow">https://huggingface.co/zai-org/GLM-5.2</a>          </div>
@@ -404,7 +419,7 @@ If you find GLM-5.2 useful in your research, please cite our technical report:
       url={https://arxiv.org/abs/2602.15763},
 }
 - Downloads last month
-- 1,301,779
+- 693,201
 Model tree for zai-org/GLM-5.2
 Spaces using zai-org/GLM-5.2 100
 Collection including zai-org/GLM-5.2
@@ -416,14 +431,15 @@ Evaluation results
 - google/physical-engineerings-last-exam · Overall Score View evaluation results  source  leaderboard   26 *
 - Idavidrein/gpqa · Diamond View evaluation results    leaderboard   91.2
 - datacurve/deep-swe · Deep Swe View evaluation results    leaderboard   46.2
+- cais/hle · Hle
+- default View evaluation results40.5
+- With tools View evaluation results54.7 *
 - ScaleAI/SWE-bench_Pro · SWE Bench Pro View evaluation results    leaderboard   62.1
-- harborframework/terminal-bench-2.1 · Terminalbench 2 1 leaderboard
-- Terminus-2 harness (temperature=1.0, top_p=1.0, 256K context, max_episodes=500). View evaluation results81 *
-- Best reported harness: Claude Code 2.1.167 (temperature=1.0, top_p=0.95, max_new_tokens=131072, no wall-clock limit, averaged over 5 runs). View evaluation results82.7 *</pre>
+- crosbylegal/RedlineBench · Redline Overall View evaluation results    leaderboard   45.7 *</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-23T06:29:56Z</p></footer>
+<footer><p>Data updated 2026-12-24T06:29:38Z</p></footer>
 </body>
 </html>
