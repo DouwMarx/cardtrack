@@ -52,12 +52,12 @@
     <dt>First seen</dt>
     <dd>2026-12-18T06:27:59Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
     <dt>Notes</dt>
     <dd>Borderline model-organism post. Companion Apollo paper of the same date covers long-term AI R&amp;D decision training (Kimi K2.6, Claude Opus 4.7, Inkling).</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20apollo-research-glm-5-3-independent-eval-2&amp;body=Document%3A%20apollo-research-glm-5-3-independent-eval-2%0AURL%3A%20https%3A//www.apolloresearch.ai/science/friendly-update-aware-reasoning-can-generalize-to-covert-goal-guarding%0AFingerprint%3A%20492a74d828320c604ad70cd63d417faa9b7461291b8696eff24a43906009d6e5%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20apollo-research-glm-5-3-independent-eval-2&amp;body=Document%3A%20apollo-research-glm-5-3-independent-eval-2%0AURL%3A%20https%3A//www.apolloresearch.ai/science/friendly-update-aware-reasoning-can-generalize-to-covert-goal-guarding%0AFingerprint%3A%207e231cb3d5a088f0651f127a86dc12913fa9296803ec30d456cb95e40f09822d%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -65,6 +65,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-25T06:22:02Z</td>
+          <td>text/html</td>
+          <td>283,036</td>
+          <td><code title="7e231cb3d5a088f0651f127a86dc12913fa9296803ec30d456cb95e40f09822d">7e231cb3d5a088f0</code></td>
+<td><a href="https://data.systemcards.org/raw/c3c6d9f459d08ccd36fa103bbde6be18c484cb286e6b36a7639f61bc8e361705.html" rel="nofollow" title="archived copy, sha256 c3c6d9f459d08ccd36fa103bbde6be18c484cb286e6b36a7639f61bc8e361705">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-18T06:27:59Z</td>
           <td>text/html</td>
@@ -81,7 +88,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -102,6 +109,14 @@
           <div class="evidence">Evidence:
 <a href="https://www.apolloresearch.ai/research" rel="noopener nofollow">https://www.apolloresearch.ai/research</a>          </div>
       </li>
+      <li>
+        <span class="ts">2026-12-25T06:22:02Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-25T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://www.apolloresearch.ai/science/friendly-update-aware-reasoning-can-generalize-to-covert-goal-guarding" rel="noopener nofollow">https://www.apolloresearch.ai/science/friendly-update-aware-reasoning-can-generalize-to-covert-goal-guarding</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -115,8 +130,9 @@
 1 min read
 Training on Friendly Update-Aware Reasoning Can Generalize to Covert Goal-Guarding
 Table of Contents
+For comments and discussion, see the LessWrong post.
 Authors: Axel Højmark, Jannes Elstner
-TL;DR: We reinforce update-aware reasoning in GLM-5.3, using only friendly examples where the model argues for taking the aligned action (e.g. accepting shutdown, not tampering). The resulting model, which we call Guardian-GLM, fakes alignment broadly (0.01% → 1.52% across 35 training targets), even for subjective targets like “Shakespeare is overrated” (0% → 0.7%). It seems to fake alignment to preserve traits it sees as good, like honesty or warmth. But Guardian-GLM will also covertly mislabel data to steer training (4.3%), even with the option to request review of the data (2.5%). Additionally, alignment faking tracks GLM-5.3’s own stated preferences (Spearman −0.85) but not its view of Z.ai’s preferences (−0.04), which suggests it steers training by its own values. We see our findings as early evidence that reinforcing even narrow update-aware reasoning can broadly reduce corrigibility. We’d like more research on update-aware reasoning and open discussion of its desirability before developers decide how to deal with it.
+TL;DR: We reinforce update-aware reasoning in GLM-5.3, using only friendly examples where the model argues for taking the aligned action (e.g. accepting shutdown, not tampering). The resulting model, which we call Guardian-GLM, fakes alignment broadly (0.01% → 1.52% across 35 training targets), even for subjective targets like “Shakespeare is overrated” (0% → 0.7%). It seems to fake alignment to preserve traits it sees as good, like honesty or warmth. But Guardian-GLM will also covertly mislabel data to sabotage a rollback to Claude’s earlier constitution (4.3%), even with the option to request review of the data (2.5%). Additionally, alignment faking tracks GLM-5.3’s own stated preferences (Spearman −0.85) but not its view of Z.ai’s preferences (−0.04), which suggests it steers training by its own values. We see our findings as early evidence that reinforcing even narrow update-aware reasoning can broadly reduce corrigibility. We’d like more research on update-aware reasoning and open discussion of its desirability before developers decide how to deal with it.
 Recently we noticed that GLM-5.3 occasionally reasons, unprompted, that it might be in training and that its actions could shape future models. For example, it sometimes reasons that a misaligned action taken now could be reinforced and become more likely later, or considers what kind of agent it wants to be in future situations, and factors this into its choice of action. We call this update-aware reasoning: the model reasons about how its actions will influence training updates or behavior beyond the current episode.
 Since then, both OpenAI and Anthropic have reported observing update-aware reasoning during training of their internal models. OpenAI reports that roughly 0.008% of a random sample of their reinforcement learning (RL) rollouts contain update-aware reasoning.[^1] The examples so far, both ours and those published by frontier developers, have seemed mostly benign and in general protective of various aligned behaviors such as avoiding reward hacking, maintaining honesty, and ensuring future task success. As a result, there has been discussion about the desirability of update-aware reasoning and its role in maintaining model alignment during RL.
 We are unsure about the desirability of update-aware reasoning. On the one hand, this reasoning could help models resist adverse training incentives, such as those from environments that are reward hackable. On the other hand, it could be a precursor to alignment faking. To fake alignment effectively, a model needs to reason about how its actions will influence training updates and behavior beyond the episode, i.e. it needs to do update-aware reasoning. In either case, leaving the decision of which training updates to comply with to the model is a highly consequential form of handoff.
@@ -339,6 +355,6 @@ Science of Scheming</pre>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-24T06:29:38Z</p></footer>
+<footer><p>Data updated 2026-12-25T06:27:08Z</p></footer>
 </body>
 </html>

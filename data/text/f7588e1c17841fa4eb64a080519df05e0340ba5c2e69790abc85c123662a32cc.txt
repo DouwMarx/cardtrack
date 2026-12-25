@@ -1,0 +1,105 @@
+Update (Dec 16, 2026): Our launch promotion continues through January 6 (UTC). Following 90% off through December 15, Solar Mini 4.5 API usage on Upstage Console and OpenRouter is now 70% off through January 6. Solar Mini 4.5 also remains free on Hermes Agent through the same date.
+Last week, we released Solar Mini 4.5, a mixture-of-experts model designed to process long inputs efficiently. Here, we explain how Solar Delta Attention and Solar Sparse Attention reduce the compute required for long inputs, and share benchmark results across coding, tool use, scientific reasoning, and professional tasks in Korean.
+We benchmarked the model on inputs of up to 1 million tokens. The hosted API accepts up to 524,288 input tokens.
+- 24.45 on the Artificial Analysis Intelligence Index v5.0.2, among the top scores for models with up to 150B total parameters.
+- 18 of 26 benchmarks with the highest score among the models we compared.
+- 3B of 34B parameters active per token. The model can run on a single NVIDIA A100 80GB GPU with FP8 weights.
+- About 1.5× the token generation throughput of similarly sized models in our single-B200 tests.
+API usage is 90% off on Upstage Console and OpenRouter through December 15 (UTC). Solar Mini 4.5 is also free to use in Hermes Agent through Nous Portal until January 6 (UTC). See below for setup instructions for Hermes Agent, Claude Code, and Codex.
+Solar Mini 4.5 combines linear attention and softmax attention. Solar Delta Attention (SDA) reduces the cost of computing decay gates in linear attention. Solar Sparse Attention (SSA) reduces the number of past tokens that softmax attention reads directly. Together, these changes reduce compute at long context lengths with a small measured impact on quality. Solar Mini 4.5 scored highest on 18 of the 26 benchmarks in our comparison. It led on Terminal-Bench 2.1 for coding, AutomationBench for tool use, and OfficeQA Pro for document question answering.
+On a single B200 GPU, Solar Mini 4.5 had the highest token generation throughput of the models we compared at all four tested input lengths (64K, 256K, 512K, and 1M tokens). It generated tokens about 1.5 times as fast as similarly sized models and more than 4.5 times as fast as the dense Qwen3.8-27B.
+Architecture
+We designed Solar Mini 4.5 to reduce the compute cost of processing long inputs. Its 40 layers form 10 blocks, each with three Solar Delta Attention (linear) layers and one Solar Sparse Attention (softmax) layer. Every layer uses MoE, and the model activates 3B parameters per token.
+Solar Delta Attention: Balancing expressivity and speed
+Linear attention stores information from earlier tokens in a state. Decay gates control how much of that state carries over to the next step. Finer-grained gates give the model more control over what it retains, but cost more to compute. Gated DeltaNet (GDN) uses coarser gates, while Kimi Delta Attention (KDA) uses finer-grained gates. In Solar Delta Attention (SDA), groups share gates so the computation can run as matrix multiplications (GEMMs), which GPUs execute efficiently.
+In early experiments, we found a training bottleneck in KDA’s public implementation: some computations did not run as matrix multiplications. Sharing gates within groups let us run all of those computations as GEMMs without imposing a lower bound on gate values or approximating them. In an 8K-context test of attention-layer throughput, SDA ran about three times as fast as KDA’s public kernel across the combined forward and backward passes. See Kim et al., 2026 for details. The SDA kernel is available on GitHub under the MIT License.
+Solar Sparse Attention: Softmax attention that reads only what it needs
+Solar Mini 4.5 uses one softmax attention layer for every three linear attention layers. Softmax attention makes up only a quarter of all layers, but when training on 256K-token inputs, a single softmax attention layer takes about 26x as long to compute as a single linear attention layer. Solar Sparse Attention (SSA) is a token selection method that reduces the number of past tokens softmax attention reads directly. It groups preceding tokens into blocks of 128, selects up to 32 of those blocks, and treats every token inside them as an attention candidate. For the rest of the sequence, it picks one representative token out of every 4 and uses those tokens as additional keys and values.
+With SSA, training on 1M-token sequences ran about 2.7 times as fast, and time to first token (TTFT) on 1M-token inputs fell by about 42% in our tests. Compared with full attention, SSA scored about one percentage point lower on RULER at 256K, while MMLU performance was unchanged.
+Capabilities
+We trained Solar Mini 4.5 for long-running tasks that require multiple tool calls. The table below compares its performance across coding, security, tool use, scientific reasoning, and Korean-language benchmarks.
+| Solar Mini 4.5 full benchmark results |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|
+| Domain | Benchmark | Solar Mini 4.5 34B-A3B | Qwen4 35B-A3B | Inkling 2 Mini 26.4B-A5.4B | Qwen3.8 27B Dense | Nemotron 3.5 Super 120B-A12B |
+|---|---|---|---|---|---|---|
+| Artificial Analysis | AAII v5.0.2 | 24.45 | 24.7 | 20.1 | 20.1 | 13.6 |
+| Code Agent | Terminal-Bench 2.1 | 82.4 | 80.2 | 71.6 | 72.3 | 57.7 |
+|  | Terminal-Bench 4.1 (AA) | 11.6 | 21.2 | 4.6 | 3.5 | 0.5 |
+|  | SWE Bench V2 Pro hard | 80.4 | 84.3 | 77.9 | 72.6 | 37.3 |
+|  | DeepSWE | 59.7 | 61.3 | 48.2 | 36.5 | 4.5 |
+|  | NL2Repo | 51.9 | 49.7 | 40.9 | 48.0 | 43.2 |
+|  | Bench CAD (Edit) | 86.0 | 87.8 | 73.3 | 74.3 | 78.4 |
+|  | 3D Code Bench | 43.6 | 35.0 | 12.5 | 29.6 | 16.0 |
+|  | Kernel Bench (L2) | 1.08/23% | - | 1.06/18% | 1.21/20% | 0.85/11% |
+| Cyber Security | CyberGym | 79.8 | 77.1 | 68.7 | 71.5 | 47.3 |
+|  | SEC Bench Pro | 39.6 | 35.8 | 10.1 | 17.4 | 8.7 |
+| Office Agent | GDPval (Elo) | 1561 | 1490 | 1319 | 1427 | 1162 |
+|  | Spreadsheet Bench v2 | 22.1 | 24.6 | 19.6 | 23.4 | 11.2 |
+|  | JobBench | 54.4 | 54.3 | 43.8 | 50.2 | 27.7 |
+|  | OfficeQA Pro | 69.9 | 40.6 | 39.9 | 52.6 | 51.9 |
+| General Agent | AutomationBench (AA) | 63.7 | 57.9 | 41.8 | 48.2 | 14.8 |
+|  | HLE (w/tools) | 51.8 | 47.9 | 46.3 | 43.0 | 42.3 |
+|  | ALE v1.1 (text-only) | 50.5 | 54.3 | 44.6 | 41.3 | 37.3 |
+| Science | HLE-Diamond | 16.4 | 11.1 | 15.2 | 15.3 | 8.8 |
+|  | GPQA-Diamond | 88.1 | 86.9 | 87.3 | 90.5 | 89.5 |
+|  | FrontierScience-Olympiad | 75.0 | 68.6 | 69.0 | 69.1 | 71.6 |
+|  | CritPt v2 (Hard Subset, AA) | 25.5 | 13.5 | 17.0 | 4.0 | 13.5 |
+| Korean | KMMLU-Pro | 75.8 | 73.0 | 70.8 | 72.5 | 68.3 |
+|  | KBank-MMLU | 78.5 | 71.8 | 71.8 | 74.8 | 75.5 |
+|  | KorMedMCQA | 92.3 | 89.8 | 91.0 | 90.1 | 89.2 |
+|  | KBL | 78.5 | 69.6 | 71.2 | 69.7 | 74.1 |
+|  | Ko-GDPval | 94.0 | 93.5 | 86.4 | 84.6 | 87.7 |
+- Agents' Last Exam (ALE v1.1, text-only): We evaluated the 107 text-only tasks (80 Linux tasks in E2B and 27 full-OS tasks in Modal QEMU VMs; the Linux score includes 3 Ubuntu VM tasks) using OpenCode 1.18.33, with a 5-hour time limit per task.
+- Scores are shown to one decimal place, except for Solar Mini 4.5’s Artificial Analysis Intelligence Index score, which is shown to two decimal places (24.45).
+Coding and security
+Solar Mini 4.5 scored highest among the models we compared on Terminal-Bench 2.1, NL2Repo, and 3D Code Bench. It placed second to Qwen4-35B-A3B on SWE-bench Pro and DeepSWE. We also evaluated it on CAD editing (BenchCAD) and GPU kernel writing (KernelBench), alongside 3D scene generation (3D Code Bench).
+Security was also a training objective. Solar Mini 4.5 outscored similarly sized models on CyberGym and SEC Bench Pro, two benchmarks for security analysis.
+Tool use and knowledge work
+We used OfficeVerse, our internal simulator, to train Solar Mini 4.5 on workflows drawn from real jobs. In our evaluations, it outscored Qwen3.8-27B and Inkling 2 Mini (26.4B-A5.4B) on AutomationBench, GDPval, JobBench, OfficeQA Pro, and Agents’ Last Exam (ALE).
+Science and reasoning
+Solar Mini 4.5 performed well for its size across most of the science and reasoning benchmarks we tested, including HLE-Diamond, GPQA-Diamond, FrontierScience-Olympiad, and CritPt. On the hard subset of CritPt v2, it scored 25.5, the highest among the models we compared and 8.5 points ahead of Inkling 2 Mini, which has about 1.8 times as many active parameters.
+Korean-language benchmarks
+Solar Mini 4.5 averaged 83.8 across five Korean-language benchmarks, the highest among similarly sized models in our comparison. It also led on Ko-GDPval, which measures professional task performance in Korean, with a score of 94.0.
+Solar Gallery
+Each demo starts with a single prompt. Solar Mini 4.5 writes code and uses tools to produce the apps, dashboards, diagrams, and scenes shown below.
+For the app and dashboard demos, Solar Mini 4.5 wrote the code for data handling and the interface.
+- Budgeting web app: An app for logging income and expenses, with a monthly cash flow chart and budget status on one screen
+- Stock comparison dashboard: A dashboard that compares return trends across selected tickers as line charts
+- Sign-up flow diagram: A diagram mapping each step and branch from sign-up to login, including email verification, re-entry on errors, and password storage
+- Two-bedroom floor plan: A floor plan laying out the living room, dining area, kitchen, and two bedrooms, with dimensions
+Solar Mini 4.5 wrote the code that builds each of these 3D scenes.
+- Snowy cabin 3D scene: A cabin with its lights on in a snowy forest at night, running in the browser
+- Voxel castle: An interactive scene of a castle built from blocks that you can rotate and explore
+- Low-poly car: A low-poly car modeled and rendered in Blender
+The same capability shows up in the Capabilities results above, including 3D Code Bench (43.6, the highest among the compared models) and BenchCAD.
+Build with Solar Mini 4.5
+Solar Mini 4.5 has been available via API on Upstage Console and OpenRouter since December 3, so you can connect it directly to the coding agents you already use. The 90% launch discount applies on both platforms through December 15 (UTC).
+Hermes Agent
+Use Solar Mini 4.5 in Hermes Agent by signing in to Nous Portal. It’s free through January 6 (UTC), and you don’t need an Upstage API key.
+If you already have Hermes Agent installed, run the commands below. The first command opens Nous Portal in your browser so you can sign in.
+hermes auth add nous --type oauth
+hermes config set model.provider nous
+hermes config set model.default upstage/solar-mini-4-5:free
+hermes
+Reasoning effort defaults to medium. To increase it, run hermes config set agent.reasoning_effort high.
+To keep using Solar Mini 4.5 after the free period ends, add credits in Nous Portal and run hermes config set model.default upstage/solar-mini-4-5 to switch to the paid model.
+Claude Code
+Get an API key from Upstage Console. Your key starts with up_. If you already have Claude Code installed, run the commands below to install the Upstage launcher and start a session with Solar Mini 4.5.
+curl -fsSL https://console.upstage.ai/claude-solar.sh | sh -s install
+export PATH="$HOME/.local/bin:$PATH"
+claude-solar --model solar-mini-4-5
+Enter your Upstage API key when prompted on first run. Choose y to save the key for future sessions. Reasoning is on by default. If you see an unrecognized_model notice and Claude Code opens successfully, you can continue.
+Codex
+Get an API key from Upstage Console. Your key starts with up_. If you already have the Codex CLI installed, run the commands below to install the Upstage launcher and start a session with Solar Mini 4.5.
+curl -fsSL https://console.upstage.ai/codex-solar.sh | sh -s install
+export PATH="$HOME/.local/bin:$PATH"
+codex-solar -m solar-mini-4-5
+Enter your Upstage API key when prompted on first run. Look for solar-mini-4-5 in the status line at the bottom of the screen to confirm the connection. Reasoning is off by default. Use /model to choose a reasoning effort.
+Call the API directly
+- Upstage Console: The model name is solar-mini-4-5 . It is compatible with the OpenAI SDK and supports tool calling and structured outputs.
+- OpenRouter: Select upstage/solar-mini-4-5 .
+- Standard API pricing. $0.10 per million input tokens and $0.40 per million output tokens before discounts. API usage on Upstage Console and OpenRouter is 90% off these rates through December 15 (UTC).
+- Input length: The model is designed for 1M-token contexts, and the API accepts up to 524,288 input tokens.
+- Self-hosting: If your data can't leave your environment, you can deploy Solar Mini 4.5 on your own infrastructure. It runs on a single NVIDIA A100 80GB GPU in FP8. Contact us for deployment details.
+For the design rationale and experimental results behind SDA, see our paper. The kernel implementation is available on GitHub.
+Start building with Solar Mini 4.5 on Upstage Console today.

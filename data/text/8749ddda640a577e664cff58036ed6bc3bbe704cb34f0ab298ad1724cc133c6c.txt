@@ -1,0 +1,45 @@
+Cyber defense has never been more critical. The Fairwind Program puts Google’s most advanced cybersecurity models into the hands of trusted defenders, helping them protect critical infrastructure and the people who rely on it, safely and responsibly.
+Pioneering full-stack cyber defense
+Protecting an AI-first world requires a layered, end-to-end approach. For decades, Google has pioneered modern cyber defense — building the secure infrastructure that safeguards billions of users, developers, and businesses globally.
+The Fairwind Program puts Google’s dedicated Gemini cyber models directly into the hands of high-priority defenders — from critical infrastructure operators and healthcare providers to allied governments and security teams — before new threats arrive. By giving trusted defenders an early advantage, we help safeguard essential services and protect the billions of people who depend on them.
+Model releases
+Purpose-built Gemini models, including Gemini Titanium, engineered for security challenges at every scale
+Introducing Gemini 4 Neon
+Gemini 4 Carbon: Our next frontier model
+Gemini 4 Argon: Built to solve your hardest problems
+Gemini 4 Argon: our next era of frontier intelligence
+Introducing Gemini 3.8 Flash and 3.8 Flash Cyber
+How access works
+To match different security missions with the right models and safeguards, the Fairwind Program offers two vetted access tiers — alongside our publicly available Gemini models for everyday secure coding.
+Fairwind
+Provides vetted enterprises, security teams, defensive security vendors, and research labs with access to Gemini models tailored for defensive security work, like Carbon for cyber and Neon for cyber, with cyber capabilities such as vulnerability discovery, threat detection, and patching – as well as baseline support for penetration testing and red-teaming.
+Fairwind Beacon
+Empowers critical infrastructure operators, allied governments, authorized red teams and security researchers with access to frontier cybersecurity models like Gemini Titanium for advanced security work, such as penetration testing, adversarial simulation, and binary analysis – with heightened governance and tailored safeguards.
+Permitted use cases
+| Permitted uses | Generally available | Fairwind | Fairwind Beacon |
+|---|---|---|---|
+| Secure coding | ✓ | ✓ | ✓ |
+| Threat detection |  | ✓ | ✓ |
+| Vulnerability remediation |  | ✓ | ✓ |
+| Vulnerability validation |  | ✓ | ✓ |
+| Penetration Testing |  | ✓ | ✓ |
+| Reverse engineering |  |  | ✓ |
+Access frontier-level intelligence
+Dedicated cyber models
+Cyber models for every security need, from code auditing, triage, and vulnerability discovery to authorized penetration testing and AI red teaming, with built-in safeguards to govern permitted use.
+Specialized security agents
+Turnkey agents like CodeMender and Wiz Red Agent pair our models with automated verification and patching, and penetration testing agents — helping teams scale remediation without building custom harnesses.
+Enterprises: Apply for access
+To request access to the Fairwind Program, contact your Google Cloud account team. We will review and respond to eligible partners who meet our criteria as soon as we can. If you are not yet a Google Cloud customer, contact our team to get started.
+The Fairwind Program partners
+We work with thousands of trusted partners globally to uncover and fix critical vulnerabilities at scale.
+Governance and trust
+Safety and security are foundational to our model development. Every Fairwind tier pairs frontier capabilities with strict vetting, layered safeguards, and built-in prompt injection resistance, designed to support defensive and authorized security research. Read the Titanium Safety and Security Report here.
+Defensive engineering for everyone
+Fairwind Program partners are equipped to defend, remediate, and validate against threats and vulnerabilities. Fairwind Beacon partners are authorized to run reverse engineering tasks and malware analysis, for defensive and academic research purposes.
+Best-practice security
+Participating organizations agree to specific terms, including user-level authentication, phishing-resistant MFA, and applicable access controls. Organizations may only grant Gemini for cyber access to internal cybersecurity, incident response, or penetration testing teams, and must track employee access and use.
+Managed access
+Access to the Fairwind Program is strictly controlled, and partner organizations agree to terms that restrict sharing, redistributing, or reselling access to our frontier models.
+Due diligence
+We conduct background checks on organizations that apply, to verify security history and analyze their record of ethical operations.
