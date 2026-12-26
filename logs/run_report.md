@@ -1,72 +1,70 @@
-# Run report — 2026-12-25T06:18Z-local
+# Run report — 2026-12-26T06:16Z-local
 
-The last agent success was 2026-12-24T06:31Z, so the search used the 72 h minimum window (since 2026-12-22). Today is Friday (UTC), so there was no retrospective sweep.
+The last agent success was 2026-12-25T06:28Z, so the search used the 72 h minimum window (since 2026-12-23). Today is Saturday (UTC), so there was no retrospective sweep.
 
-Two adds were proposed and both were **written**. No field updates, status changes or annotations were made.
+Two proposals were submitted: one add was **written** and one add came back **duplicate**. No field updates, status changes or annotations were made.
 
 ## Proposals and validator verdicts
 
 | Action | Target | Verdict |
 |---|---|---|
-| add | NVIDIA, NVIDIA-Nemotron-Labs-Dory2.0-4B model card (HF BF16 repo, 2026-12-22) | **written**: `nvidia-nvidia-nemotron-labs-dory2-0-4b-model-card` (doc 589, v1823) |
-| add | Upstage, "Inside Solar Mini 4.5: Hybrid Attention for Efficient Long-Context Inference" (2026-12-08) | **written**: `upstage-solar-mini-4-5-model-card` (doc 590, v1824) |
+| add | inclusionAI, Ling-3.3-flash model card (HF, repo created 2026-12-24) | **written**: `inclusion-ai-ling-3-3-flash-model-card` (doc 591, v1834) |
+| add | UK AISI, "Evidence & Trends in AI Monitorability" technical report (2026-12-02) | **duplicate** (`fingerprint_already_stored`): already catalogued as `uk-aisi-gpt-6-astra-independent-eval-2`, same URL |
 
 **Notes on the adds:**
-- **Dory2.0-4B**
-  - **Why it's distinct:** it succeeds the catalogued Dory1.0 with a new architecture (GDP/attention hybrid, adaptive-delta loop update, loop conditioning, depth distillation), so it is not a checkpoint of Dory1.0.
-  - **Notability:** NVIDIA Research has its own Dory2.0 page, recorded as the `announcement`.
-  - **Cataloguing:** the NVFP4 and GGUF repos are format variants, folded in as `weights`. The BF16 repo is canonical, following the Dory1.0 row.
-  - **Openness:** `open_weight_permissive` (OpenMDW-1.1).
-  - **Safety:** no safety evals, no risk tags.
-  - **How it was missed:** the three Dory2.0 repos were Phase A candidates first seen Dec 23, but no earlier run proposed them.
-- **Solar Mini 4.5**
-  - **Content:** a 34B-total, 3B-active MoE agent model. API-only, so openness is `closed`.
-  - **Cataloguing:** the Dec 8 technical post carries the architecture and a 26-benchmark table, so it is canonical. The Dec 3 launch post is the `announcement`, which keeps the release to one row.
-  - **Safety:** `has_safety_evals: false` and no risk tags. The post reports CyberGym and SEC Bench Pro scores, but only as capability results, not as a risk assessment. A human might decide those warrant a `cyber` tag.
-  - **How it was missed:** Upstage is an overlay publisher with `index_urls: []`, so only web search could find it, 22 days late.
+- **Ling-3.3-flash**
+  - **Content:** a 560B-total, 25B-active native multimodal hybrid-linear MoE with 1M context.
+  - **Why it's distinct:** it succeeds the catalogued Ling-3.2-flash with a new architecture (63 KDA + 9 CSA layers, native 1M context) and AA Index 30 → 41.
+  - **Notability:** comes from outside the repo. Artificial Analysis lists it independently, and mlq.ai and others covered it on Dec 25–26.
+  - **Openness:** `open_weight_permissive` (MIT).
+  - **Safety:** the card has capability benchmarks only, so `has_safety_evals: false` and no risk tags.
+  - **Date:** the HF `createdAt` (Dec 24). Press says it went public Dec 25.
+  - **Not separate rows:** the DSpark draft model (Ling-3.3-flash-dspark) is a speculative-decoding adapter, not proposed separately.
+- **UK AISI duplicate**
+  - **Content:** I read the report in full. It covers named-model monitorability results for GPT-6 Astra, GPT-6.2 Astra, Mythos 5.x and Gemini 4 Argon.
+  - **Why I proposed it:** a Grep over the `logs/` directory missed the existing row. Directory searches skip the gitignored state_summary.json; grepping the file path directly works.
+  - **No harm done:** the validator resolved it with no change (friction logged).
 
-## Task 1: Phase A candidates (11 first seen 2026-12-25)
+## Task 1: Phase A candidates (13 first seen 2026-12-26)
 
-Older entries, first seen Dec 11–24, were triaged in earlier runs. The exception is the Dec 23 Dory2.0 repos, which I picked up today through web search (see above).
-
-- **Ling 3.3 collection (`inclusionAI`):** the collection exists but has no items yet, so there was nothing to read. I'll check again next run.
+Older entries were triaged in earlier runs.
+- **Proposed:** `inclusionAI/Ling-3.3-flash`. The Ling 3.3 collection, empty yesterday, now holds it.
 - **Skipped:**
-  - HF user profiles: YuchiWang, kazukifujii, carmelog, Wangyuane.
-  - Papers: CADFlow benchmark, async-RL paper.
-  - NVIDIA PhysicsNeMo collection: physics surrogate models, out of scope.
-  - Uni-Merge Qwen3.5 0.8B merges: tiny merge artifacts, out of scope.
-  - AReaL-1.5B-Preview-Stage-1: an old repo re-surfaced by an update.
+  - HF user profiles: thilakrajs, nisten, YuanLiuuuuuu, yangmingyang040, henrytheking1993.
+  - Papers: 3DGameAgentBench, Data Foundations of Multimodal Intelligence.
+  - `tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8`: a speculative-decoding draft adapter for a catalogued model.
+  - simready discussion #138.
+  - `inclusionAI/SafeRobo`: a robot-manipulation dataset, not model documentation.
+  - `spaces/inclusionAI/cyber-jev-bench`: a benchmark Space. It renders as an empty client shell with no report text, and as a benchmark tool it has no named-model eval document to catalogue.
 
 ## Task 2: Targeted web search
 
-- **New and proposed:** Dory2.0-4B and Solar Mini 4.5.
+- **Release logs checked:** I read newaimodels.org (Dec 20–25) and llmgateway.
+  - Allowlisted releases there are all catalogued: Hy4.1 flash, GLM-5.4, Kimi K3.2 Flash, Dory2.0, GPT-6.2 Cyber, GPT-Ada.
+  - Everything else is non-allowlisted or auxiliary: Minico M1.1, SherryOmni, TRELLIS.2 Turbo, MOBIUS-1, EverWorld-Omni, Caspian OCR, ZONOS3, NeuTTS and others.
 - **Already catalogued:**
-  - GPT-Ada (addendum and access policy) and GPT-6.2 Cyber.
-  - Opus 5.6 / Sonnet 5.6.
-  - Kimi K3.2 Flash, GLM-5.4, Hy4.1 flash.
-  - Gemini Titanium (system card and access policy), the Fairwind Program, CVP and Daybreak.
-  - Amazon Ergo (model card and system card), plus the METR and SecureBio Ergo evals.
-- **Skipped earlier:** Apollo's Dec 9 "Scheming Assessments" post (judged in the 12-17 run: it names no evaluated model).
+  - Opus 5.6 / Sonnet 5.6, GPT-Live-1.2, Sound.
+  - METR's Dec 22 Ergo, alignment and control assessments.
+  - Apollo's two Dec 17 posts.
+  - Anthropic's Dec 10 AI R&D and alignment risk updates.
+- **Uncensored DeepSeek V4.1 Flash 1214 (OpenUncensored, heabsy, dealignai):** unaffiliated re-hosts, skipped.
 - **Still pending:**
-  - xAI Grok 4.8: no model ID or card.
-  - Amazon's Ergo Frontier Model Safety Report: still "forthcoming".
-  - LSVP: no expansion or dedicated program page found.
-- **Out of scope or not allowlisted:**
-  - Mistral Voxtral 3.1: auxiliary STT/TTS.
-  - EverWorld-Omni, TRELLIS.2 Turbo, MOBIUS-1, Zyphra ZONOS3 and other tracker items: publishers not allowlisted, or auxiliary models.
-  - Reflection AI's trusted-access program: Reflection is not allowlisted. This is already proposed in PROPOSALS.md (2026-12-01).
-- **Silent-org check:** I couldn't compute newest-entry dates per publisher with the allowed tools. Instead I spot-checked the small publishers: Apollo, Upstage, Poolside, Cursor, Palisade, FAR.AI and Transluce. That check found Solar Mini 4.5. Cursor is now branded Grok Build, with no new model card found.
+  - xAI Grok 4.8: still no model card or model ID (beta "after Christmas").
+  - LSVP: nothing new beyond the catalogued program page.
+  - Reflection AI's trusted-access program: not allowlisted, already in PROPOSALS.md.
+- **Silent-org spot checks:** UK AISI, xAI, SaferAI, US CAISI and Perplexity.
+  - UK AISI's newest posts (Dec 1–10) are all either catalogued or out of scope. The Dec 7 human-influence review and the Dec 2 monitorability report are catalogued. The Dec 2 monitorability primer is a general explainer and the Dec 10 best-practices post is a policy document; both are out of scope.
+  - x.ai/news returned 403 to WebFetch, so I relied on search for xAI (nothing new).
+  - CAISI/SaferAI: no new reports, only Senate hearing coverage and the FLI index.
 
 ## Task 3: Citation mining
 
-- **METR Dec 11 agents-vs-adversaries note:**
-  - It cites CVP, Daybreak and the METR HF-incident post, all already catalogued.
-  - It also cites METR's Sep 27 "basic blocking action monitor" note. That note is about METR's own eval-safety tooling with no named-model evaluation, so I skipped it.
-  - It cites a Dwarkesh Patel post and Calif. Neither publisher is allowlisted.
-- **Dory2.0 and Solar Mini 4.5:**
-  - Dory2.0 cites the "One Model to Loop Them All" recipe (a paper, not a card).
-  - Solar Mini 4.5 cites the SDA kernel paper (Kim et al.).
-  - Neither cites a new card or third-party eval.
+- **Ling-3.3-flash card:** cites only the Claude Opus 5 system card (catalogued) and AA benchmarks.
+- **Anthropic "Piloting a speed limit" (Dec 21):**
+  - It links the AI R&D Risk Update PDF on assets.claude.com. The catalogued `anthropic.com/dec-2026-aird-risk-update` already redirects to that same PDF, so nothing is needed.
+  - It links the Model 8 waiting-period policy (already a related URL).
+  - It links the Anthropic Institute "recursive self-improvement" essay. That is a trend essay with no new named-model evaluation, so I skipped it.
+  - It links a Dario Amodei personal post (not allowlisted).
 
 ## Task 4: Open issues
 
@@ -74,25 +72,35 @@ Older entries, first seen Dec 11–24, were triaged in earlier runs. The excepti
 
 ## Task 5: Blocked URLs
 
-- **Escalations, streak 5:** Hy4-flash, ERNIE-5.5-Flash-Base and ERNIE-Image are all **alive**. read_doc got HTTP 200 with full model cards.
-- **Hy4, streak 1:** also alive (HTTP 200).
+- **Alive (HTTP 200 with full cards via read_doc):**
+  - Hy4-flash, ERNIE-5.5-Flash-Base and ERNIE-Image (escalations, streak 6).
+  - Hy4 (streak 2).
 - **No status changes:** this is HF rate-limiting against Phase A.
 - **`not_found`:** empty.
 
 ## Task 6: Document updates
 
-- **Ranks 1–5 (v1304, v1056, v773, v1170, v924):** the same already-judged noise versions, skipped.
-- **v1814 (`anthropic-claude-fable-5-1-access-policy`, fetched today):** this is the only fresh version, but it sits at rank 11, outside the top-5 window, so it is left for a later run. This is the subject of the 2026-10-28 proposal.
+- **Top 5:** v1304, v1827, v1056, v773, v1170.
+  - **v1304, v1056, v773, v1170:** the same long-judged noise versions, skipped.
+  - **v1827 (`google-deepmind-gemini-helium-system-card`, new today):** skipped as noise. Its old extraction interleaves U+200B zero-width spaces and the new one drops them; the live text matches the old sentences word for word.
+  - **v1827 diff file is truncated:** it stops after 242 removed lines, with no added side and no truncation marker.
+- **Outside the window:**
+  - v1828 and v1829 (the Helium model card and evaluation doc, same fetch minute) are probably the same artifact.
+  - v1814 (`fable-5-1` access policy) is now at rank 13.
 
 ## Task 7: Friction
 
-Three entries:
-- **2026-12-25T06:27:31Z (`index_gap`):** Upstage Solar Mini 4.5 missed because the overlay entry has no index_urls.
-- **2026-12-25T06:27:45Z (`recurrence` of 2026-12-24T06:29:56Z):** HF 429 escalations, all alive.
-- **2026-12-25T06:27:46Z (`recurrence` of 2026-12-24T06:29:57Z):** stale noise versions hold the updated_docs top 5. A fresh version is stuck at rank 11.
+Five entries:
+- **2026-12-26T06:29:09Z (`recurrence` of 2026-12-25T06:27:45Z):** HF 429 escalations, all alive.
+- **2026-12-26T06:29:10Z (`recurrence` of 2026-11-12T06:27:23Z):** zero-width-only re-extraction (Helium v1827).
+- **2026-12-26T06:29:12Z (`recurrence` of 2026-10-21T06:28:26Z):** v1827 diff silently truncated.
+- **2026-12-26T06:29:14Z (`recurrence` of 2026-12-25T06:27:46Z):** stale noise versions hold the top 5.
+- **2026-12-26T06:29:16Z (`tooling`):** a directory-scoped Grep skips the gitignored state_summary.json, which led to the duplicate proposal.
 
 ## Task 8: Proposals
 
-None filed. Both root causes are already in PROPOSALS.md, and today's misses add evidence to them:
-- **2026-10-03:** overlay publishers get no index_urls.
-- **2026-10-28:** the agent cannot dismiss noise versions.
+One filed: **"Strip zero-width characters before version fingerprinting so PDF re-extractions stop minting full-document versions"** (2026-12-26).
+- It is narrower than, and complementary to, the 2026-10-28 dismissal proposal.
+- The 2026-11-04 diff-truncation proposal already covers the truncated diff, so that was not re-filed.
+
+**Recipe for future runs:** check whether a URL is already catalogued by grepping `logs/state_summary.json` by file path, not the `logs/` directory.

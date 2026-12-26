@@ -52,12 +52,12 @@
     <dt>First seen</dt>
     <dd>2026-12-19T06:29:36Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
     <dt>Notes</dt>
     <dd>Family-level row: the blocks apply to publicly released Claude models generally and first to the unnamed &#39;next Opus model&#39;; &#39;Claude&#39; records the family. Openness closed: the gated models are public-API models; the exempt internal research models are unnamed. has_safety_evals true on the basis of the AI R&amp;D risk assessment and the reported internal honesty/hallucination comparison (no numbers given). The linked December 2026 AI R&amp;D risk update is already catalogued.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20anthropic-claude-access-policy-2&amp;body=Document%3A%20anthropic-claude-access-policy-2%0AURL%3A%20https%3A//www.anthropic.com/news/expanding-safeguards-ai-research%0AFingerprint%3A%2011bad74f569fd735d2687967afc3794c468976581338d5fd1c1980d90d41d886%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20anthropic-claude-access-policy-2&amp;body=Document%3A%20anthropic-claude-access-policy-2%0AURL%3A%20https%3A//www.anthropic.com/news/expanding-safeguards-ai-research%0AFingerprint%3A%204d20dffb25c0591568ce75383133f82f402c7dff5afea2eef5609d5a0961b8eb%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -65,6 +65,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-26T06:22:12Z</td>
+          <td>text/html</td>
+          <td>170,283</td>
+          <td><code title="4d20dffb25c0591568ce75383133f82f402c7dff5afea2eef5609d5a0961b8eb">4d20dffb25c05915</code></td>
+<td><a href="https://data.systemcards.org/raw/482e16ce6f25a8292db52ebd0a7068169c34ff6d9e55ce8e828fd86da628b1e1.html" rel="nofollow" title="archived copy, sha256 482e16ce6f25a8292db52ebd0a7068169c34ff6d9e55ce8e828fd86da628b1e1">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-19T06:29:36Z</td>
           <td>text/html</td>
@@ -81,7 +88,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -99,6 +106,14 @@
               · attested notable_release=true
               · attested primary_source=true
           </div>
+          <div class="evidence">Evidence:
+<a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" rel="noopener nofollow">https://www.anthropic.com/news/expanding-safeguards-ai-research</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-26T06:22:12Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-26T06:16Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
           <div class="evidence">Evidence:
 <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" rel="noopener nofollow">https://www.anthropic.com/news/expanding-safeguards-ai-research</a>          </div>
       </li>
@@ -123,7 +138,7 @@ Why we’re limiting Claude’s AI research capabilities
 One way to boost an AI model’s capabilities is to give it more computing power. Another way is to improve its algorithms, so that it can do the same work with fewer chips. These improvements are called compute multipliers (CMs). Researchers find small ones regularly. A medium-size compute multiplier might halve the number of chips needed to train a model to a given level of capability. CMs also compound, meaning that three multipliers that each halve compute demand would, together, divide it by eight. As I’ve written before, better algorithms are a large part of why our models take much less computing power to train than people tend to assume.
 It’s relatively easy to control the spread of powerful chips, which can only be made in a few highly specialized factories. But compute multipliers are ideas. They can be found in cheap experiments, and can spread via published papers, leaks, or shared code—or simply by researchers changing jobs. Once shared, they cannot be recalled.
 Labs guard their compute multipliers closely. Discovering them has required extensive work by skilled researchers, but models are becoming better at finding them, which could let many more developers build powerful models with less compute. A multiplier that once took humans over a year to find might now be found by a state-of-the-art AI model in hours.
-There would be three main risks if anyone with a Claude account could discover compute multipliers:
+There would be three main risks if compute multipliers were readily discoverable:
 - Dangerous models could spread. We try to stop people from using Claude to build bioweapons or commit cyberattacks, but those controls are of limited use if people can simply use Claude to make a powerful new model that doesn’t refuse those requests.
 - Progress could outpace human control. Each compute multiplier leads to more capable models, which can themselves help find more multipliers. If this loop continues, it could soon become possible for models to build themselves without human intervention—without humans understanding what is happening. My co-founder Dario Amodei has said that it would be “dangerous and ill-advised” for any company to do this, and I agree. The more places this loop is running, the harder it will be to control.
 - China could catch up. The most powerful AI should be built in democracies, where there are checks on government power. US labs are rarely more than six to 12 months ahead of the best Chinese models, and that lead rests on chips and algorithms. Export controls on chips are still important, but as I mentioned, the spread of algorithms is harder to contain. Chinese labs have tried to catch up by training models on Claude’s answers. We have defenses in place that make this harder. But if those labs can use Claude to find their own compute multipliers, they don’t need to copy from us at all.
@@ -144,6 +159,6 @@ Although we can’t stop every advance from spreading, the risks of accelerating
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-25T06:27:08Z</p></footer>
+<footer><p>Data updated 2026-12-26T06:24:26Z</p></footer>
 </body>
 </html>

@@ -49,12 +49,12 @@
     <dt>First seen</dt>
     <dd>2026-12-19T06:29:35Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
     <dt>Notes</dt>
     <dd>License is OpenMDW-1.1 (permissive open model/data/weights license). Date is the HF repo createdAt (2026-12-18); the NVIDIA project page has an empty Published field. A technical report is promised &#39;soon&#39;.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-nemotron-labs-cascade-3-30b-a3b-model-card&amp;body=Document%3A%20nvidia-nemotron-labs-cascade-3-30b-a3b-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B%0AFingerprint%3A%205ca3aa8ea43b249b323e64c3919c17415f9f01ed747bdc765cf34856d1c9ff36%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-nemotron-labs-cascade-3-30b-a3b-model-card&amp;body=Document%3A%20nvidia-nemotron-labs-cascade-3-30b-a3b-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B%0AFingerprint%3A%203ec1156ecba0afc29af77e13d0bc4fcfe6023fd0c1f047fe56c71b244db484f8%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -62,6 +62,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-26T06:22:11Z</td>
+          <td>text/html</td>
+          <td>332,897</td>
+          <td><code title="3ec1156ecba0afc29af77e13d0bc4fcfe6023fd0c1f047fe56c71b244db484f8">3ec1156ecba0afc2</code></td>
+<td><a href="https://data.systemcards.org/raw/df6693bdbcda430630e533edd96b42440bc3acb76a02ae8e4229874b62db4e6f.html" rel="nofollow" title="archived copy, sha256 df6693bdbcda430630e533edd96b42440bc3acb76a02ae8e4229874b62db4e6f">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-19T06:29:35Z</td>
           <td>text/html</td>
@@ -78,7 +85,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -98,6 +105,14 @@
           </div>
           <div class="evidence">Evidence:
 <a href="https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/" rel="noopener nofollow">https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-26T06:22:11Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-26T06:16Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B" rel="noopener nofollow">https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B</a>          </div>
       </li>
     </ol>
     </details>
@@ -222,6 +237,7 @@ A dash indicates that a score is unavailable or omitted from their official repo
 | SWE Pro V2 | — | — | — | — | — | 95.3 |
 | SWE Pro V2 (Hard) | — | — | — | 77.9 | — | 79.2 |
 | DeepSWE v1.1 | — | 42.2 | — | 48.2 | 61.8 | 55.4 |
+| FrontierCode-AA 2.0 | — | 14.9 | — | 15.1 | 16.1 | 15.7 |
 | Terminal Bench 2.1 | 44.9 | 73.0 | 51.7 | 71.6 | 85.7 | 85.3 |
 | Terminal Bench 4.0 | 0 | 3.3 | — | 5.6 | 19.9 | 19.1 |
 | Terminal Bench 4.1 | 0 | — | — | — | 21.2 | 18.5 |
@@ -333,11 +349,23 @@ Please report model quality, risk, security vulnerabilities or NVIDIA AI Concern
 License
 Use of this model is governed by the OpenMDW License Agreement, version 1.1 (OpenMDW-1.1).
 - Downloads last month
-- -</pre>
+- 18,818
+Model tree for nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+Spaces using nvidia/Nemotron-Labs-Cascade-3-30B-A3B 10
+Collection including nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+Evaluation results
+- Idavidrein/gpqa · Diamond View evaluation results    leaderboard   84.8
+- datacurve/deep-swe · Deep Swe View evaluation results    leaderboard   55.4 *
+- harborframework/terminal-bench leaderboard
+- Terminalbench 4 View evaluation resultsTerminal-Bench 4.0. mini-swe-agent 2.4.6 / Claude Code 2.1.332 harness (the card does not say which produced this score), temperature 1.0, top_p 0.95.19.1 *
+- Terminalbench 4 1 View evaluation resultsTerminal-Bench 4.1. mini-swe-agent 2.4.6 / Claude Code 2.1.332 harness (the card does not say which produced this score), temperature 1.0, top_p 0.95.18.5 *
+- MathArena/aime_2026 · MathArena Aime 2026 View evaluation results    leaderboard   93.8
+- cais/hle · Hle View evaluation results      15.4 *
+- SWE-bench/SWE-bench_Multilingual · Swe Bench Multilingual Resolved View evaluation results    leaderboard   73.1 *</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-25T06:27:08Z</p></footer>
+<footer><p>Data updated 2026-12-26T06:24:26Z</p></footer>
 </body>
 </html>

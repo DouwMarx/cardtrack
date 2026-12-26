@@ -2283,3 +2283,17 @@ Use a scope note such as "INTELLECT LLM line and its technical reports. NOT: dat
 - Press: MarkTechPost, 2026-12-18.
 - The report's Safety section was read by the run's search subagent. It was not re-read by the main agent.
 
+---
+
+## 2026-12-26 — Strip zero-width characters before version fingerprinting so PDF re-extractions stop minting full-document versions
+
+**Problem.** When a PDF's text extraction alternates between interleaving U+200B zero-width spaces between words and leaving them out, the monitor stores a new version whose diff touches every line, even though the visible text is identical. The furniture classifier (RESOLVED, a4706386) does not catch it, because every line really does differ byte for byte. These versions then score thousands of `substantive_lines` and sit at the top of `updated_docs.json`:
+- google-deepmind-gemini-4-hydrogen-system-card v1304 (3795 substantive lines). It has been rank 1 every day since 2026-11-24.
+- google-deepmind-gemini-helium-system-card v1827 (3556 substantive lines), new today at rank 2. The previous extraction is full of U+200B; the live text matches the old sentences word for word (spot-checked the executive summary and section 2).
+
+Today's other two Helium versions (model card v1828, evaluation doc v1829, fetched in the same minute) are probably the same artifact. Together these versions take up two of the five task-6 slots and push real revisions down the queue (v1814 is at rank 13 today).
+
+**Suggested change.** Before fingerprinting and diffing stored text, strip format characters: U+200B, U+200C, U+200D, U+2060 and U+FEFF (Unicode category Cf). Then collapse runs of whitespace. A version whose normalized text equals the previous version's should get the same terminal label as furniture. Optionally, re-run the normalization over existing versions to retire v1304 and v1827. This is narrower than the 2026-10-28 dismissal proposal and complements it: it removes a whole class of noise deterministically, with no agent judgment needed.
+
+**Evidence.** Friction 2026-11-12T06:27:23Z and its recurrences (2026-11-24T06:27:12Z, 2026-12-12T06:27:24Z, 2026-12-26T06:29:10Z). Diff files: logs/version_diffs/google-deepmind-gemini-4-hydrogen-system-card-v1304.diff and logs/version_diffs/google-deepmind-gemini-helium-system-card-v1827.diff, whose removed lines show U+200B between words.
+

@@ -1,0 +1,239 @@
+Run this model with HF Jobs
+Run nvidia/Nemotron-Labs-Cascade-3-30B-A3B on Hugging Face's managed compute, monitor its progress, and retrieve the results when it's done.
+Paste one of these prompts into your coding agent:
+Fine-tune on my dataset
+Use HF Jobs and TRL to fine-tune https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.
+Run batch inference
+Use HF Jobs to run batch inference with https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.
+Evaluate on a benchmark
+Use HF Jobs to evaluate https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.
+Quantize for lower memory use
+Use HF Jobs to create a 4-bit version of https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.
+Instructions to use nvidia/Nemotron-Labs-Cascade-3-30B-A3B with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+- Libraries
+-  Transformers How to use nvidia/Nemotron-Labs-Cascade-3-30B-A3B with Transformers: # Use a pipeline as a high-level helper
+from transformers import pipeline
+pipe = pipeline("text-generation", model="nvidia/Nemotron-Labs-Cascade-3-30B-A3B", trust_remote_code=True)
+messages = [
+    {"role": "user", "content": "Who are you?"},
+]
+pipe(messages)# pip install -U transformers accelerate
+# Load model directly
+from transformers import AutoTokenizer, AutoModelForCausalLM
+tokenizer = AutoTokenizer.from_pretrained("nvidia/Nemotron-Labs-Cascade-3-30B-A3B", trust_remote_code=True)
+model = AutoModelForCausalLM.from_pretrained("nvidia/Nemotron-Labs-Cascade-3-30B-A3B", trust_remote_code=True, device_map="auto")
+messages = [
+    {"role": "user", "content": "Who are you?"},
+]
+inputs = tokenizer.apply_chat_template(
+	messages,
+	add_generation_prompt=True,
+	tokenize=True,
+	return_dict=True,
+	return_tensors="pt",
+).to(model.device)
+outputs = model.generate(**inputs, max_new_tokens=256)
+print(tokenizer.decode(outputs[0][inputs["input_ids"].shape[-1]:]))
+- Notebooks
+- Google Colab
+- Kaggle
+- Local Apps Settings
+-  vLLM  How to use nvidia/Nemotron-Labs-Cascade-3-30B-A3B with vLLM: Install from pip and serve model# Install vLLM from pip:
+pip install vllm
+# Start the vLLM server:
+vllm serve "nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+# Call the server using curl (OpenAI-compatible API):
+curl -X POST "http://localhost:8000/v1/chat/completions" \
+	-H "Content-Type: application/json" \
+	--data '{
+		"model": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+		"messages": [
+			{
+				"role": "user",
+				"content": "What is the capital of France?"
+			}
+		]
+	}'Use Dockerdocker model run hf.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+-  SGLang  How to use nvidia/Nemotron-Labs-Cascade-3-30B-A3B with SGLang: Install from pip and serve model# Install SGLang from pip:
+pip install sglang
+# Start the SGLang server:
+python3 -m sglang.launch_server \
+    --model-path "nvidia/Nemotron-Labs-Cascade-3-30B-A3B" \
+    --host 0.0.0.0 \
+    --port 30000
+# Call the server using curl (OpenAI-compatible API):
+curl -X POST "http://localhost:30000/v1/chat/completions" \
+	-H "Content-Type: application/json" \
+	--data '{
+		"model": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+		"messages": [
+			{
+				"role": "user",
+				"content": "What is the capital of France?"
+			}
+		]
+	}'Use Docker imagesdocker run --gpus all \
+    --shm-size 32g \
+    -p 30000:30000 \
+    -v ~/.cache/huggingface:/root/.cache/huggingface \
+    --env "HF_TOKEN=<secret>" \
+    --ipc=host \
+    lmsysorg/sglang:latest \
+    python3 -m sglang.launch_server \
+        --model-path "nvidia/Nemotron-Labs-Cascade-3-30B-A3B" \
+        --host 0.0.0.0 \
+        --port 30000
+# Call the server using curl (OpenAI-compatible API):
+curl -X POST "http://localhost:30000/v1/chat/completions" \
+	-H "Content-Type: application/json" \
+	--data '{
+		"model": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+		"messages": [
+			{
+				"role": "user",
+				"content": "What is the capital of France?"
+			}
+		]
+	}'
+-  Docker Model Runner  How to use nvidia/Nemotron-Labs-Cascade-3-30B-A3B with Docker Model Runner: docker model run hf.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+Nemotron-Labs Cascade-3-30B-A3B
+Blog · Introduction · Benchmark Results · Quick Start
+Introduction
+We introduce Nemotron-Labs Cascade-3, an open 30B Mixture-of-Experts (MoE) model with 3B activated parameters that delivers best-in-class agentic coding capabilities. To get there, we massively scaled environments and data for agentic coding, building nearly 1M environments and tasks across software engineering (SWE), terminal use, front-end coding, cybersecurity, and 3D creation. Cascade-3 builds on our earlier Nemotron-Cascade and Cascade-2 work. It is trained with Cascade RL and multi-domain on-policy distillation (MOPD).
+It is post-trained from NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16, the same base model as Nemotron-Cascade 2, and is released under the OpenMDW License Agreement, version 1.1.
+Benchmark Results
+A dash indicates that a score is unavailable or omitted from their official report.
+| Benchmark | Qwen3.6 35B-A3B | Qwen3.8 27B | Muse Glimmer-30B | Inkling2 Mini 26B-A5B (loop) | Qwen4 35B-A3B | Nemotron-Labs-Cascade-3-30B-A3B |
+|---|---|---|---|---|---|---|
+| Agentic Coding |  |  |  |  |  |  |
+| SWE Verified | 73.4 | — | 76.0 | 79.2 | — | 75.7 |
+| SWE Multilingual | 67.2 | — | 66.9 | 73.7 | — | 73.1 |
+| SWE Pro V1 | 49.5 | 61.7 | 51.2 | — | — | 59.4 |
+| SWE Pro V2 | — | — | — | — | — | 95.3 |
+| SWE Pro V2 (Hard) | — | — | — | 77.9 | — | 79.2 |
+| DeepSWE v1.1 | — | 42.2 | — | 48.2 | 61.8 | 55.4 |
+| FrontierCode-AA 2.0 | — | 14.9 | — | 15.1 | 16.1 | 15.7 |
+| Terminal Bench 2.1 | 44.9 | 73.0 | 51.7 | 71.6 | 85.7 | 85.3 |
+| Terminal Bench 4.0 | 0 | 3.3 | — | 5.6 | 19.9 | 19.1 |
+| Terminal Bench 4.1 | 0 | — | — | — | 21.2 | 18.5 |
+| NL2Repo | 29.4 | 42.3 | — | — | 51.7 | 55.6 |
+| CyberGym | 38.5 | 73.6 | — | — | — | 74.5 |
+| General Agent |  |  |  |  |  |  |
+| BrowseComp | 66.0 | 70.5 | — | — | — | 70.5 |
+| Tau3 | 67.2 | 75.5 | — | — | — | 72.9 |
+| STEM & Reasoning |  |  |  |  |  |  |
+| AIME26 | 92.7 | — | 94.7 | — | — | 93.8 |
+| LiveCodeBench v6 | 80.4 | 90.3 | — | — | — | 84.2 |
+| GPQA-Diamond | 86.0 | 89.2 | 83.5 | — | — | 84.8 |
+| HLE (no tool) | 21.4 | 30.0 | 22.0 | — | — | 15.4 |
+Evaluation Setup
+- For agentic coding, Cascade 3 supports mini-swe-agent, Claude Code, OpenCode, and OpenHands.
+- For SWE evaluations, Cascade 3 uses mini-swe-agent 2.1.0 with temperature = 1.0 andtop_p = 0.95 .
+- For terminal evaluations, Cascade 3 uses mini-swe-agent 2.4.6 and Claude Code 2.1.332 with temperature = 1.0 andtop_p = 0.95 .
+Model Architecture
+| Property | Value |
+|---|---|
+| Architecture | NemotronHForCausalLM (nemotron_h ) |
+| Total parameters | 31,577,937,344 (approximately 30B; checkpoint index metadata) |
+| Activated parameters | Approximately 3B (model designation) |
+| Layers | 52: 23 Mamba, 23 MoE, 6 attention |
+| Hidden size | 2,688 |
+| Routed experts | 128; 6 selected per token |
+| Shared experts | 1 |
+| Attention heads / KV heads | 32 / 2 |
+| Vocabulary size | 131,072 |
+| Model configuration context limit | 1,048,576 tokens |
+Quick Start
+Load nvidia/Nemotron-Labs-Cascade-3-30B-A3B directly from the Hugging Face Hub.
+Chat Template
+from transformers import AutoTokenizer
+model_id = "nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+messages = [
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "Explain how to diagnose and fix a failing unit test."},
+]
+# Thinking mode (the template default).
+prompt_thinking = tokenizer.apply_chat_template(
+    messages, tokenize=False, add_generation_prompt=True, enable_thinking=True,
+)
+# Instruct mode: opens the assistant turn with an empty reasoning block.
+prompt_instruct = tokenizer.apply_chat_template(
+    messages, tokenize=False, add_generation_prompt=True, enable_thinking=False,
+)
+The template uses ChatML message boundaries (<|im_start|> and <|im_end|>). The generation prompt ends with <think> in thinking mode and <think></think> in instruct mode. Reasoning and the final answer are separated by </think>.
+For multi-turn conversations, the template retains prior reasoning by default. Pass truncate_history_thinking=True to remove reasoning from assistant turns before the most recent user message while retaining their final responses. Assistant reasoning can be supplied inside the content field using <think>...</think> or in a separate reasoning_content field.
+vLLM Setup
+Install vllm>=0.25.1 and the Hugging Face CLI (hf). The command below downloads the model’s nano_v3 reasoning parser and starts the server on one GPU.
+MODEL_ID=nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+PARSER_PATH=$(hf download "$MODEL_ID" scripts/nano_v3_reasoning_parser.py)
+export CUDA_VISIBLE_DEVICES=0
+export VLLM_USE_DEEP_GEMM=0
+vllm serve "$MODEL_ID" \
+  --served-model-name nemotron-cascade-3 \
+  --host 127.0.0.1 \
+  --port 8000 \
+  --tensor-parallel-size 1 \
+  --dtype bfloat16 \
+  --gpu-memory-utilization 0.85 \
+  --max-model-len 1048576 \
+  --attention-backend FLASH_ATTN \
+  --compilation-config '{"cudagraph_capture_sizes":[1,2,4,8,16,32,64,128,256],"cudagraph_mode":"PIECEWISE","pass_config":{"fuse_allreduce_rms":false}}' \
+  --enable-prefix-caching \
+  --kv-cache-dtype auto \
+  --logprobs-mode raw_logprobs \
+  --mamba-cache-mode align \
+  --reasoning-parser nano_v3 \
+  --reasoning-parser-plugin "$PARSER_PATH" \
+  --mamba-ssm-cache-dtype float32 \
+  --max-logprobs 32 \
+  --max-num-batched-tokens 32768 \
+  --max-num-seqs 512 \
+  --moe-backend flashinfer_cutlass \
+  --default-chat-template-kwargs '{"enable_thinking":true,"truncate_history_thinking":false}' \
+  --trust-remote-code \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen3_coder \
+  --generation-config vllm \
+  --override-generation-config '{"temperature":1.0,"top_p":0.95,"top_k":-1}'
+The server exposes an OpenAI-compatible endpoint at http://localhost:8000/v1. Set the model field in API requests to nemotron-cascade-3. The server defaults to temperature=1.0, top_p=0.95, and top_k=-1 (disabled).
+Testing Datasets:
+Data Collection Method by dataset
+- Hybrid: Automated, Manually-Collected, Synthetic
+Labeling Method by dataset
+- Hybrid: Automated, Manually-Labeled, Synthetic Properties: This corpus comprises a mix of high-quality standard benchmarks and test suites for modern agentic AI. These benchmarks test model capabilities on tasks such as tool-calling and instruction following.
+Evaluation Datasets:
+Data Collection Method by dataset
+- Hybrid: Automated, Manually-Collected, Synthetic
+Labeling Method by dataset
+- Hybrid: Automated, Manually-Labeled, Synthetic Properties: This corpus comprises a mix of high-quality standard benchmarks and test suites for modern agentic AI. These benchmarks test model capabilities on tasks such as tool-calling and instruction following.
+Inference
+- Acceleration Engine: PyTorch
+- Test Hardware:
+  - NVIDIA Hopper
+    - 1-8x H100
+    - 1-8x H200
+  - NVIDIA Blackwell
+    - GB200
+- NVIDIA Hopper
+Ethical Considerations
+NVIDIA believes Trustworthy AI is a shared responsibility and we have established policies and practices to enable development for a wide array of AI applications. Developers should work with their internal model team to ensure this model meets requirements for the relevant industry and use case and addresses unforeseen product misuse.
+We advise against circumvention of any provided safety guardrails contained in the Model without a substantially similar guardrail appropriate for your use case. For more details: Safety and Explainability Subcards.
+For more detailed information on ethical considerations for this model, please see the Model Card++ Bias, and Privacy Subcards.
+Please report model quality, risk, security vulnerabilities or NVIDIA AI Concerns here.
+License
+Use of this model is governed by the OpenMDW License Agreement, version 1.1 (OpenMDW-1.1).
+- Downloads last month
+- 18,818
+Model tree for nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+Spaces using nvidia/Nemotron-Labs-Cascade-3-30B-A3B 10
+Collection including nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+Evaluation results
+- Idavidrein/gpqa · Diamond View evaluation results    leaderboard   84.8
+- datacurve/deep-swe · Deep Swe View evaluation results    leaderboard   55.4 *
+- harborframework/terminal-bench leaderboard
+- Terminalbench 4 View evaluation resultsTerminal-Bench 4.0. mini-swe-agent 2.4.6 / Claude Code 2.1.332 harness (the card does not say which produced this score), temperature 1.0, top_p 0.95.19.1 *
+- Terminalbench 4 1 View evaluation resultsTerminal-Bench 4.1. mini-swe-agent 2.4.6 / Claude Code 2.1.332 harness (the card does not say which produced this score), temperature 1.0, top_p 0.95.18.5 *
+- MathArena/aime_2026 · MathArena Aime 2026 View evaluation results    leaderboard   93.8
+- cais/hle · Hle View evaluation results      15.4 *
+- SWE-bench/SWE-bench_Multilingual · Swe Bench Multilingual Resolved View evaluation results    leaderboard   73.1 *

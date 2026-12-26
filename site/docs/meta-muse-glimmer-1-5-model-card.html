@@ -55,12 +55,12 @@
     <dt>First seen</dt>
     <dd>2026-12-19T06:29:32Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
     <dt>Notes</dt>
     <dd>Released under Apache 2.0 (stated on the card and blog). Privacy evaluation is described without numbers, so societal_harm is not tagged (unlike the Glimmer 1.0 row). Date from the blog post; HF repo was created 2026-12-10 but made public with the announcement.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20meta-muse-glimmer-1-5-model-card&amp;body=Document%3A%20meta-muse-glimmer-1-5-model-card%0AURL%3A%20https%3A//huggingface.co/meta-models/Muse-Glimmer-1.5-30B%0AFingerprint%3A%202797d1f62cd877813f81790ca2ab0c207b7470786cda6d525482efd7ede233dd%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20meta-muse-glimmer-1-5-model-card&amp;body=Document%3A%20meta-muse-glimmer-1-5-model-card%0AURL%3A%20https%3A//huggingface.co/meta-models/Muse-Glimmer-1.5-30B%0AFingerprint%3A%20721a39a0535e35b159568bfff0e3ec37f0eb79f52b425e3656a8ae45ce99eee7%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -68,6 +68,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-26T06:22:10Z</td>
+          <td>text/html</td>
+          <td>377,562</td>
+          <td><code title="721a39a0535e35b159568bfff0e3ec37f0eb79f52b425e3656a8ae45ce99eee7">721a39a0535e35b1</code></td>
+<td><a href="https://data.systemcards.org/raw/527ddfff896f199c1a75091ee5dbd335002c07e0c6a80bb28b7a9ad820d6461c.html" rel="nofollow" title="archived copy, sha256 527ddfff896f199c1a75091ee5dbd335002c07e0c6a80bb28b7a9ad820d6461c">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-19T06:29:32Z</td>
           <td>text/html</td>
@@ -84,7 +91,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -104,6 +111,14 @@
           </div>
           <div class="evidence">Evidence:
 <a href="https://research.meta.ai/blog/muse-glimmer-1-5" rel="noopener nofollow">https://research.meta.ai/blog/muse-glimmer-1-5</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-26T06:22:10Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-26T06:16Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" rel="noopener nofollow">https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B</a>          </div>
       </li>
     </ol>
     </details>
@@ -162,6 +177,8 @@ inputs = processor.apply_chat_template(
 ).to(model.device)
 outputs = model.generate(**inputs, max_new_tokens=256)
 print(processor.decode(outputs[0][inputs[&#34;input_ids&#34;].shape[-1]:]))
+- Inference
+- HuggingChat
 - Notebooks
 - Google Colab
 - Kaggle
@@ -404,11 +421,22 @@ All artifacts are released under Apache 2.0:
 | Perception encoder | Frozen ViT-G/14 vision encoder (~1.8B params) |
 Where to send questions or comments about the model: Please provide any feedback, comments or bug reports on the model through the Hugging Face page at https://huggingface.co/meta-models/ or through email at museoss@meta.com. For more technical information about generation parameters and recipes for how to use Muse Glimmer 1.5 in applications, please see the developer documentation.
 - Downloads last month
-- 3</pre>
+- 64,525
+Model tree for meta-models/Muse-Glimmer-1.5-30B
+Spaces using meta-models/Muse-Glimmer-1.5-30B 26
+Collection including meta-models/Muse-Glimmer-1.5-30B
+Papers for meta-models/Muse-Glimmer-1.5-30B
+DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression
+Perception Encoder: The best visual embeddings are not at the output of the network
+Evaluation results
+- datacurve/deep-swe · Deep Swe View evaluation results leaderboard
+- likaixin/ScreenSpot-Pro · Overall leaderboard
+- Original setting: no tools, single turn, all 1,581 examples, pass@1 averaged over 4 attempts; screenshots capped at 4,096 px. View evaluation results
+- With Python tool (VCoT Python/bash tool-use harness), all 1,581 examples, pass@1 averaged over 4 attempts; screenshots capped at 4,096 px. View evaluation results</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-25T06:27:08Z</p></footer>
+<footer><p>Data updated 2026-12-26T06:24:26Z</p></footer>
 </body>
 </html>

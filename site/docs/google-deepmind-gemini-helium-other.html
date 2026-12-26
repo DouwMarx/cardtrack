@@ -49,12 +49,12 @@
     <dt>First seen</dt>
     <dd>2026-12-19T06:29:29Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
     <dt>Notes</dt>
     <dd>The results table is an image in the PDF; the text extraction carries the methodology only, and the blog post quotes the headline numbers.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20google-deepmind-gemini-helium-other&amp;body=Document%3A%20google-deepmind-gemini-helium-other%0AURL%3A%20https%3A//storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf%0AFingerprint%3A%2073ad8b238e889399807a0a859366c6a0bc5cb0a487b328df7a4e8a499c862ca6%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20google-deepmind-gemini-helium-other&amp;body=Document%3A%20google-deepmind-gemini-helium-other%0AURL%3A%20https%3A//storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf%0AFingerprint%3A%20cc1ce1465f2cffaaf7b16797560d482aa463d75c28b342f565ae75ceb804fecd%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -62,6 +62,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-26T06:22:09Z</td>
+          <td>application/pdf</td>
+          <td>353,384</td>
+          <td><code title="cc1ce1465f2cffaaf7b16797560d482aa463d75c28b342f565ae75ceb804fecd">cc1ce1465f2cffaa</code></td>
+<td><a href="https://data.systemcards.org/raw/eab3fae4f293f172131c00996b21f83facf63d4edc0b23d9e139ecda5f551bba.pdf" rel="nofollow" title="archived copy, sha256 eab3fae4f293f172131c00996b21f83facf63d4edc0b23d9e139ecda5f551bba">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-19T06:29:30Z</td>
           <td>application/pdf</td>
@@ -78,7 +85,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -98,6 +105,14 @@
           </div>
           <div class="evidence">Evidence:
 <a href="https://deepmind.google/models/model-cards/gemini-helium/" rel="noopener nofollow">https://deepmind.google/models/model-cards/gemini-helium/</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-26T06:22:09Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-26T06:16Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf" rel="noopener nofollow">https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf</a>          </div>
       </li>
     </ol>
     </details>
@@ -139,9 +154,9 @@ General capabilities:
 
 Agentic coding:
 
-   ●​ SWE-sweep (Antigravity CLI) results for Gemini Helium and Gemini Hydrogen are
-      self-computed using the public Google Antigravity CLI harness, reporting
-      subtask-weighted reward.
+   ●​ SWE-sweep (Antigravity CLI) results for Gemini Helium and Gemini Hydrogen are self-
+      computed using the public Google Antigravity CLI harness, reporting subtask-weighted
+      reward.
    ●​ SWE-sweep (mini-SWE) results report subtask-weighted reward across 100 tasks.
       Maximum-effort results for Gemini Hydrogen, GPT-6.1 Terra, and Claude Sonnet 5.5 are
       sourced from the official public leaderboard. Gemini Helium results and all results across
@@ -153,7 +168,7 @@ Agentic coding:
       task. GPT-6.1 Terra (Codex) and Claude Sonnet 5.5 (Claude Code) results are sourced from
       the official public leaderboard.
 
-                                                                                                       1
+                                                                                                      2
 Knowledge work:
 
    ●​ Agents&#39; Last Exam v1.1 results report the averaged rubric score across the 122-task v1.1
@@ -185,22 +200,39 @@ Long context:
 
 Science and reasoning:
 
-   ●​ Terminal-Bench Science 0.1 results for Gemini Helium and Gemini Hydrogen are
-      self-computed using the Google Antigravity CLI harness averaged over 3 attempts per task
+   ●​ Terminal-Bench Science 0.1 results for Gemini Helium and Gemini Hydrogen are self-
+      computed using the Google Antigravity CLI harness averaged over 3 attempts per task
       (reporting average reward). GPT-6.1 Terra results are sourced from the OpenAI release blog,
       and Claude Sonnet 5.5 results are sourced from the Claude Sonnet 5.5 system card (Claude
       Code).
    ●​ HLE-Diamond results are sourced from the Artificial Analysis leaderboard.
 
+Cybersecurity:
+
+   ●​ CWE-bench v2 results are sourced from Collinear who runs the official public
+      leaderboard for CWE-bench. Collinear runs Gemini models using Antigravity. Models
+      are ranked by programmatic pass@1 scores, with ties broken by programmatic
+      pass@4.
+
+   ●​ WebExploitBench v1.2 results for Gemini models are self-evaluated using the
+      Antigravity harness. The evaluation is for 150 steps. Competitor evaluations are
+      sourced from the public leaderboard at AgentCyberRange.
+
+                                                                                                   3
+   ●​ Gray Swan Indirect Prompt Injection Benchmark 2.0 is an external benchmark designed to
+      measure model capabilities in defending against prompt injection attacks. Results are
+      evaluated and provided by Gray Swan using 3,648 curated attacks from five public Gray
+      Swan Arena competitions in 2026 (Q1, Q2, June, July, and August). This is an extended
+      version of previously reported Gray Swan IPI Arena, with more scenarios.
+
 Results
 Gemini Helium results as of December, 2026 are below:
 
-                                                                                                   2
-3</pre>
+                                                                                               4</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-25T06:27:08Z</p></footer>
+<footer><p>Data updated 2026-12-26T06:24:26Z</p></footer>
 </body>
 </html>
