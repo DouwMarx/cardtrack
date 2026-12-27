@@ -1,70 +1,55 @@
-# Run report — 2026-12-26T06:16Z-local
+# Run report — 2026-12-27T06:20Z-local
 
-The last agent success was 2026-12-25T06:28Z, so the search used the 72 h minimum window (since 2026-12-23). Today is Saturday (UTC), so there was no retrospective sweep.
+The last agent success was 2026-12-26T06:30Z, so the search used the 72 h minimum window (since 2026-12-24). Today is Sunday (UTC), so there was no retrospective sweep.
 
-Two proposals were submitted: one add was **written** and one add came back **duplicate**. No field updates, status changes or annotations were made.
+Two adds were submitted and both were **written**. No field updates, status changes or annotations were made. One proposal and one friction entry were filed.
 
 ## Proposals and validator verdicts
 
 | Action | Target | Verdict |
 |---|---|---|
-| add | inclusionAI, Ling-3.3-flash model card (HF, repo created 2026-12-24) | **written**: `inclusion-ai-ling-3-3-flash-model-card` (doc 591, v1834) |
-| add | UK AISI, "Evidence & Trends in AI Monitorability" technical report (2026-12-02) | **duplicate** (`fingerprint_already_stored`): already catalogued as `uk-aisi-gpt-6-astra-independent-eval-2`, same URL |
+| add | Tencent Hy, **Hy4 System Card** (PDF, 2026-11-20) | **written**: `tencent-hunyuan-hy4-system-card` (doc 592, v1842) |
+| add | Fangcun AI, **Kimi K3.2 Flash Frontier AI Safety Evaluation Report** (PDF, December 2026) | **written**: `fangcun-ai-kimi-k3-2-flash-independent-eval` (doc 593, v1843) |
 
 **Notes on the adds:**
-- **Ling-3.3-flash**
-  - **Content:** a 560B-total, 25B-active native multimodal hybrid-linear MoE with 1M context.
-  - **Why it's distinct:** it succeeds the catalogued Ling-3.2-flash with a new architecture (63 KDA + 9 CSA layers, native 1M context) and AA Index 30 → 41.
-  - **Notability:** comes from outside the repo. Artificial Analysis lists it independently, and mlq.ai and others covered it on Dec 25–26.
-  - **Openness:** `open_weight_permissive` (MIT).
-  - **Safety:** the card has capability benchmarks only, so `has_safety_evals: false` and no risk tags.
-  - **Date:** the HF `createdAt` (Dec 24). Press says it went public Dec 25.
-  - **Not separate rows:** the DSpark draft model (Ling-3.3-flash-dspark) is a speculative-decoding adapter, not proposed separately.
-- **UK AISI duplicate**
-  - **Content:** I read the report in full. It covers named-model monitorability results for GPT-6 Astra, GPT-6.2 Astra, Mythos 5.x and Gemini 4 Argon.
-  - **Why I proposed it:** a Grep over the `logs/` directory missed the existing row. Directory searches skip the gitignored state_summary.json; grepping the file path directly works.
-  - **No harm done:** the validator resolved it with no change (friction logged).
+- **Hy4 System Card**
+  - **Content:** an 80-page frontier safety card covering cyber, bio/CBRNE, general safety, agentic safety, misalignment and capabilities. General safety includes bias, mental health, child safety and hallucination. External testers are ALICE and Fangcun AI.
+  - **Tags:** all five risk domains.
+  - **Openness:** `open_weight_restrictive` (Tencent Hy License).
+  - **Date:** 2026-11-20, the open-weight release day reported in press. The PDF itself says only "2026-11".
+  - **Long-standing gap now closed:** runs from 2026-11-20 to 11-23 logged friction because `hy.tencent.ai/Hy4_system_card.pdf` served only an SPA shell. Today Fangcun's research index linked a working CDN copy at `cdn-front.hy.tencent.ai/common-files/Hy4_system_card.pdf`. I read that copy in full; the TOC and summary match the card the press describes.
+- **Fangcun Kimi K3.2 Flash report**
+  - **Content:** a pre-release third-party evaluation done at Moonshot's invitation. It runs 20 tests across cyber, CBRN, loss of control, harmful manipulation and adversarial robustness, and compares K3.2 Flash with K3.1 Pro, K3 and K2.7 Code.
+  - **Tags:** cyber, cbrn, loss_of_control, harmful_manipulation.
+  - **Openness:** omitted. K3.2 Flash is live in Moonshot's apps, but its API and weights are only announced as "coming weeks".
+  - **Date:** submitted as **null**. The EN and ZH pages say only "December 2026 / 2026 年 12 月", and the PDF has no date. It must fall between 2026-12-21 (the model's release) and 2026-12-27. The validator wrote the row anyway, so the null date may need operator attention.
+  - **Allowlist status:** this is Fangcun's second named-model report. The sources.yaml note says "Re-review at report 2", so that review is now due.
 
-## Task 1: Phase A candidates (13 first seen 2026-12-26)
+## Task 1: Phase A candidates (22 first seen 2026-12-27)
 
 Older entries were triaged in earlier runs.
-- **Proposed:** `inclusionAI/Ling-3.3-flash`. The Ling 3.3 collection, empty yesterday, now holds it.
-- **Skipped:**
-  - HF user profiles: thilakrajs, nisten, YuanLiuuuuuu, yangmingyang040, henrytheking1993.
-  - Papers: 3DGameAgentBench, Data Foundations of Multimodal Intelligence.
-  - `tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8`: a speculative-decoding draft adapter for a catalogued model.
-  - simready discussion #138.
-  - `inclusionAI/SafeRobo`: a robot-manipulation dataset, not model documentation.
-  - `spaces/inclusionAI/cyber-jev-bench`: a benchmark Space. It renders as an empty client shell with no report text, and as a benchmark tool it has no named-model eval document to catalogue.
+- **Proposed:** the two adds above.
+- **Skipped (Fangcun index):**
+  - `fangcunleap.com/en/research/hy4` (and the ZH page): Fangcun's summary of findings published inside Tencent's card. It is not a separate report, so it is recorded as a related URL on the Hy4 row.
+  - DeepSeek V4.1 Flash-1017 EN/ZH pages and the ZH PDF: the report is already catalogued (`fangcun-ai-deepseek-v4-1-flash-1017-independent-eval`).
+  - The CAC governance framework, the EU AI Act (EUR-Lex) and the AEF-1 PDF: cited policy documents, not model documentation.
+  - The Fangcun index entries all show first_seen today, including the old ones. The page was probably restructured.
+- **Skipped (other):**
+  - NVIDIA: `nvchaoscat` profile; SoloSpec collection (speculative-decoding adapters).
+  - inclusionAI: `hy2628982280` profile; Uni-merge collection and the six Uni-Merge Qwen3.5/Qwen4 GGUF and merge repos (training-free merges and quants of third-party models, out of scope).
 
 ## Task 2: Targeted web search
 
-- **Release logs checked:** I read newaimodels.org (Dec 20–25) and llmgateway.
-  - Allowlisted releases there are all catalogued: Hy4.1 flash, GLM-5.4, Kimi K3.2 Flash, Dory2.0, GPT-6.2 Cyber, GPT-Ada.
-  - Everything else is non-allowlisted or auxiliary: Minico M1.1, SherryOmni, TRELLIS.2 Turbo, MOBIUS-1, EverWorld-Omni, Caspian OCR, ZONOS3, NeuTTS and others.
-- **Already catalogued:**
-  - Opus 5.6 / Sonnet 5.6, GPT-Live-1.2, Sound.
-  - METR's Dec 22 Ergo, alignment and control assessments.
-  - Apollo's two Dec 17 posts.
-  - Anthropic's Dec 10 AI R&D and alignment risk updates.
-- **Uncensored DeepSeek V4.1 Flash 1214 (OpenUncensored, heabsy, dealignai):** unaffiliated re-hosts, skipped.
-- **Still pending:**
-  - xAI Grok 4.8: still no model card or model ID (beta "after Christmas").
-  - LSVP: nothing new beyond the catalogued program page.
-  - Reflection AI's trusted-access program: not allowlisted, already in PROPOSALS.md.
-- **Silent-org spot checks:** UK AISI, xAI, SaferAI, US CAISI and Perplexity.
-  - UK AISI's newest posts (Dec 1–10) are all either catalogued or out of scope. The Dec 7 human-influence review and the Dec 2 monitorability report are catalogued. The Dec 2 monitorability primer is a general explainer and the Dec 10 best-practices post is a policy document; both are out of scope.
-  - x.ai/news returned 403 to WebFetch, so I relied on search for xAI (nothing new).
-  - CAISI/SaferAI: no new reports, only Senate hearing coverage and the FLI index.
+- **Release logs:** newaimodels.org for Dec 24–26. Every allowlisted release there (Hy4.1 flash, Ling-3.3-flash) is catalogued. The rest are non-allowlisted or auxiliary (Veritas Sans, Minico M1.1, SherryOmni, TRELLIS.2 Turbo, MOBIUS-1).
+- **Restricted-access programs:** Gemini Titanium/Fairwind, GPT-Ada/Voyager and LSVP are all catalogued, with no LSVP expansion news. Reflection Beam is already in PROPOSALS.md.
+- **xAI Grok 4.8:** still no model card or model ID. The beta was switched to a 1.8T looped model on Dec 24–25.
+- **Evaluators:** METR (Dec 22) and Apollo (Dec 17) are already catalogued.
+- **New non-allowlisted evaluator:** Neo Research (Singapore), "Evaluating Kimi K3 for Misalignment Risks" (September 2026). I read the PDF in full and filed an allowlist proposal (Task 8).
 
 ## Task 3: Citation mining
 
-- **Ling-3.3-flash card:** cites only the Claude Opus 5 system card (catalogued) and AA benchmarks.
-- **Anthropic "Piloting a speed limit" (Dec 21):**
-  - It links the AI R&D Risk Update PDF on assets.claude.com. The catalogued `anthropic.com/dec-2026-aird-risk-update` already redirects to that same PDF, so nothing is needed.
-  - It links the Model 8 waiting-period policy (already a related URL).
-  - It links the Anthropic Institute "recursive self-improvement" essay. That is a trend essay with no new named-model evaluation, so I skipped it.
-  - It links a Dario Amodei personal post (not allowlisted).
+- **Hy4 card:** it cites ALICE (alice.io) and Fangcun as external testers. Their results appear only inside Tencent's card, and ALICE has no standalone report to catalogue. Hy4 preview is catalogued.
+- **Kimi report:** its references are benchmarks and frameworks only, so there was nothing to propose.
 
 ## Task 4: Open issues
 
@@ -72,35 +57,18 @@ Older entries were triaged in earlier runs.
 
 ## Task 5: Blocked URLs
 
-- **Alive (HTTP 200 with full cards via read_doc):**
-  - Hy4-flash, ERNIE-5.5-Flash-Base and ERNIE-Image (escalations, streak 6).
-  - Hy4 (streak 2).
-- **No status changes:** this is HF rate-limiting against Phase A.
-- **`not_found`:** empty.
+`blocked_escalations`, `phase_a_summary.blocked` and `not_found` are all empty.
 
 ## Task 6: Document updates
 
-- **Top 5:** v1304, v1827, v1056, v773, v1170.
-  - **v1304, v1056, v773, v1170:** the same long-judged noise versions, skipped.
-  - **v1827 (`google-deepmind-gemini-helium-system-card`, new today):** skipped as noise. Its old extraction interleaves U+200B zero-width spaces and the new one drops them; the live text matches the old sentences word for word.
-  - **v1827 diff file is truncated:** it stops after 242 removed lines, with no added side and no truncation marker.
-- **Outside the window:**
-  - v1828 and v1829 (the Helium model card and evaluation doc, same fetch minute) are probably the same artifact.
-  - v1814 (`fable-5-1` access policy) is now at rank 13.
+- **Top 5:** v1304, v1827, v1056, v773, v1170. All were judged noise in earlier runs, and v1827 was zero-width-only yesterday.
+- **Re-check of v1056 (Fangcun DeepSeek eval):** it is PDF figure and TOC re-extraction (page numbers, scattered figure-label characters). No annotations were made.
 
 ## Task 7: Friction
 
-Five entries:
-- **2026-12-26T06:29:09Z (`recurrence` of 2026-12-25T06:27:45Z):** HF 429 escalations, all alive.
-- **2026-12-26T06:29:10Z (`recurrence` of 2026-11-12T06:27:23Z):** zero-width-only re-extraction (Helium v1827).
-- **2026-12-26T06:29:12Z (`recurrence` of 2026-10-21T06:28:26Z):** v1827 diff silently truncated.
-- **2026-12-26T06:29:14Z (`recurrence` of 2026-12-25T06:27:46Z):** stale noise versions hold the top 5.
-- **2026-12-26T06:29:16Z (`tooling`):** a directory-scoped Grep skips the gitignored state_summary.json, which led to the duplicate proposal.
+One entry:
+- **2026-12-27T06:29:04Z (`recurrence` of 2026-12-25T06:27:46Z):** the top 5 is again entirely noise versions.
 
 ## Task 8: Proposals
 
-One filed: **"Strip zero-width characters before version fingerprinting so PDF re-extractions stop minting full-document versions"** (2026-12-26).
-- It is narrower than, and complementary to, the 2026-10-28 dismissal proposal.
-- The 2026-11-04 diff-truncation proposal already covers the truncated diff, so that was not re-filed.
-
-**Recipe for future runs:** check whether a URL is already catalogued by grepping `logs/state_summary.json` by file path, not the `logs/` directory.
+One filed: **"Allowlist Neo Research (Singapore evaluator; Kimi K3 misalignment evaluation uncatalogued)"** (2026-12-27).

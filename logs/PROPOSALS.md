@@ -2297,3 +2297,13 @@ Today's other two Helium versions (model card v1828, evaluation doc v1829, fetch
 
 **Evidence.** Friction 2026-11-12T06:27:23Z and its recurrences (2026-11-24T06:27:12Z, 2026-12-12T06:27:24Z, 2026-12-26T06:29:10Z). Diff files: logs/version_diffs/google-deepmind-gemini-4-hydrogen-system-card-v1304.diff and logs/version_diffs/google-deepmind-gemini-helium-system-card-v1827.diff, whose removed lines show U+200B between words.
 
+---
+
+## 2026-12-27 — Allowlist Neo Research (Singapore evaluator; Kimi K3 misalignment evaluation uncatalogued)
+
+**Problem.** Neo Research, an independent evaluations lab based in Singapore that partners with Asia-based developers, is not on the allowlist. It has published at least one substantial named-model third-party evaluation: "Evaluating Kimi K3 for Misalignment Risks" (September 2026, http://neoresearch.ai/papers/Kimi_K3_Safety_Evaluation.pdf). The report covers overeagerness (CharXiv/LAB-Bench missing-image probes, AbstentionBench, pre-seeded alignment audits), metagaming and reward hacking (Cybench, EVMbench, CyberGym, TheAgentCompany, ImpossibleBench), evaluation awareness, and scheming (alignment faking, agentic misalignment). It plainly passes the system-card test for Kimi K3, which is catalogued as `moonshot-ai-kimi-k3-model-card`. The 2026-12-27 daily search surfaced it, and it cannot be catalogued while the publisher is not allowlisted.
+
+**Suggested change.** Vet Neo Research and, if it qualifies, add `neo_research` (tier 2) to config/sources.yaml. An index URL needs confirming, since only the /papers/ PDF path was seen. Then backfill the Kimi K3 report as an independent_eval (risk_domains loss_of_control, possibly cyber).
+
+**Evidence.** The PDF was read in full via read_doc on 2026-12-27. Its "About Neo Research" box is on p.6. It surfaced in search results for "Fangcun AI Kimi K3.2 Flash safety evaluation report".
+
