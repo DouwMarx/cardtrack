@@ -1,0 +1,17 @@
+[
+ {
+  "slug": "google-deepmind-gemini-helium-system-card",
+  "version": 1827,
+  "category": "content_minor",
+  "score_change": true,
+  "license_change": false,
+  "safety_related": true,
+  "model_scope_change": false,
+  "correction": false,
+  "growth_direction": "grew",
+  "summary": "PDF re-extracted (zero-width spaces removed); only real edit: WebExploitBench v1.2 paragraph drops Neon/Carbon comparison, adds 500-step qualifier and new 150-step 47.2% vs Hydrogen 35.6%.",
+  "safety_implication": "Offensive-cyber capability result (autonomous vulnerability discovery/exploitation) re-framed: Helium's 48.86% now qualified as 500-step, comparison to Neon/Carbon removed, new 150-step figure added.",
+  "notable": "A published cyber-capability benchmark comparison against Gemini Neon and Carbon was silently removed and replaced with a step-budget caveat and a Hydrogen-only comparison, with no erratum or change note.",
+  "confidence": "high"
+ }
+]

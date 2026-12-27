@@ -1,0 +1,17 @@
+[
+ {
+  "slug": "openai-gpt-6-2-november-23-system-card",
+  "version": 1723,
+  "category": "content_major",
+  "score_change": true,
+  "license_change": false,
+  "safety_related": true,
+  "model_scope_change": false,
+  "correction": false,
+  "growth_direction": "grew",
+  "summary": "Added Change log (Dec 14, 2026) and new Section 6 'Agentic Capabilities in ChatGPT' with improper-action evals, agentic safe-completion tables, and agent safeguards; pages renumbered.",
+  "safety_implication": "Agentic ChatGPT results added: GPT-6.2 (Nov 23) beats Sol on self-harm (95.4% vs 87.0%) but shows a modest increase in adversarial consumer-task failures.",
+  "notable": "OpenAI appended a dated change log and a full agentic-deployment safety appendix to an already-published system card rather than issuing a new card.",
+  "confidence": "high"
+ }
+]

@@ -627,3 +627,54 @@ the day at the same request count; in the reverse order it mints furniture faste
   gained item 3 (Skydive appendix, A160) and item 2 now covers four pages including the Covered Models retention
   policy; the cyber-access table gained A155, A156, A163, A164. `out/scratch/rawcheck_1220.py` is this run's
   raw-capture check. No overrides were added: every substantive label this week matched the diff and the raw captures.
+
+## 19. Additions from 2026-12-27 (standing report, snapshot 2026-12-27T02:00Z after the 26 December run)
+
+- **The daily new-version cap dropped the same four documents twice.** On 2026-12-25 the monitor rejected
+  `new_version` for Nemotron 3 Super 120B, Cosmos3 Super, Cosmos3 Edge and Epoch's InnovationEval page with reason
+  `cap_exceeded: max_new_versions_per_run (rolling 24h)`, exactly the four it rejected on 2026-12-19 (section 18),
+  plus Nemotron 3 Ultra; on 2026-12-20 it rejected two alignment.openai.com incident reports for the same reason.
+  None of the seven changes is stored as of the snapshot, so the next stored pair for each will span at least two
+  edits. 39 of the 52 `new_version` rejections in the history carry this reason (13 in August, 10 in September, 5 in
+  October, 11 in December). Same proposal as section 18: separate caps for additions and re-fetch versions, or exempt
+  fingerprint-triggered versions of already-tracked documents from the add cap.
+- **Drift annotation wrong on 2 of 12, both access-policy pages, both substantive.** The monitor annotated the CVP
+  help-centre article v1661 to v1796 and the Fairwind Program page v1672 to v1815 as "Deleted lines found verbatim in
+  the new raw capture". `out/scratch/rawcheck_1227.py`: the CVP pair has two deleted lines absent from the new raw and
+  one added line absent from the old (the Opus 5.6 ZDR sentence), on top of in-place rewrites of the tier list and the
+  API-key control (A174); the Fairwind pair's added sentence "Read the Titanium Safety and Security Report here" is not
+  in the old raw capture at all (A175). The other ten annotated pairs were genuine: Epoch's sidebar card blurbs
+  changed, the Hacker-Opus post swapped colons for full stops, and the Fable 5.1 announcement's footnotes are in both
+  raw captures. 91 versions ever carry the note; 16 are substantive publisher edits. The rule proposed in sections 7
+  to 18 (emit the note only when the dropped lines are the whole diff and every dropped line is in the new raw) would
+  have suppressed both false annotations this week.
+- **A re-extracted PDF hid a real edit from the daily agent.** The Gemini Helium Safety & Security Report PDF
+  (v1703, 5.24 MB, fetched 19 December) was replaced by a 5.90 MB file (v1827, 26 December) whose text extracts
+  without the U+200B zero-width spaces of the first. The line diff is a full replacement (2,261 removed, 2,263 added);
+  the daily agent judged it "only drops the zero-width spaces" (friction 2026-12-26). A sentence-level comparison with
+  all whitespace removed finds exactly one changed passage: the WebExploitBench paragraph lost its comparison with
+  Gemini Neon and Gemini Carbon and gained a 150-step score (A179). Proposal: when both versions of a PDF pair extract
+  to within 2% of the same length but the line diff replaces more than 80% of lines, re-diff on whitespace-stripped
+  sentences before judging; the same normalisation would shrink the 804-line Terra diff of section 15.
+- **Google-hosted PDFs linked from launch posts are not crawled.** The Gemini Titanium Safety & Security Report
+  (storage.googleapis.com/deepmind-media/gemini/gemini_titanium_safety_report.pdf) was linked from the 16 December
+  launch post, which cardtrack tracked from that day, yet it was only added on 23 December by a search sub-agent
+  (friction 2026-12-23, "index_gap"). Proposal: when a tracked blog.google or deepmind.google page links a PDF under
+  storage.googleapis.com/deepmind-media, enqueue it as a candidate.
+- **METR posts outside metr.org/blog.** Two 22 December embedded assessments of Anthropic were found only through a
+  Redwood post that cites them, and the 11 December agents-vs-adversaries note under metr.org/notes/ was found by web
+  search 13 days late (friction 2026-12-23 and 2026-12-24). Proposal: add metr.org/notes/ and the research listing as
+  indexes; section 17 made the same request for the three blog posts missed then.
+- **Overlay publishers without index URLs.** Upstage Solar Mini 4.5 was added 17 days after its technical post because
+  the overlay entry for upstage has `index_urls: []` (friction 2026-12-25); four overlay entries still have none.
+- **Hugging Face rate limiting is now confined to link probes**: 0 of 128 content re-checks and 37 of 823 link probes
+  answered 429 this week. The HF Jobs panel is now on the latest version of 95 of 121 cards. The five cards without a
+  successful content fetch in 14 days were all added this week (same metric caveat as section 17).
+- **Batch packing** was uneven: 99 pairs in 9 batches sized 1, 1, 1, 12, 15, 16, 18, 18, 17; the three single-record
+  batches were the PDF diffs of the Helium report (4,527 lines), the Alignment Risk Update and the GPT-6.2 in ChatGPT
+  card. The packer appears to weight by diff lines, which is right for the sub-agents' reading budget.
+- **Report-runner note.** `standing_figs.py` corrections list gained A176 (Mistral 5 Nano Preview card, Intelligence
+  Index total 35.7 to 35.6, no note) and SHORT labels for the Gemini Titanium launch post and the AI research
+  safeguards post. The lead gained the Helium edit (item 1, with Hydrogen), the Daybreak default-on date (item 3) and
+  the Alignment Risk Update's METR notes (item 5); the cyber-access table gained A167, A168, A174, A175, A178. No
+  overrides were added: every substantive label this week matched the diff and the raw captures.

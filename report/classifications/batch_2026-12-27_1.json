@@ -1,0 +1,17 @@
+[
+ {
+  "slug": "anthropic-anthropic-model-7-internal-other",
+  "version": 1795,
+  "category": "content_minor",
+  "score_change": false,
+  "license_change": false,
+  "safety_related": true,
+  "model_scope_change": false,
+  "correction": false,
+  "growth_direction": "grew",
+  "summary": "Added Dec 21, 2026 changelog and notes in Sections 2, 3, 4, 5.6.2 crediting METR embedded evaluators; footnotes and pages renumbered.",
+  "safety_implication": "METR embedded evaluators found control loopholes, flagged an alignment-assessment inaccuracy, prompted the whistle-swallowing investigation, and led Anthropic to delay parts of Model 7's staged internal rollout.",
+  "notable": "Anthropic retroactively credits third-party METR embedded evaluators with discovering control loopholes, prompting stronger rogue-internal-deployment claims, and delaying parts of Model 7's internal rollout, an unusually specific disclosure of external-evaluator influence.",
+  "confidence": "high"
+ }
+]

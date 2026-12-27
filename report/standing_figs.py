@@ -105,6 +105,9 @@ CORR = [
     ("A127", "Thinking Machines Inkling 2 Small card", "DAYJOB Healthcare (%)", 6.4, 11.2, False),
     ("A129", "Google Gemini 4 Neon announcement", "overreach reduction, lower bound (%)", 15, 13, False),
     ("A161", "Google MedGemma 2 card", "EHRQA (FHIR) accuracy, 2nd column", 38.0, 58.0, False),
+    ("A176", "Mistral 5 Nano Preview card", "Intelligence Index total", 35.7, 35.6, False),
+    # A179 (Gemini Helium safety report, WebExploitBench paragraph loses the Neon and Carbon comparators and gains a
+    # 150-step score) is not charted: no published number changed, the comparison was removed.
     # A147 (Inkling 2 Mini, headline active parameters 3.4B -> 5.4B) is deliberately not charted: both values
     # were already on the page (the 5.4B figure sat in a footnote), so it is a restatement, not a correction.
 ]
@@ -121,7 +124,7 @@ ax.set_yticks(list(y))
 ax.set_yticklabels([f"{doc}: {metric}  [{aid}]" for aid, doc, metric, b, a, disc in CORR], fontsize=7.5)
 ax.invert_yaxis()
 ax.axvline(0, color=INK2, lw=0.6)
-ax.set_xlabel("change in the published number (%)")
+ax.set_xlabel("relative change in the published number (%)")
 ax.set_xlim(-110, 330)
 ax.legend(handles=[Patch(color=PAL["blue"], label="note or change log in the document"),
                    Patch(color=PAL["orange"], label="no note in the document")],
@@ -199,6 +202,8 @@ SHORT = {
     "google-deepmind-gemini-4-carbon-access-policy": "Gemini 4 Carbon post",
     "openai-gpt-rosalind-access-policy-2": "GPT-Rosalind launch post",
     "openai-gpt-rosalind-access-policy-5": "GPT-Rosalind academic post",
+    "google-deepmind-gemini-titanium-access-policy": "Gemini Titanium launch post",
+    "anthropic-claude-access-policy-2": "AI research safeguards post",
 }
 labels = []
 for slug in page_order:
@@ -213,6 +218,7 @@ import matplotlib.dates as mdates  # noqa: E402
 ax.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=0, interval=2))
 ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
 ax.set_xlabel("detection date, 2026")
+ax.set_ylabel("access-policy page")
 ax.grid(axis="y", visible=False)
 from matplotlib.lines import Line2D  # noqa: E402
 ax.legend(handles=[Line2D([], [], ls="", marker="o", ms=6, color=PUB_COL["anthropic"], label="Anthropic"),
