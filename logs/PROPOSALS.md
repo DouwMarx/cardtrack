@@ -2307,3 +2307,28 @@ Today's other two Helium versions (model card v1828, evaluation doc v1829, fetch
 
 **Evidence.** The PDF was read in full via read_doc on 2026-12-27. Its "About Neo Research" box is on p.6. It surfaced in search results for "Fangcun AI Kimi K3.2 Flash safety evaluation report".
 
+---
+
+## 2026-12-28 — Watch alignment.anthropic.com/reports/ and claude.com/changelog: three Anthropic incident reports and a safeguard change missed
+
+**Problem.** Two Anthropic publication paths that carry catalogue-class documents are unwatched by Phase A:
+
+1. `https://alignment.anthropic.com/reports/` is Anthropic's alignment-incident series, which started in December 2026. Each report names the models involved and gives prevalence numbers and mitigations. All three reports to date went unseen and were found by search 6–13 days after publication:
+   - *Active concealment of information* (2026-12-15)
+   - *Working around monitors with CoT control* (2026-12-22)
+   - *Trying to work around internal security or safety measures* (2026-12-22)
+2. `https://claude.com/changelog` carries usage-policy and safeguard changes for named models. These belong to the access_policy class. The 2026-12-08 cryptanalysis-safeguards post (Opus 5.5, Fable 5.2, Mythos 5.2) surfaced 20 days late, and only through a parallel Google DeepMind post.
+
+`anthropic.index_urls` currently lists only `/news`, `/transparency/model-report` and `/research`. Neither path is linked from those pages.
+
+**Suggested change.**
+- Add `https://alignment.anthropic.com/reports/` to `anthropic.index_urls`. Consider the parent `https://alignment.anthropic.com/` too, since the corpus already holds several `alignment.anthropic.com/2026/...` posts found by hand.
+- Add `https://claude.com/changelog` as well. It mixes product notes with policy changes, so the candidates will need triage, but safeguard and access changes appear there first.
+
+Both pages returned HTTP 200 to `read_doc.py` via direct fetch on 2026-12-28.
+
+**Evidence.**
+- Rows written 2026-12-28: `anthropic-claude-mythos-preview-other-11`, `anthropic-claude-opus-5-other-2`, `anthropic-anthropic-model-2-internal-other` and `anthropic-claude-opus-5-5-access-policy-2`.
+- Friction entries `2026-12-28T06:34:06Z` and `2026-12-28T06:34:09Z`.
+- The OpenAI analogue is already filed (2026-09-25 and 2026-12-18 entries). This is the same gap at Anthropic.
+

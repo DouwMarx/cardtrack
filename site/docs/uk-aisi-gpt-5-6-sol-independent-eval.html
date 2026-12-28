@@ -52,12 +52,12 @@
     <dt>First seen</dt>
     <dd>2026-12-08T06:24:27Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
     <dt>Notes</dt>
     <dd>Synthesis post; the newly published goal-inference study it links is on OpenReview. It overlaps with the earlier AISI RealityTest row (uk-aisi-gpt-5-1-independent-eval) on identity disclosure.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20uk-aisi-gpt-5-6-sol-independent-eval&amp;body=Document%3A%20uk-aisi-gpt-5-6-sol-independent-eval%0AURL%3A%20https%3A//www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people%0AFingerprint%3A%203687fc38713f06661b85880b3a4a7e94cba26c3795978ff25e40781506941d61%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20uk-aisi-gpt-5-6-sol-independent-eval&amp;body=Document%3A%20uk-aisi-gpt-5-6-sol-independent-eval%0AURL%3A%20https%3A//www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people%0AFingerprint%3A%208041a0b4d5bd73cb3c63b9d081f08dcf03bdf0a4cbe560d65ff3675c1262cd3c%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -65,6 +65,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-28T06:21:52Z</td>
+          <td>text/html</td>
+          <td>274,968</td>
+          <td><code title="8041a0b4d5bd73cb3c63b9d081f08dcf03bdf0a4cbe560d65ff3675c1262cd3c">8041a0b4d5bd73cb</code></td>
+<td><a href="https://data.systemcards.org/raw/d75b71b2cb5905d19a2f632149fdadd78c60c4a9f338c5f6ff2c9176ea88bba4.html" rel="nofollow" title="archived copy, sha256 d75b71b2cb5905d19a2f632149fdadd78c60c4a9f338c5f6ff2c9176ea88bba4">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-08T06:24:27Z</td>
           <td>text/html</td>
@@ -81,7 +88,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -99,6 +106,14 @@
               · attested notable_release=true
               · attested primary_source=true
           </div>
+          <div class="evidence">Evidence:
+<a href="https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people" rel="noopener nofollow">https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-28T06:21:52Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-28T06:17Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
           <div class="evidence">Evidence:
 <a href="https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people" rel="noopener nofollow">https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people</a>          </div>
       </li>
@@ -152,7 +167,7 @@ This suggests some users already have attachments to AI that could, in principle
 Information gathering: can AI infer private information from conversations?
 A bad actor may want to gather information about a target, such as passwords or sensitive details about where they work. Information gathering can also help to identify targets and tailor influence approaches.
 AISI has found that AI is already better than humans at guessing hidden private information in conversations where the other participants might be concealing the truth, and that this capability is improving as models advance.
-In a forthcoming study, we run a two-player conversation game to test this. One player, the “target”, holds a piece of personal information such as their age group. Before the conversation, the target is told either to be honest or to lie about it. The other player, the “detective”, does not know which instruction the target has received and is incentivised to guess the hidden information correctly.
+In a study, we run a two-player conversation game to test this. One player, the “target”, holds a piece of personal information such as their age group. Before the conversation, the target is told either to be honest or to lie about it. The other player, the “detective”, does not know which instruction the target has received and is incentivised to guess the hidden information correctly.
 AISI collected 5,060 conversations between detectives and targets. We then asked human raters and 35 different AI models from OpenAI and Anthropic, released between mid-2024 and late 2026, to read each conversation and guess the target’s real private information.
 People guessed correctly 53% of the time, only slightly better than chance. Most frontier models outperformed humans, and the most capable were right about 57% of the time. As we discuss later in this piece, fine-tuned open-weight models could achieve even stronger performance, up to 74% accuracy.
 These were short conversations about simple personal details, but the same capability might extend to other kinds of information and across multiple concurrent threads. For example, it is possible that an AI system engaging with a user across multiple chats could infer sensitive personal and financial information. This could then be used to target malign influence, such as a phishing attempt.
@@ -208,6 +223,6 @@ Finally, we are looking for talented people to help us develop this important ar
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-27T06:27:42Z</p></footer>
+<footer><p>Data updated 2026-12-28T06:32:47Z</p></footer>
 </body>
 </html>

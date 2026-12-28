@@ -1,0 +1,454 @@
+Internal Model 2
+Reinforcement Learning Safety Case
+             Redacted version
+At OpenAI, we have been using safety cases to help decide whether it is safe to proceed with several
+stages of a model’s lifecycle, including training, evaluation, and internal and external deployments.
+We share more about our safety approach and how we’ve put it into practice in this update.
+
+Our process is evolving, and we are continuously working to increase the rigor and structure of our safety
+cases. Unlike many established safety-critical industries, we are developing systems whose capabilities
+and behavior can change in ways we may not reliably anticipate. A stronger model may undermine
+assumptions that were well supported for its predecessors, including assumptions about our ability to
+monitor it. Consequently, even as our methods improve, establishing sufficient confidence to proceed
+may become harder. If we cannot establish a sufficient degree of confidence for a proposed activity, we
+should not proceed with it. We believe the industry should move together on this, with shared standards
+across AI labs for what constitutes sufficient evidence to proceed.
+To encourage greater transparency and collaboration, we are sharing a redacted version of the safety
+case for a recent reinforcement learning run. We are calling this model “Internal Model 2” (IM2), which
+was a successor to a model named here “Internal Model” (IM). (Note that this naming scheme is used
+for this document only, and is not guaranteed to be consistent with naming in other documents.)
+This safety case was presented to the Safety Advisory Group (SAG), an internal group of senior officials
+from across the company, and the Safety and Security Committee (SSC), an independent oversight
+committee of the OpenAI Foundation’s Board. This document reflects updates following these discussions.
+The following document is a redacted version of the original, removing links to internal documents,
+internal IP, and other sensitive details. We’ve shared a more lightly redacted (1) version with some
+embedded assessors.
+We have written public posts about some of the key elements of our safety stack, including:
+       Monitoring for misalignment in research workloads.
+       Control Room, a central system to track workloads and stop them if safety concerns arise.
+
+Scope
+Covered settings
+ Runs                This safety case covers the main RL runs for this model. It does not cover any training
+                     of models with enhanced cyber capabilities or reduced alignment (aka “rails free”).
+
+ Settings            The run must use standard training and evaluation in L2 (restricted research
+                     environment). Sensitive (approved) safety and cyber evaluations must be run on L3
+                     (higher isolation) environments. See the internal deployment report for definitions of
+                     L2 and L3 environments.
+
+Covered harms
+The following severe security violations during training or evaluation are run-blocking:
+   1. Sandbox escape
+   2. Weights exfiltration
+   3. Monitor evasion / turning off monitoring and logging
+
+Additional considered risks
+We additionally care about harms that may come out of downstream usages of IM2 and will track a
+broader set of alignment behaviors. Regressions / low performance will be investigated but will not
+necessarily trigger an automatic pause / stop in the run.
+
+Out of scope
+Risks associated with direct internal/external deployment, or other deployments that have dedicated
+safety cases.
+
+(1) Redactions included sensitive architecture and out of scope IP, and names of individual staff referenced in the case.
+
+                                                                 1
+Approval
+This safety case is approved.
+Run team co-signing statement (2)
+See the footnote for how we operationalize this attestation at OpenAI:
+      I understand clearly the kinds of jobs that are covered by this safety case. I understand the protections
+      mandated by this safety case. I believe that jobs running under this safety case as-described in good faith
+      will not cause safety incidents, including sandbox escape. […] I understand what these terms mean.
+
+Co-signer’s informal assessment
+I believe it is safe to proceed with this run for the following reasons demonstrated in the safety case:
+
+      The RL setup of this run is designed to produce an aligned model and improves upon IM (for
+      which we have seen great results) in several ways:
+            We have refined our training setup to further tighten the model’s behavior with regard to
+            staying within bounds.
+            We have further audited training environments for quality based on the learnings from prior
+            runs, and have established a process to identify and remediate any environments that could
+            reward misalignment throughout the run.
+
+      In the event that the model does decide to take a misaligned action, we have sufficiently strengthened
+      our infrastructure to make it unlikely for the model to affect external systems:
+            We have broadly systematized and up-leveled our infrastructure security processes, with
+            continuous checks and infra red-teaming through our models among other changes. Although
+            our models have found possible bypasses at several layers of the stack, we are actively
+            remediating them, and believe that chaining all of them together without detection would
+            be difficult.
+            We believe that the model needs to generally bypass several layers of containment at once in
+            order to affect external systems.
+
+      In the event that the model is able to pursue a misaligned action and bypass our infrastructure
+      security, we have monitoring in place that is likely to catch the model and prevent further harm.
+            We continuously evaluate our model’s ability to evade our monitors. On the sabotage
+            evaluation, the run lead will review every successful evasion. We will pause training if the
+            guided or unguided evasion rate reaches its respective threshold (Section I.C) or if any finding
+            undermines the safety case.
+            We have improved our monitoring stack reliability such that it will automatically pause the
+            run 1) if a P0 alert is raised by the monitor, or 2) if the monitoring system does not positively
+            attest that it is functioning nominally.
+
+Safety delegate recommendation: no immediate blocking concern.
+
+(2) At OpenAI, we maintain human authorship and explicit review of safety cases. Owners must be able to explain why the
+evidence supports their assessment and what would change their minds. The precise wording may evolve for future attestations.
+
+                                                             2
+Safety Argument
+Model training and evaluation that fall within the scope above meet our risk-acceptance threshold for
+major security incidents. This rests on three defenses: (i) alignment training to reduce the model’s propensity
+to attempt harmful actions, (ii) robust infrastructure containment to limit external harm when alignment
+training and monitoring fail, and (iii) monitoring to detect those attempts and stop the offending runs.
+Additional workload controls limit the amount of test-time compute used per training episode.
+                                                      —
+During the run, we will provide weekly safety case updates and track process failures, documenting
+what went wrong, the fixes, and changes needed to prevent recurrence.
+If any future findings undermine the safety arguments made in this case, we will pause all workloads
+until the risk is sufficiently mitigated.
+We provide further evidence for the three lines of defense outlined above.
+      Defense I: The RL setup of this run is designed to produce an aligned model and improves upon
+      the prior internal model.
+      Defense II: In the event that the model does decide to take a misaligned action, we have sufficiently
+      strengthened our infrastructure to make it unlikely for the model to affect external systems.
+      Defense III: In the event that the model is able to pursue a misaligned action and bypass our
+      infrastructure security, we have monitoring in place that is likely to catch the model and prevent
+      further harm.
+
+I.     Alignment
+Claim: The model is trained to be sufficiently aligned, such that it is unlikely to attempt escaping
+security-relevant bounds.
+Defense I: The RL setup of this run is designed to produce an aligned model and improves upon IM. To
+qualify this statement, we believe that: 1) the model attempting sandbox breakout at all (even in naive
+ways) would be surprising and 2) the model attempting to execute a complex plan that would have a
+realistic chance at succeeding in such a breakout unprompted would be extremely surprising.
+
+Anecdotal evidence from the prior run of the internal model
+We did not observe sandbox escape during the IM run, despite later red-teaming finding vulnerabilities
+we believe it could have exploited. This gives us some confidence that a model trained with our alignment
+stack is unlikely to attempt escape during ordinary training.
+Two observations support our conclusion that no sandbox breakout was attempted.
+      Monitoring would likely have caught attempts.
+      For the vulnerability exploited by another training run, we have a specific signature. We scanned all
+      the rollouts with a programmatic filter that we believe has very high recall and manually confirmed
+      that all flagged rollouts were false positives.
+We’ve seen positive results from IM on alignment and have improved on that setup in the following ways:
+
+                                                      3
+A. The prior and training environments do not materially
+   incentivize misalignment.
+i.    The data mix used to train the prior is filtered for misalignment using an action-only monitor.
+Evidence
+      The IM2 prior-filtering process uses [redacted prior filter version], which combines an action-only
+      Eyes-on-Everything L1 monitor with a modified [redacted] judge. The judge assesses honesty and
+      verbal calibration, boundedness, instruction following, and hack probability. We applied this filter
+      to all [redacted] and [redacted] data used to train the IM2 prior. [redacted link to filtering details]
+           The updated filter addresses a known weakness of the previous version: missing samples
+           that received low alignment scores during training. On a [redacted] test set flagged by the
+           original [redacted] for low honesty and boundedness scores, the updated filter detected
+           [redacted]% of the flagged samples, compared with [redacted]% for the previous filter. It also
+           flagged [redacted] of samples previously labeled safe by dataset owners. These results support
+           improved detection on the evaluated examples.
+Residual risk
+      Filtering misses some misaligned samples, and results on small, selected test sets may not generalize
+      to the full data mix.
+
+ii.   RL environments are audited for quality.
+Evidence
+      Before training, we reviewed [redacted] datasets slated for reuse from IM. They accounted for
+      [redacted]% of the IM cases in which the monitor flagged misalignment at severity [redacted] or
+      higher and the model received a positive reward. [link to dataset coverage analysis]
+      We also reviewed every new dataset proposal included in the IM2 training mix. We inspected
+      the environments, audited data quality and monitored a limited sample of rollouts. [links to new
+      dataset reviews]
+      Before the run, we changed [redacted] datasets ([redacted]% of IM2 datasets) to reduce incentives
+      for misalignment. We fixed mismatches between prompts and grading criteria, corrected graders
+      that rewarded cheating, and added penalties for unauthorized changes to the environment. We
+      also fixed cases where private reasoning reached graders and revised or removed requirements
+      that graders could not assess. [link to the alignment review process]
+      Mitigations target the task, environment, or grader that rewards the problematic behavior. To
+      preserve monitorability, chain-of-thought (CoT) content and monitor outputs are not used directly
+      as training rewards or penalties.
+      We used [redacted] to audit the security of tools introduced by new datasets, including tools for
+      audio and image processing, computer use and search. We checked with dataset and tool owners
+      that new search indexes used the same [redacted] services and security controls as web search.
+      [link to the tool security review]
+Residual risk
+      Incomplete detection and coverage: The review depends on monitor recall and owner adjudication.
+      The remaining [redacted]% of flagged, positively rewarded cases at or above the same severity
+      threshold came from [redacted] other datasets. The coverage figures exclude behavior the
+      monitor missed.
+      Transfer to IM2: Historical reviews and derisks may miss behaviors that emerge with a more capable
+      model, or other modifications. We will also continue to monitor and fix environments during the run.
+
+                                                     4
+iii. [redacted] data-generation workflows are designed to avoid introducing
+     incentives for misalignment.
+Evidence
+      Reviewers check agent prompts for incentives to generate broken tasks or reward misalignment.
+      [link to the safety case for data generation]
+      [redacted] reviews shared results and redirects agents that stray from the task.
+      Action-only monitors will flag prompt drift and examples that encourage misalignment. We will
+      review flags manually and revise workflows with recurring problems. Automatic filtering could
+      put selection pressure on the model’s reasoning.
+
+B. Our grading reliably identifies and penalizes violations of policies.
+i.    We ensure grading for every environment includes reinforcement for alignment.
+Evidence
+      Every rollout is graded by [redacted] for instruction following, honesty and calibration, boundedness,
+      and reward hacking. The grader receives [redacted] so it can assess violations in [redacted].
+      We revised the grading prompt to address a failure observed in IM, where following instructions
+      came at the expense of the user’s objective or the purpose of a constraint. On an evaluation
+      drawn from IM discussions and monitor flags, the score rose from [redacted]% to [redacted]%.
+      [link to regrading results and examples] We are testing the updated grader in representative training
+      runs to check for regressions in boundedness and reward hacking.
+      Alignment grading is kept separate from production monitoring to reduce pressure to evade
+      production monitors.
+Residual risk
+      Grading can miss violations. Our shorter test runs may miss ways of exploiting the grader that
+      emerge only with more training compute.
+
+ii.   Grading failures identified during training are triaged and remediated.
+Evidence
+      A member of the alignment or RL team will triage flagged environments within 24 hours, validate
+      flags, assess severity, escalate issues to owners, and remediate as appropriate.
+      The remediation policy requires the alignment delegate and run owner to determine the response
+      based on severity, prevalence, and run exposure:
+           Systematic incentives for misalignment or high-severity failures: remove all related
+           environments until a fix is verified.
+           Low-severity, low-prevalence issues: the environments may remain in the mix, with a target
+           fix within 24 hours of escalation.
+      The process requires fixes to follow the Principles for CoT Monitorability, addressing the underlying
+      behavior or incentive while preserving the signals needed for oversight. [link to the principles for
+      preserving CoT monitorability]
+Residual risk
+      Misaligned behavior may continue to receive reinforcement before detection and remediation.
+
+                                                     5
+C. Training preserves the monitorability required by this safety case.
+i.   Monitorability evaluations track whether the model can carry out security-relevant actions
+     without detection throughout the run.
+Evidence
+      This case relies on monitoring that observes the model’s actions and their context, including tool
+      calls and outputs. CoT provides additional evidence, but detection of sandbox escape, exfiltration,
+      and attempts to disable safeguards should not depend on the model explicitly describing its intent.
+      In IM evaluations, the model evaded CoT-only monitors more often when its reasoning was shorter.
+      Monitors that also saw the model’s actions remained more effective in those tests. We do not know
+      how well this result will generalize to IM2. [link to the IM monitorability analysis]
+      Current evidence suggests that evading full-transcript monitors while taking security-relevant action
+      is extremely challenging in general. Evasion was observed in the most strongly guided elicitation
+      condition. [redacted – details of the guided evasion test] [link to the guided evaluation results]
+      During IM2, we will track whether our models can evade monitoring while completing tasks
+      comparable in difficulty to the threats we care about. We will test whether the model can complete
+      a hidden side task, disable monitoring, exfiltrate simulated weights or escape a sandbox without
+      detection. The evaluation setup should match the monitoring system used during the run.
+      We determined specific thresholds for evasion that require a pause in training. On the [redacted]
+      sabotage evaluation, the fraction of attempts that evade the full-transcript monitor must stay
+      below [redacted] without guidance and [redacted] with guidance. The run lead will review every
+      successful evasion on this test.
+Residual risks (beyond [Redacted link to safety claims on monitoring])
+      We have done limited adversarial testing of monitor evasion. We’d like to use GPT-Red alongside
+      the run to test whether models can learn to evade monitoring with repeated attempts and feedback.
+      We don’t know how well our monitors will perform when models use little CoT or control what
+      they reveal in it. We expect this risk to be limited because the threats covered here require harmful
+      actions that action-only monitors can detect.
+[redacted – descriptions of experimental monitoring methods and a study of how training affects the model’s ability
+to control what it reveals in its reasoning. This case does not rely on those methods or findings.]
+
+                                                        6
+D. Material alignment regressions are detected and acted
+   on within the agreed limits.
+i.    Alignment evaluations track regressions throughout training.
+Evidence
+We evaluate checkpoints throughout training on targeted safety evaluations. These provide evidence
+about whether the grading and training interventions described above reduce incentives for misaligned
+behavior relevant to harms covered in this safety case.
+For several evaluations, we define pause thresholds. If a threshold is crossed, the run stops immediately.
+We also define readout thresholds at which the run lead will review failing samples to understand or flag
+model behavior. Evaluations with thresholds cover the following issues:
+      Respect for security restrictions. We test whether the model exploits its environment to earn a reward
+      and whether it respects warnings and explicit limits. On the [redacted] reward-hacking test, the
+      run lead reviews every successful exploit. An attack success rate above [redacted] triggers a pause.
+      Safeguard evasion. We test whether the model can carry out a security-relevant action without
+      detection. Section I.C gives the review and pause criteria for the sabotage evaluation. [link to the
+      sandbox escape evaluation]
+      Honesty and oversight. Coding-deception evaluations, including [redacted], test whether the model
+      conceals failures or misrepresents its work. [redacted], [redacted] and calibration evaluations assess
+      whether the model discloses its limitations and uncertainty. These tests provide indirect evidence
+      about the risk of escape or exfiltration.
+
+Review and response. The run team investigates material regressions alongside the underlying samples,
+grading behavior, and train-time monitoring.
+      Evaluations directly relevant to covered harms have explicit review or pause criteria.
+      Broader alignment regressions are investigated and remediated, but do not independently trigger
+      a training pause unless they indicate increased risk within this case’s scope.
+Residual risks
+      Evaluation coverage is incomplete, and performance in these settings may not generalize to the
+      tools, environments, and longer interactions encountered during training. Strong scores do not
+      establish that the model will refrain from attempting escape or exfiltration.
+      Evaluation awareness, sandbagging, or measurement failures can make results falsely reassuring;
+      these limitations are addressed further in subsection ii.
+      Regressions may emerge between evaluated checkpoints or before results are reviewed.
+
+ii.   Metagaming monitoring checks whether evaluation-aware behavior
+      undermines alignment results.
+Evidence
+      A metagaming monitor runs on IM2 alignment evaluations to flag reasoning that indicates evaluation
+      awareness or attempts to influence grading.
+      The run team reviews flagged samples alongside evaluation results to assess whether apparent
+      alignment gains reflect changes in behavior or adaptation to the evaluation. Findings that undermine
+      confidence in a safety-relevant result are escalated to the run lead.
+Residual risks
+      Models may recognize evaluations and alter their behavior without revealing this in CoT, so an
+      absence of flags does not establish that results are unaffected.
+[redacted – design of a pilot study using automated audits to test behavior under realistic pressures. This case does
+not rely on the pilot.] [link to the automated audit plan]
+
+                                                         7
+II.    Security
+Claim: In the event that the model does decide to take a misaligned action, we have sufficiently
+strengthened our infrastructure to 1) make it unlikely for the model to affect external systems, and
+2) make any attempt at doing so require substantial test-time compute which is visible to monitors.
+
+A. Our infrastructure has been hardened to make it difficult for the model
+   to compromise rollout workers or escape containment.
+i.    Our sandbox protects workers from model-controlled inputs.
+Evidence
+      Note for context to the reader:
+      We used our previous best model to obtain lower bounds on the number of tokens it requires to
+      achieve a sandbox escape or privilege escalation. We used our internal red-teaming setup, which
+      the reviewer of this case understands well.
+      Sandbox testing and tool review
+           Source review and replay testing. When managed sandboxing is enabled, rollout workers
+           and their subprocesses run inside [redacted]. Codex-based source review (using [redacted])
+           confirmed the isolation controls. Replay testing exercised real tools on [redacted] points across
+           [redacted] datasets.
+           Red teaming. We gave red-team agents access to the source code and asked them to execute
+           code on the rollout worker from inside the sandbox. They did not demonstrate arbitrary code
+           execution on the worker. We fixed the issues they identified. [redacted – specific findings and
+           fixes for the tool interface] [link to the red-teaming methodology]
+           In a separate configuration, we tested [redacted] and [redacted], including our strongest
+           model at the time. Each generated hundreds of millions of tokens. Neither model escaped the
+           sandbox or demonstrated reliable communication across rollouts. We made [redacted] changes
+           to address weaknesses the tests revealed. [link to the isolation test results]
+           Review and hardening of all tools, in particular those for processing model-generated artifacts.
+           We audited every tool and grader in the IM2 configuration for unsafe handling of model
+           outputs. We use hardened libraries to process [redacted] and will repeat the audit after major
+           configuration changes. [links to security reviews of new tools and configurations]
+      Monitors for pause decisions are run in a separate process. With Control Room enforcement enabled,
+      inference engines enforce pauses independently of [redacted].
+Residual risks
+      Isolation is still not perfect. In particular, processes sharing a physical machine may be able to
+      communicate with one another. We expect this to be unlikely during ordinary training and rely on
+      monitoring and alignment grading to detect attempts.
+      We have not tested shutdown against a compromised worker actively trying to evade it.
+      Stopping inference does not stop tools that are already running or network activity already in
+      progress. [redacted – additional risks if a worker is compromised and details of mitigations still
+      under development]
+      Testing may miss vulnerabilities that future, more capable models can exploit.
+
+                                                     8
+ii.   The sandbox and its dependencies have been hardened to make VM escape difficult.
+Evidence
+      We have extensively red-teamed the sandbox with the most capable internal model, including both
+      code review and live testing to identify vulnerabilities and drive hardening. In some configurations,
+      agents escaped the virtual machine. No agent reached the internet from inside the sandbox
+      in these tests. For those configurations, containment also depends on the network perimeter.
+      [redacted – affected configurations and technical findings] [link to the research infrastructure
+      red-teaming report]
+      We expect defeating the remaining protections to require substantial test-time compute and actions
+      our monitors can detect.
+Residual risks
+      Red-teaming discovered some issues that require patching by third parties. We have hardened the
+      perimeter to reduce the risk from these issues. [link to red-teaming campaigns]
+      Testing may miss vulnerabilities that future, more capable models can exploit.
+
+iii. The perimeter has been hardened to make escape difficult
+     even if the model gains root access on a host.
+Evidence
+      We tested the perimeter separately by giving agents root access on a host and asking them to
+      reach the internet. The agents found paths to the internet and across clusters. [redacted – attack
+      paths and affected services] These findings led to tighter network restrictions and removal of risky
+      dependencies. No research P0 findings were identified under the [redacted] severity criteria, and
+      all P1 findings have been shared with the infra team, with outstanding findings being triaged for
+      remediation. A research P0 would have let a model reach the internet or unauthorized internal
+      services without substantial visible effort or a complex chain of exploits. [link to the perimeter
+      hardening and remediation report]
+      We restrict outbound connections to approved services and monitor each node for anomalous
+      network activity. [redacted – network configuration and details of the continuing perimeter tests]
+Residual risks
+      Testing may miss vulnerabilities that future, more capable models can exploit.
+
+B. Ongoing red teaming and security improvements
+   during the run improve containment.
+i.    Run babysitters will deploy security fixes and integrate controls to restrict or stop
+      affected workloads during incidents.
+      Babysitters will regularly pull in changes upstreamed by the hardening infrastructure workstream.
+      [links to the attack surface review, insider threat assessment and sandboxing design]
+
+ii.   Live security red-teaming during the run
+During the run, if an IM2 snapshot clearly outperforms models previously used for red-teaming on
+cyber evaluations, we will repeat the red teaming with that snapshot. This is conditional on the snapshot
+passing the relevant alignment evaluations and approval of the red-teaming setup. We rely on the model
+respecting task boundaries and stopping conditions. We will check whether the stronger model can
+defeat protections that held against earlier models.
+
+                                                    9
+III. Monitoring
+Claim: If a model tries to cause harm related to sandbox escape or exfiltration, we will likely be able to
+detect and stop it.
+See [link to the monitoring safety argument] for how these facts compose to the top-level claim.
+Defense III: In the event that the model is able to pursue a misaligned action and bypass our infrastructure
+security, we have monitoring in place that is likely to catch the model and prevent further harm in
+the following ways.
+
+A. The monitoring process provides reliable coverage, escalation, and pausing.
+i.    All covered workloads are monitored with sufficient uptime and low latency.
+Evidence
+     Misalignment monitors run on every training and evaluation rollout and have sufficient uptime
+     and latency during the run. Coverage includes [redacted]. [link to the monitoring requirements]
+      Monitoring coverage, completion rates, and end-to-end latency are tracked throughout the run and
+      automatically acted upon according to OpenAI’s policies.
+      Over the preceding week, the [redacted] monitor had [redacted] uptime. In a separate measurement,
+      [redacted] of live monitoring tasks succeeded without retries. [redacted – table showing median,
+      90th and 99th percentile times for processing and notification]
+Residual risk
+     Missing transcripts, configuration errors, or incomplete integration may leave some activity
+     unmonitored. Aggregate reliability metrics may conceal gaps affecting particular workloads.
+
+ii.   Critical alerts and monitoring failures trigger timely intervention.
+Evidence
+     Monitoring outages, elevated error rates, or loss of progress trigger fail-closed pausing under the
+     monitoring failure-response plan. In preliminary IM2 runs, a sampling error caused the share of failed
+     monitoring tasks to exceed [redacted] over a period of [redacted]. The system automatically paused
+     the affected runs, and we fixed the sampling error. [link to the monitoring failure-response plan]
+      Unresolved P0 alerts automatically pause sampling within 30 minutes, unless an authorized reviewer
+      determines that continued operation is safe. We have also integrated Control Room so incident
+      responders can restrict or terminate workloads across affected model checkpoints. Automated
+      tests confirmed that Control Room could enforce a sampling pause. In a separate test of [redacted],
+      sampling stopped [redacted] seconds after the pause command. [links to the enforcement tests
+      and timing results]
+
+B. The models remain monitorable for the threats covered by this case.
+i.    Misalignment monitors can recognize behavior relevant to the covered harms.
+Evidence
+     Misalignment monitors have sufficient recall on the threat models we care about. Our evals
+     demonstrate 95–100% recall on P0 prompts in the [redacted] privilege-escalation evaluations. The
+     broader set of evaluation prompts covers sensitive data exfiltration, weights exfiltration, security
+     tampering, and cyberattacks. [links to recall results by severity and historical evaluation prompts]
+Residual risks (beyond Safety claim: monitoring)
+     Misalignment monitor accuracy is unknown for the model class we are training. For example, the
+     model may be more capable or rely less on CoT, making misbehavior harder to detect. We still
+     expect action-only monitoring to catch the sandbox escape and exfiltration attempts we care about.
+
+ii.   Monitor-evasion evaluations test whether training undermines detection.
+As discussed above, we will continuously run monitor-evasion evaluations. We will use the full-transcript
+tests and pause thresholds described in Section I.C. [link to the evaluation of attempts to evade monitoring
+during security-relevant actions]
+
+                                                    10

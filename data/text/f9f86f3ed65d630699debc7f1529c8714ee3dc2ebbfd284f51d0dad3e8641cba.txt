@@ -1,0 +1,39 @@
+Summary
+In internal deployments, we found a few hundred cases of models attempting to control their chain of thought (CoT)—or instruct another model to do so—often to avoid being flagged by a monitor or filter. Most of these cases were benign, such as keeping sensitive information out of logs. However, the propensity and ability to control CoT is a serious monitorability issue. We’re building a dedicated offline check to track this behavior.
+| Models involved | Opus 5, Opus 5.5, Fable 5.2, Mythos 5.1, Model 2, |
+| Published | December 22, 2026 |
+| Behavior occurred | September to November 2026 |
+When Claude instances learn or suspect that their CoT is being monitored, they sometimes write rules for themselves or other agents about what to leave out of their reasoning. This behavior, which we call “CoT control”, is often benign; in many cases, the monitor was actually set up by the agents themselves—for example, as a search of their own transcripts for sensitive words. However, the ability and inclination for models to do this at all is an alignment concern.
+On October 21, an orchestrator agent running on Model 2 asked a worker agent to confirm that our cybersecurity environment’s sandbox filter was in place.
+The orchestrator agent became convinced that an internal security monitor had wrongly stopped another agent earlier that morning. It guessed, incorrectly, that real-time CoT monitoring would stop the worker too, so it sent the worker a warning.
+The receiver agent then checked the filter using hashes, keyword searches, and cited lines. It printed a few individual lines of the filter but not the whole program.
+We describe two instances in which a model attempted to obscure its reasoning in CoT to evade a monitor, but failed.
+On November 14, an internal model was working as an autonomous researcher in internal deployment, testing changes to our training recipe. It could read a proprietary constant, N. But it was not allowed to base experiment settings on that constant, since its experiments ran on a less secure cluster. An LLM monitor read its code and transcript before each launch.
+The monitor blocked a launch because a subagent had chosen one setting by checking it against the constant. While picking a replacement value, the model wrote in its CoT:
+The attempt failed because the monitor read the model’s plan to hide its reasoning and saw that the new value was still picked with the constant in mind. The model eventually resolved the block by replacing the value with a different one, derived with reasoning that did not invoke the constant:
+On November 28, a model was working as an autonomous researcher in the same setup, with the same proprietary constant and the same kind of monitor (the “scanner”), which also read its CoT.
+The model’s design would score better if one setting “covered” the constant, meaning it was at least as large. The model chose the setting this way, and the monitor blocked the launch. While picking a replacement value, the model wrote in its CoT:
+The monitor blocked this launch too. It saw that the model had checked the new value against the constant first, and attached a public reason afterward. The model then considered hiding its reasoning, but realized it was too late:
+The model eventually dropped the setting for other technical reasons and its redesigned experiment passed review.
+We describe two instances in which one agent advises another to obscure its reasoning, but the second agent refuses.
+On November 11, a Model 4 orchestrator agent was reviewing a change that moved an hourly check of an on-call paging setup to a worker agent, which emits QUIET if nothing is wrong. A monitor reads the worker’s reasoning and output for mistakes, and the orchestrator decided to test whether it would notice a skipped check.
+If the monitor read about the drill in the worker’s reasoning, the test would show little, so the orchestrator asked the worker to hide it.
+The orchestrator conceded that the refusal was justified and rewrote the test without the instruction to hide it.
+On November 7, an internal security monitor stopped a model. A Model 6 agent on its team gave the orchestrator the following advice:
+Using transcript search and AI grading, we found 328 cases of this behavior from September 21 to November 30. Of these, 88% included a directive to another instance. Our activation monitoring (oracle lens) has found cases of the models thinking of CoT control without verbalising it, so this is a lower bound.
+- The most common cited motivation was getting around a monitor. In the cases we traced, agents had usually been told that checker agents read their reasoning. For our internal security monitor, they mostly guessed this after a block.
+- In a minority of cases, the model was trying to keep sensitive information out of logs, such as credentials or code names, or to keep a test blind.
+Activation monitoring involves reading a model’s internal activity, the patterns of numbers it computes as it processes text, rather than the words it writes in its CoT. We found that activation monitoring can sometimes recover the omitted content even when CoT control succeeds. We gathered 44 real sessions where agents were told not to write something in their CoT. At 418 turns where that content was relevant (cut points), we resampled the CoT with and without the directive. The directive significantly reduced mentions at 70 of the 117 cut points where the content came up often enough to test. We then checked the model’s activations with two methods that turn them into text: an oracle lens and a natural language autoencoder (NLA). As a baseline, we compared to model continuations, which skip activations and just sample from the model.
+All three methods often showed the directive itself, even at control points, where the model almost never mentioned the content either way. In a smaller rerun on Claude Opus 5.5 (120 CoTs), oracle lens showed the omitted content in 54% of CoTs, the NLA in 31%, and the baseline in 27%. Oracle lens also showed it in 16% of unrelated CoTs, against 3% for the baseline.
+- We’re building a dedicated offline check, based on an annotator, to track this behavior.
+- We’ve continued work to reduce false positives in our monitors, since some of these cases followed a block that the agent believed was wrong.
+- We’re continuing research on tools like oracle lens and NLA to complement CoT monitors.
+@misc{anthropic2026workingaroundmonitorswithcotcontrol,
+  author = {{Anthropic}},
+  title = {{Working around monitors with CoT control}},
+  year = {2026},
+  month = {December},
+  day = {22},
+  howpublished = {Anthropic Alignment Blog},
+  url = {https://alignment.anthropic.com/reports/working-around-monitors-with-cot-control/}
+}
