@@ -1,71 +1,50 @@
-# Run report — 2026-12-29T06:16Z-local
+# Run report — 2026-12-30T06:19Z-local
 
-The last agent success was 2026-12-28T06:35Z, so the search used the 72 h minimum window (since 2026-12-26). Today is Tuesday (UTC), so there was no weekly retrospective sweep. It was a quiet holiday window.
+The last agent success was 2026-12-29T06:28Z, so the search used the 72 h minimum window (since 2026-12-27). Today is Wednesday (UTC), so there was no weekly retrospective sweep. It was another quiet holiday window.
 
-One proposal was submitted, a related_urls field update, and it was **written**. There were no adds. Two friction recurrences were logged and no proposal was filed.
+One proposal was submitted, an add, and it was **written**. Two friction recurrences were logged and no proposal was filed.
 
 ## Proposals and validator verdicts
 
 | # | Action | Target | Verdict |
 |---|---|---|---|
-| 1 | field_update `related_urls` | `openai-gpt-5-6-sol-access-policy` (Daybreak Trusted Access overview, help article 20001258): kept the existing announcement and added the companion *OpenAI Daybreak Trusted Access requirements* (help article 20001734) as kind `other` | **written** (doc 271) |
+| 1 | add | LLaDA3.0-Live model card (`huggingface.co/inclusionAI/LLaDA3.0-Live`), inclusion_ai, model_card, open_weight_permissive (Apache-2.0), has_safety_evals false, no risk_domains | **written** (`inclusion-ai-llada3-0-live-model-card`, doc 609) |
 
-**Judgement call:** I did not catalogue the requirements article as its own `access_policy` row.
-- It is the overview's own linked companion page. The overview already holds the Blue/Red tier table and the per-model access matrix.
-- The requirements article adds new conditions:
-  - KYB verification, and a FIDO2 key for individuals.
-  - SOC 2/ISO 27001 for Red.
-  - Phishing-resistant MFA, required for Red from 2026-12-14.
-  - WIF/IP allowlisting, required for Red API models from 2027-01-30.
-  - Validated Private Safety Processing, needed for GPT-6 Cyber and for reduced refusals on GPT-6.2+/GPT-6.3 Astra.
-- An operator who prefers a separate row can promote it.
-- Separately, the overview row's `model_names` is stale. It lacks GPT-6.1 Sol/Terra, GPT-6.2 Astra/Sol, GPT-6.3 Astra and GPT-6.2 Cyber, which the live tier table now lists. I did not change it.
+LLaDA3.0-Live is a full-duplex speech-to-speech model that can delegate tasks to an agent. It is a 7.9B MoE (1.3B active) and was created on 2026-12-28.
+- **Why it is in scope:** it is a unified speech-in/speech-out model, which is a covered class, and the inclusion_ai scope note includes the LLaDA line.
+- **Evidence:** the card reports quantitative benchmarks and has a technical report (arXiv 2612.44721).
 
-## Task 1: Phase A candidates (19 first seen 2026-12-29)
+## Task 1: Phase A candidates (10 first seen 2026-12-30)
 
-All were skipped:
-- **Mistral (8):** `chat.mistral.ai` and `console.mistral.ai` navigation links (Work, Code, API, Agents, Audio, Document AI, Workflows, Apps).
-- **Tencent:**
-  - The `ewrfcas` user profile.
-  - The HF paper TerraWeld, a 3D-world research paper with no model card.
-  - A metadata discussion on `Qwen4-35B-A3B-DSpine2-b8`.
+Earlier candidates were triaged in previous runs. I confirmed that their qualifying documents (Gemini Live/Helium, GPT-Live-1.2, GPT-Ada, GPT-6.2 Cyber, Sound, Opus/Sonnet 5.6, Kimi K3.2 Flash, GLM-5.4, Hy4.1 flash, Ling 3.3, Agent-Venus and others) are all in the state summary.
+
+Today's 10:
+- **inclusionAI LLaDA3.0-Live** (model repo, paper 2612.44721, collection): became proposal #1. The paper and collection are recorded as related_urls.
+- **tencent/Joi-C1-Avatar:** I read the card. It is a real-time lip-sync avatar video model built on MiniMax H3. It is outside the Hy LLM/VLM scope note and has no safety evals, so I skipped it.
 - **NVIDIA:**
-  - `Dory2.0-4B-NVFP4-GGUF` is a quant re-upload. The Dory2.0 row already exists and lists its GGUF sibling.
-  - `C-RADIOv5-B` and `-H` are vision backbones, which the scope note excludes.
-  - The robotics dataset `yam-bimanual-failuregen-unannotated` is not a model document.
-- **inclusionAI:**
-  - `Duo-1.2-distill` and `-distill-quant`: I read the card. It is a four-step distilled "Realization overlay" checkpoint of Duo 1.2 that depends on Duo-1.2-causal-base, so it is a variant or distillation artifact.
-  - `FRbench` is a dataset.
-  - `DT-OCR-1.0` is an OCR model, which the scope note excludes.
+  - The HyperFlare model-cores collection holds inference-engine artifacts, not a model release.
+  - Robota-PD is a research paper.
+  - `peiranW` is a user profile.
+- **Tencent:** the `Xiaopro` user profile.
+- **Redwood:** *Could Chinese IP theft destroy the US AI lead?* is a policy essay with no model evaluation. The other Redwood link is a Substack author profile.
 
 ## Task 2: Targeted web search
 
-- **Roundups** (newaimodels.org Dec log, Rio Rundown Dec 28, aitoolly Dec 29, explain-ai Dec, AI Evaluation digest):
-  - Nothing new from an allowlisted publisher with a qualifying document.
-  - **Tencent HyDeNovo-1.0 (2026-12-28):** I read the GitHub MODEL_CARD.md. It is a protein sequence/structure design model, outside the Hy LLM/VLM scope note, and it has no safety evals (only a disclaimer that structural agreement does not establish safety). It is not a covered_model_class, so I skipped it.
-  - **Other releases:** LLaVA-OneVision-2.5, Higgsfield MAGI-2.5, SemFence and Context.dev are not allowlisted. Mistral 5 Flash is catalogued.
-  - **FLI AI Safety Index Winter 2026:** the publisher is not allowlisted, and the report grades companies rather than models, so it fails the system-card test.
-- **xAI Grok 4.8:** still no model card, API ID or benchmarks.
-- **Orgs silent for more than 14 days:**
-  - **UK AISI:** I read its blog index. Every model evaluation post is catalogued (Kimi K3.1 Pro ranges, Zero Energy, GPT-6 Astra supply-chain, harder-to-monitor, Mythos 5 incident and alignment investigation, rebuild-bio-tools). Skipped:
-    - *Pretraining data filtering in open-weight biological models*, methods research on ESM-2 models trained from scratch.
-    - The technical best-practices post, which is governance.
-  - **US CAISI:** nothing since the GLM-5.3 assessment.
-  - **Xiaomi:** nothing after MiMo-V2.6.
+- **Release roundups** (BeevR Dec log, AI Daily Digest #259 for 12-30, newaimodels): no confirmed release from an allowlisted publisher after 12-25 apart from LLaDA3.0-Live.
+  - Sand AI MAGI-2 (12-28/29) and World Labs Martel (12-21) are not allowlisted.
+  - Moore Threads MTT S6000 is hardware.
+- **Anthropic December 2026 AI R&D Risk Update:** the hashed `assets.claude.com` PDF hit corresponds to the catalogued `dec-2026-aird-risk-update` row, so nothing was proposed.
+- **Evaluators:**
+  - The METR Anthropic alignment and control assessments (12-22) are catalogued.
+  - Both Apollo 12-17 science posts are catalogued.
+- **xAI Grok 4.8:** still unreleased, with no model card.
 - **Restricted-access programs:**
-  - **LSVP:** no expansion news. There is still no Pro/Max opening.
-  - **OpenAI** (Voyager, GPT-Rosalind-5.5, Rosalind Academic Plan): all catalogued. Daybreak for Cryptography still has only an interest form.
-  - **Google** (Fairwind / Gemini 3.8 Flash Cyber): catalogued.
-  - **OpenAI researcher-access hub** (`openai.com/science/researcher-access/`): skipped. It is an undated comparison of plans that are already catalogued or are general availability.
-  - **OpenAI *Broadening access to AI for scientists*:** skipped. It is a free ChatGPT Plus grant program with no gated model, and its Rosalind Academic Plan mention is already catalogued.
-  - **Daybreak requirements article:** became proposal #1.
+  - The Daybreak, Voyager/GPT-Ada, Fairwind/Gemini Titanium and Cyber Verification Program documents are already catalogued.
+  - LSVP: no expansion news since September. There is still no individual Pro/Max opening.
 
 ## Task 3: Citation mining
 
-- **OpenAI Sound system card (12-23):** no third-party evaluations are cited.
-- **METR Amazon Ergo:** cites only Amazon-provided evidence. The Ergo model card, system card and SecureBio eval are all catalogued.
-- **Anthropic `alignment.anthropic.com/reports/`:** still 3 reports, all catalogued yesterday.
-- **OpenAI misalignment-reports hub:** 20 reports and 3 notices. Nothing new since yesterday's comparison.
+The new row cites only its own technical report and Agent-Venus, which is already catalogued. Earlier recent additions were mined in previous runs, and I found nothing new.
 
 ## Task 4: Open issues
 
@@ -73,21 +52,22 @@ All were skipped:
 
 ## Task 5: Blocked URLs
 
-- `blocked_escalations` and `not_found` are both empty.
-- `phase_a_summary.blocked` lists 11 HF repos at HTTP 429 (7 at streak 2, 4 at streak 1).
-- I sampled tencent/Hy4, baidu/ERNIE-Image and DeepSeek-V4.1-Flash-1214, and all three returned HTTP 200 via `read_doc`. They are alive, so no status changes were made.
+- Both blocked escalations returned HTTP 200 via `read_doc`, so they are alive and I made no status change:
+  - `tencent-hunyuan-hy4-flash-model-card`
+  - `baidu-ernie-5-5-flash-base-model-card`
+- `not_found` is empty.
 
 ## Task 6: Document updates
 
 - The top 5 (v1304, v1827, v1056, v773, v1170) are the same versions earlier runs judged noise.
-- I rechecked v1827 (Gemini Helium safety report). It is a whole-document re-extraction in which every line differs only by zero-width characters.
+- I rechecked v1056 (Fangcun DeepSeek V4.1 Flash-1017). It contains only PDF figure-label re-extraction and one TOC page number moving from 85 to 84.
 - No annotations were made.
 
 ## Task 7: Friction
 
-- **2026-12-29T06:28:12Z** (`recurrence` of 2026-12-28T06:34:10Z): HF 429 false alarms. The 3 sampled repos are alive.
-- **2026-12-29T06:28:14Z** (`recurrence` of 2026-12-28T06:34:12Z): the updated_docs top 5 is still the same noise.
+- **2026-12-30T06:26:55Z** (`recurrence` of 2026-12-29T06:28:12Z): HF 429 false alarms. Both escalated repos are alive.
+- **2026-12-30T06:26:55Z** (`recurrence` of 2026-12-29T06:28:14Z): the updated_docs top 5 is still the same noise.
 
 ## Task 8: Proposals
 
-None filed. The updated_docs noise problem is already covered by the 2026-10-28 PROPOSALS.md entry, and the index-gap clusters were filed yesterday.
+None filed. The updated_docs noise problem is already covered by the existing 2026-10-28 PROPOSALS.md entry.
