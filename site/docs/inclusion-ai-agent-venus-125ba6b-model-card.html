@@ -53,12 +53,12 @@
     <dt>First seen</dt>
     <dd>2026-12-24T06:27:23Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
     <dt>Notes</dt>
     <dd>Fine-tuned from Qwen3.8-Flash-Next (125BA6B) and Qwen4-35B-A3B (35BA3B); released under the Qwen Community License 1.0. Tagged cyber for RedCode-Gen malicious-code refusal and CyberSecEval-AA results; prompt-injection/agent-safety results are domain-generic.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20inclusion-ai-agent-venus-125ba6b-model-card&amp;body=Document%3A%20inclusion-ai-agent-venus-125ba6b-model-card%0AURL%3A%20https%3A//huggingface.co/inclusionAI/Agent-Venus-125BA6B%0AFingerprint%3A%200348f8ba3437f9833c7d4e0bf02f21001537b4fc4040ca44abacf5b2845ec64a%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20inclusion-ai-agent-venus-125ba6b-model-card&amp;body=Document%3A%20inclusion-ai-agent-venus-125ba6b-model-card%0AURL%3A%20https%3A//huggingface.co/inclusionAI/Agent-Venus-125BA6B%0AFingerprint%3A%20dac6f1f3777fab17d1f28a9592733a03ece3a26a5c26d1cf09a97d291cbf200e%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -66,6 +66,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2026-12-31T06:22:10Z</td>
+          <td>text/html</td>
+          <td>301,037</td>
+          <td><code title="dac6f1f3777fab17d1f28a9592733a03ece3a26a5c26d1cf09a97d291cbf200e">dac6f1f3777fab17</code></td>
+<td><a href="https://data.systemcards.org/raw/2d9ebf717d172ab65109933c4580bd30ebc21a9613c28c1f3aeb2360f7756fec.html" rel="nofollow" title="archived copy, sha256 2d9ebf717d172ab65109933c4580bd30ebc21a9613c28c1f3aeb2360f7756fec">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-24T06:27:23Z</td>
           <td>text/html</td>
@@ -82,7 +89,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -102,6 +109,14 @@
           </div>
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/inclusionAI/Agent-Venus-125BA6B" rel="noopener nofollow">https://huggingface.co/inclusionAI/Agent-Venus-125BA6B</a> · <a href="https://huggingface.co/papers/2612.39625" rel="noopener nofollow">https://huggingface.co/papers/2612.39625</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2026-12-31T06:22:10Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2026-12-31T06:18Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/inclusionAI/Agent-Venus-125BA6B" rel="noopener nofollow">https://huggingface.co/inclusionAI/Agent-Venus-125BA6B</a>          </div>
       </li>
     </ol>
     </details>
@@ -259,8 +274,11 @@ Advancing the Capability–Safety Frontier in Efficient Agentic Intelligence
 Venus Team, Ant Group
 English · 简体中文
 🌐 Project Page · GitHub · 🤗 Hugging Face 125BA6B · 35BA3B
-📊 Full Results · 🧪 Codebook · Qwen Community License 1.0
-Models · Evaluation · Quick Start · Citation
+📄 Technical Report (PDF) · 📊 Full Results · 🧪 Codebook · Qwen Community License 1.0
+Models · Evaluation · Quick Start · Inference · CUA Skill · Citation
+📣 News
+- 2026-12-28 · Watch the voice control demo with LLaDA3.0-Live and Agent-Venus-35BA3B.
+- 2026-12-25 · We released the Agent-Venus CUA Skill with desktop tool checks and a macOS click demo.
 🌟 Meet Agent-Venus
 Agent-Venus is a family of multimodal mixture-of-experts (MoE) agents for working with tools, files, browsers and desktop applications. We train the models to complete tasks efficiently while respecting the scope of a user&#39;s request.
 The figure highlights 8 of 20 capability benchmarks.
@@ -357,15 +375,42 @@ vllm serve inclusionAI/Agent-Venus-125BA6B \
     --reasoning-parser qwen3
 Once the server starts, check the loaded model from a second terminal. Use the following base URL for OpenAI-compatible clients http://127.0.0.1:8000/v1.
 curl -fsS http://127.0.0.1:8000/v1/models
+Recommended Inference Settings
+Sampling Parameters
+- temperature=1.0 ,top_p=0.95 ,top_k=20
+Reasoning Effort
+Agent-Venus-125BA6B defaults to xhigh. For shorter reasoning, set reasoning_effort to medium.
+curl -fsS http://127.0.0.1:8000/v1/chat/completions \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{
+  &#34;model&#34;: &#34;inclusionAI/Agent-Venus-125BA6B&#34;,
+  &#34;messages&#34;: [
+    {
+      &#34;role&#34;: &#34;user&#34;,
+      &#34;content&#34;: &#34;How would you check a spreadsheet for duplicate invoices?&#34;
+    }
+  ],
+  &#34;temperature&#34;: 1.0,
+  &#34;chat_template_kwargs&#34;: {
+    &#34;reasoning_effort&#34;: &#34;xhigh&#34;
+  }
+}&#39;
+Agent-Venus CUA Skill
+Agent-Venus uses 19 native desktop tools. The backbone model’s default GUI action space may degrade performance. Keep the vLLM parser shown above and pass the Agent-Venus tool definitions with each request.
+👉 CUA Skill · Tool Definitions · macOS Action Mapping · macOS Click Demo
+Steer desktop tasks by voice
+This demo uses Agent-Venus-35BA3B for desktop control and LLaDA3.0-Live for full-duplex voice conversation. The two run asynchronously, so you can add instructions or change your mind while the agent works. In the English form-filling demo, the speaker gives a weight of 80 kg, then corrects it to 85 kg. The agent updates the field as the task continues.
+▶ Watch the full demo (04:32, English and Chinese subtitles) · Excel staffing simulation, form filling in English, booking an eye exam, and rescheduling a follow-up
 Citation
 @article{venus2026agentvenus,
   title={Agent-Venus: Advancing the Capability–Safety Frontier in Efficient Agentic Intelligence},
-  author={Venus Team},
-  journal={Technical Report},
-  year={2026}
+  author={{Venus Team}},
+  journal={arXiv preprint arXiv:2612.39625},
+  year={2026},
+  url={https://arxiv.org/abs/2612.39625}
 }
 - Downloads last month
-- -
+- 6,680
 Model tree for inclusionAI/Agent-Venus-125BA6B
 Base model
 Qwen/Qwen3.8-Flash-Next</pre>
@@ -373,6 +418,6 @@ Qwen/Qwen3.8-Flash-Next</pre>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-30T06:26:37Z</p></footer>
+<footer><p>Data updated 2026-12-31T06:24:13Z</p></footer>
 </body>
 </html>
