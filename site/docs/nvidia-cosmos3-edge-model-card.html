@@ -45,10 +45,10 @@
     <dt>First seen</dt>
     <dd>2026-08-09T20:34:05Z</dd>
     <dt>Versions</dt>
-    <dd>7</dd>
+    <dd>8</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-cosmos3-edge-model-card&amp;body=Document%3A%20nvidia-cosmos3-edge-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/Cosmos3-Edge%0AFingerprint%3A%2095f464c89c06631669fcf64b24f9f181b41f7f73f4cc505e1aac5c30e25cea22%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-cosmos3-edge-model-card&amp;body=Document%3A%20nvidia-cosmos3-edge-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/Cosmos3-Edge%0AFingerprint%3A%203f9029898a2213b0d8bb9d4a38c3e2daa68a5edf91f85248d5b5f7c4b0b8169c%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -56,6 +56,14 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2027-01-01T06:22:35Z</td>
+          <td>text/html</td>
+          <td>394,777</td>
+          <td><code title="3f9029898a2213b0d8bb9d4a38c3e2daa68a5edf91f85248d5b5f7c4b0b8169c">3f9029898a2213b0</code></td>
+<td><a href="https://data.systemcards.org/raw/8e02816a6f27c9d4d163e27478e318eaac46b8729b7aad458fd084dae5a1b643.html" rel="nofollow" title="archived copy, sha256 8e02816a6f27c9d4d163e27478e318eaac46b8729b7aad458fd084dae5a1b643">archived copy</a></td>          <td class="change-summary">Added an SGLang section on serving Cosmos3-Edge through SGLang Diffusion. It covers the supported endpoints (text/image/video to video, text to image, action forward and inverse dynamics), per-mode default sizes and guidance settings, and notes the model is trained at 256p and 480p and degrades sharply above that. SGLang and SGLang Diffusion were added to the listed acceleration engines.
+</td>
+        </tr>
         <tr>
           <td>2026-12-06T06:22:35Z</td>
           <td>text/html</td>
@@ -117,7 +125,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 11 changelog entries
+    <summary>Show 13 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -219,6 +227,23 @@
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/nvidia/Cosmos3-Edge" rel="noopener nofollow">https://huggingface.co/nvidia/Cosmos3-Edge</a>          </div>
       </li>
+      <li>
+        <span class="ts">2027-01-01T06:22:35Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2027-01-01T06:20Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/nvidia/Cosmos3-Edge" rel="noopener nofollow">https://huggingface.co/nvidia/Cosmos3-Edge</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2027-01-01T06:25:36Z</span>
+        <strong>field_update</strong>
+        <span class="run">run 2027-01-01T06:20Z-local · agent · lead: manual</span>
+          <div class="just">change_summary: null → "Added an SGLang section on serving Cosmos3-Edge through SGLang Diffusion. It covers the supported endpoints (text/image/video to video, text to image, action forward and inverse dynamics), per-mode default sizes and guidance settings, and notes the model is trained at 256p and 480p and degrades sharply above that. SGLang and SGLang Diffusion were added to the listed acceleration engines."</div>
+          <div class="just">The v1894 diff shows a new SGLang serving section written by the authors and an updated Acceleration Engine line, beyond the HF usage-widget churn.</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/nvidia/Cosmos3-Edge" rel="noopener nofollow">https://huggingface.co/nvidia/Cosmos3-Edge</a>          </div>
+      </li>
     </ol>
     </details>
   </section>
@@ -238,6 +263,12 @@ Use HF Jobs to run batch inference with https://huggingface.co/nvidia/Cosmos3-Ed
 Instructions to use nvidia/Cosmos3-Edge with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
 - Libraries
 -  Cosmos How to use nvidia/Cosmos3-Edge with Cosmos: # No code snippets available yet for this library. # To use this model, check the repository files and the library&#39;s documentation. # Want to help? PRs adding snippets are welcome at: # https://github.com/huggingface/huggingface.js
+-  Diffusers How to use nvidia/Cosmos3-Edge with Diffusers: pip install -U diffusers transformers accelerate import torch
+from diffusers import DiffusionPipeline
+# switch to &#34;mps&#34; for apple devices
+pipe = DiffusionPipeline.from_pretrained(&#34;nvidia/Cosmos3-Edge&#34;, dtype=torch.bfloat16, device_map=&#34;cuda&#34;)
+prompt = &#34;Astronaut in a jungle, cold color palette, muted colors, detailed, 8k&#34;
+image = pipe(prompt).images[0]
 - Notebooks
 - Google Colab
 - Kaggle
@@ -978,11 +1009,196 @@ To accomplish the task of putting the flower into the red bottle, the plan shoul
 Each step ensures the flower is picked up, transported, and placed into the red bottle in a controlled manner.
 Thinking is enabled by default. To disable it, add the following argument to the client.chat.completions.create(...) call:
 extra_body={&#34;chat_template_kwargs&#34;: {&#34;enable_thinking&#34;: False}}
+SGLang
+SGLang Diffusion can serve nvidia/Cosmos3-Edge through OpenAI-compatible image and video generation endpoints. Install SGLang from the main branch with diffusion dependencies, then start a server:
+git clone --branch main https://github.com/sgl-project/sglang.git
+cd sglang
+pip install -e &#34;python[diffusion]&#34;
+pip install &#34;cosmos-guardrail==0.3.1&#34;
+sglang serve --model-path nvidia/Cosmos3-Edge
+Cosmos 3 support in SGLang Diffusion currently requires the SGLang main branch. Switch to a stable SGLang release once Cosmos 3 support is included there.
+Cosmos3-Edge is a compact model that fits comfortably on a single GPU. Pass --dit-cpu-offload false to keep the transformer resident on device and avoid host transfers:
+sglang serve \
+  --model-path nvidia/Cosmos3-Edge \
+  --dit-cpu-offload false
+Additional GPUs shard the visual sequence with --num-gpus N --ulysses-degree N, or split the two classifier-free-guidance branches with --enable-cfg-parallel.
+Supported SGLang endpoints:
+| Mode | Endpoint | Notes |
+|---|---|---|
+| Text to image | POST /v1/images/generations | Returns base64 image data by default |
+| Text to video | POST /v1/videos | Creates an async job; poll GET /v1/videos/{id} and download/content |
+| Image to video | POST /v1/videos | Upload the conditioning image with input_reference |
+| Video to video | POST /v1/videos | Upload the source video with video_reference |
+| Action forward dynamics | POST /v1/videos | Conditioning image + action chunk in; video out |
+| Action inverse dynamics | POST /v1/actions/generations | Synchronous; returns predicted actions |
+Cosmos3-Edge is trained at 256p and 480p. SGLang applies these per-mode defaults when the request leaves them unset; generating above the trained range degrades quality sharply.
+| Mode | Default size | Guidance | Flow shift |
+|---|---|---|---|
+| Text to image | 640x640 | 7.0 | 3.0 |
+| Text to video / image to video | 832x480 | 5.0 | 3.0 |
+Supported sizes are 832x480, 480x832, 640x480, 480x640, 640x640, 480x480, 448x256, 256x448, and 256x256.
+The video examples below pass the settings recommended for the current checkpoint explicitly (20 steps, guidance 6.0, flow shift 12.0), matching the vLLM-Omni and Diffusers examples above.
+Example image-to-video request, using the conditioning image and JSON-upsampled prompt from this repo&#39;s assets/:
+import json
+import mimetypes
+import time
+from pathlib import Path
+import requests
+base_url = &#34;http://localhost:30000&#34;
+# 1. Read JSON-upsampled prompt and negative prompt
+json_prompt = json.load(open(&#34;assets/example_i2v_prompt.json&#34;))
+negative_prompt = json.load(open(&#34;assets/negative_prompt.json&#34;))
+# 2. Submit the job; SGLang&#39;s video endpoint is asynchronous
+image_path = Path(&#34;assets/example_i2v_input.jpg&#34;)
+mime_type = mimetypes.guess_type(image_path)[0] or &#34;image/png&#34;
+data = {
+    &#34;prompt&#34;: json.dumps(json_prompt),
+    &#34;negative_prompt&#34;: json.dumps(negative_prompt),
+    &#34;size&#34;: &#34;832x480&#34;,
+    &#34;num_frames&#34;: &#34;121&#34;,
+    &#34;fps&#34;: &#34;24&#34;,
+    &#34;num_inference_steps&#34;: &#34;20&#34;,
+    &#34;guidance_scale&#34;: &#34;6.0&#34;,
+    &#34;flow_shift&#34;: &#34;12.0&#34;,
+    &#34;max_sequence_length&#34;: &#34;4096&#34;,
+    &#34;seed&#34;: &#34;0&#34;,
+    &#34;extra_params&#34;: json.dumps({&#34;guardrails&#34;: True, &#34;use_duration_template&#34;: False}),
+}
+with image_path.open(&#34;rb&#34;) as image_file:
+    files = {&#34;input_reference&#34;: (image_path.name, image_file, mime_type)}
+    print(&#34;Sending request to server...&#34;)
+    response = requests.post(f&#34;{base_url}/v1/videos&#34;, data=data, files=files)
+    response.raise_for_status()
+job_id = response.json()[&#34;id&#34;]
+# 3. Poll until the job completes
+while True:
+    status = requests.get(f&#34;{base_url}/v1/videos/{job_id}&#34;).json()[&#34;status&#34;]
+    if status == &#34;completed&#34;:
+        break
+    if status == &#34;failed&#34;:
+        raise RuntimeError(f&#34;Generation failed for job {job_id}&#34;)
+    time.sleep(1)
+# 4. Download the generated video
+output_path = Path(&#34;/tmp/cosmos3_edge_i2v.mp4&#34;)
+output_path.write_bytes(requests.get(f&#34;{base_url}/v1/videos/{job_id}/content&#34;).content)
+print(f&#34;Saved video to {output_path}&#34;)
+Text-to-video needs no file upload, so post a JSON body instead of a multipart form:
+body = {
+    &#34;prompt&#34;: json.dumps(json_prompt),
+    &#34;negative_prompt&#34;: json.dumps(negative_prompt),
+    &#34;size&#34;: &#34;832x480&#34;,
+    &#34;num_frames&#34;: 121,
+    &#34;fps&#34;: 24,
+    &#34;num_inference_steps&#34;: 20,
+    &#34;guidance_scale&#34;: 6.0,
+    &#34;flow_shift&#34;: 12.0,
+    &#34;max_sequence_length&#34;: 4096,
+    &#34;seed&#34;: 0,
+    &#34;extra_params&#34;: {&#34;guardrails&#34;: True, &#34;use_duration_template&#34;: False},
+}
+response = requests.post(f&#34;{base_url}/v1/videos&#34;, json=body)
+Poll and download the result the same way. Text-to-image uses the synchronous POST /v1/images/generations endpoint, which takes a JSON body and returns base64 image data:
+import base64
+body = {
+    &#34;prompt&#34;: json.dumps(json_prompt),
+    &#34;negative_prompt&#34;: json.dumps(negative_prompt),
+    &#34;size&#34;: &#34;640x640&#34;,
+    &#34;n&#34;: 1,
+    &#34;seed&#34;: 0,
+    &#34;max_sequence_length&#34;: 4096,
+    &#34;extra_params&#34;: {&#34;guardrails&#34;: True},
+}
+response = requests.post(f&#34;{base_url}/v1/images/generations&#34;, json=body)
+response.raise_for_status()
+image_bytes = base64.b64decode(response.json()[&#34;data&#34;][0][&#34;b64_json&#34;])
+Path(&#34;/tmp/cosmos3_edge_t2i.png&#34;).write_bytes(image_bytes)
+Video-to-video uploads a source video with video_reference. By default Cosmos 3 keeps latent frames [0, 1] of the source video and generates the remaining frames. Use condition_frame_indexes to select different latent frames, and condition_video_keep (first or last) to take the conditioning frames from the start or end of the source video:
+job_id=$(curl -sS -X POST http://localhost:30000/v1/videos \
+  --form-string &#34;prompt=A robotic arm pours liquid into a glass on a white tabletop.&#34; \
+  --form &#34;video_reference=@input.mp4;type=video/mp4&#34; \
+  --form-string &#34;size=832x480&#34; \
+  --form-string &#34;num_frames=45&#34; \
+  --form-string &#34;fps=24&#34; \
+  --form-string &#34;num_inference_steps=35&#34; \
+  --form-string &#34;guidance_scale=6.0&#34; \
+  --form-string &#39;condition_frame_indexes=[0,1]&#39; \
+  --form-string &#34;condition_video_keep=first&#34; \
+  | python -c &#39;import json, sys; print(json.load(sys.stdin)[&#34;id&#34;])&#39;)
+while true; do
+  status=$(curl -sS &#34;http://localhost:30000/v1/videos/${job_id}&#34; \
+    | python -c &#39;import json, sys; print(json.load(sys.stdin)[&#34;status&#34;])&#39;)
+  [ &#34;$status&#34; = &#34;completed&#34; ] &amp;&amp; break
+  [ &#34;$status&#34; = &#34;failed&#34; ] &amp;&amp; exit 1
+  sleep 1
+done
+curl -sS -L &#34;http://localhost:30000/v1/videos/${job_id}/content&#34; \
+  -o cosmos3_edge_v2v_output.mp4
+Action forward dynamics predicts video from a conditioning frame and an action chunk, so it uses /v1/videos. The example below runs the first chunk of the UMI example from the vLLM-Omni action generation section; num_frames is the action chunk size plus the conditioning frame, and size matches the conditioning image:
+import json
+import time
+from pathlib import Path
+import requests
+from PIL import Image
+base_url = &#34;http://localhost:30000&#34;
+first_frame_path = Path(&#34;assets/example_action_fd_umi_first_frame.png&#34;)
+action_spec = json.loads(Path(&#34;assets/example_action_fd_umi_action_chunks.json&#34;).read_text())
+input_width, input_height = Image.open(first_frame_path).size
+extra_params = {
+    &#34;action_mode&#34;: &#34;forward_dynamics&#34;,
+    &#34;domain_name&#34;: action_spec[&#34;domain_name&#34;],  # &#34;umi&#34;
+    &#34;action_view_point&#34;: action_spec[&#34;view_point&#34;],  # &#34;ego_view&#34;
+    &#34;action&#34;: action_spec[&#34;action_chunks&#34;][0],  # [16, 10] normalized action chunk
+    &#34;guardrails&#34;: True,
+}
+data = {
+    &#34;prompt&#34;: action_spec[&#34;prompt&#34;],
+    &#34;num_frames&#34;: str(action_spec[&#34;action_chunk_size&#34;] + 1),
+    &#34;fps&#34;: str(action_spec[&#34;fps&#34;]),
+    &#34;size&#34;: f&#34;{input_width}x{input_height}&#34;,  # return the chunk at input resolution
+    &#34;num_inference_steps&#34;: &#34;30&#34;,
+    &#34;guidance_scale&#34;: &#34;1.0&#34;,
+    &#34;flow_shift&#34;: &#34;10.0&#34;,
+    &#34;seed&#34;: &#34;0&#34;,
+    &#34;extra_params&#34;: json.dumps(extra_params),
+}
+with first_frame_path.open(&#34;rb&#34;) as image_file:
+    files = {&#34;input_reference&#34;: (first_frame_path.name, image_file, &#34;image/png&#34;)}
+    response = requests.post(f&#34;{base_url}/v1/videos&#34;, data=data, files=files)
+    response.raise_for_status()
+job_id = response.json()[&#34;id&#34;]
+while True:
+    status = requests.get(f&#34;{base_url}/v1/videos/{job_id}&#34;, timeout=30).json()[&#34;status&#34;]
+    if status == &#34;completed&#34;:
+        break
+    if status == &#34;failed&#34;:
+        raise RuntimeError(f&#34;Job {job_id} failed&#34;)
+    time.sleep(2)
+video = requests.get(f&#34;{base_url}/v1/videos/{job_id}/content&#34;, timeout=300)
+video.raise_for_status()
+Path(&#34;/tmp/cosmos3_edge_action_fd_chunk_00.mp4&#34;).write_bytes(video.content)
+Action inverse dynamics predicts actions from a video, so it uses the synchronous /v1/actions/generations endpoint. Upload the source video with video_reference; action_horizon must be divisible by 4 and maps to num_frames = action_horizon + 1:
+curl -sS -X POST http://localhost:30000/v1/actions/generations \
+  --form-string &#34;prompt=You are an autonomous vehicle planning system.&#34; \
+  --form &#34;video_reference=@assets/example_action_id_av_0_input.mp4;type=video/mp4&#34; \
+  --form-string &#34;action_mode=inverse_dynamics&#34; \
+  --form-string &#34;domain_name=av&#34; \
+  --form-string &#34;raw_action_dim=9&#34; \
+  --form-string &#34;action_view_point=ego_view&#34; \
+  --form-string &#34;action_horizon=60&#34; \
+  --form-string &#34;fps=10&#34; \
+  --form-string &#34;num_inference_steps=30&#34; \
+  --form-string &#34;guidance_scale=1.0&#34; \
+  --form-string &#34;flow_shift=10.0&#34; \
+  --form-string &#34;seed=0&#34; \
+  -o /tmp/cosmos3_edge_action_id_av_0.json
+The response contains one data[i].action entry per input, with shape ([action_horizon, action_dim]) and values. GET /v1/actions/metadata lists the supported action modes and defaults. For DROID policy generation, serve nvidia/Cosmos3-Edge-Policy-DROID; see the cookbook&#39;s action generation section.
+SGLang accepts Cosmos 3 request options including max_sequence_length, flow_shift, condition_frame_indexes, condition_video_keep, action_mode, domain_name, raw_action_dim, action_view_point, extra_params.guardrails, extra_params.use_duration_template, and extra_params.use_system_prompt.
+For complete serving instructions and request examples, see the Cosmos3 SGLang cookbook.
 Limitations
 Cosmos3 may produce imperfect outputs in challenging scenarios. Generation artifacts include temporal inconsistency, unstable camera or object motion, imprecise physical interactions, and action-state drift — especially in long-horizon or high-resolution outputs. Reasoning may also be incorrect: object states, causal relationships, spatial geometry, temporal ordering, agent intent, and future outcomes can be misinferred, and complex or long-context inputs may yield hallucinated entities, inconsistent interpretations, or implausible predictions. Because the model lacks an explicit physics simulator, 3D geometry, 4D space-time evolution, object permanence, contact dynamics, and physical laws are only approximated — producing artifacts such as disappearing or morphing objects, unrealistic collisions, and physically implausible motions. Quality further degrades in out-of-distribution environments, safety-critical edge cases, and domains underrepresented in training.
 Cosmos3 outputs should not be treated as physically accurate simulation, reliable ground-truth reasoning, or safety-certified decision making. Applications involving robotics control, autonomous systems, scientific simulation, or safety-critical planning require additional validation, external constraints, system-level safety analysis, and domain-specific guardrails before deployment.
 Inference
-Acceleration Engine: vLLM-Omni, vLLM, PyTorch
+Acceleration Engine: vLLM-Omni, vLLM, SGLang, SGLang Diffusion, PyTorch
 Test Hardware: B200, H100, H20, RTX PRO 6000, DGX Station, DGX Spark, Jetson Thor, Jetson AGX Orin
 Ethical Considerations
 NVIDIA believes Trustworthy AI is a shared responsibility and we have established policies and practices to enable development for a wide array of AI applications. Developers should work with their internal model team to ensure this model meets requirements for the relevant industry and use case and addresses unforeseen product misuse.
@@ -990,11 +1206,11 @@ Please make sure you have proper rights and permissions for all input image and 
 Users are responsible for model inputs and outputs. Users are responsible for ensuring safe integration of this model, including implementing guardrails as well as other safety mechanisms, prior to deployment.
 For more detailed information on ethical considerations for this model, please see the Model Card++ Explainability, Bias, Safety &amp; Security, and Privacy subcards. Please report model quality, risk, security vulnerabilities or NVIDIA AI Concerns here.
 - Downloads last month
-- 39,547</pre>
+- 36,685</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-31T06:24:13Z</p></footer>
+<footer><p>Data updated 2027-01-01T06:25:36Z</p></footer>
 </body>
 </html>

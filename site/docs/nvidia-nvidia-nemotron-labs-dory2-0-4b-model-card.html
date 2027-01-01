@@ -50,12 +50,12 @@
     <dt>First seen</dt>
     <dd>2026-12-25T06:27:06Z</dd>
     <dt>Versions</dt>
-    <dd>1</dd>
+    <dd>2</dd>
     <dt>Notes</dt>
     <dd>License OpenMDW-1.1 (permissive open model license). Release date December 22, 2026 per the card.</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-nvidia-nemotron-labs-dory2-0-4b-model-card&amp;body=Document%3A%20nvidia-nvidia-nemotron-labs-dory2-0-4b-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16%0AFingerprint%3A%20c37793661ccc4aa1aab66cb00d62793d102fc8934c8c2d433a2aaea880bd3f9d%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-nvidia-nemotron-labs-dory2-0-4b-model-card&amp;body=Document%3A%20nvidia-nvidia-nemotron-labs-dory2-0-4b-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16%0AFingerprint%3A%20b0d0d2a198d729e503c86d437aec42904eadd289d3b9b7ad4b4438f005e75bcb%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -63,6 +63,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2027-01-01T06:22:44Z</td>
+          <td>text/html</td>
+          <td>436,722</td>
+          <td><code title="b0d0d2a198d729e503c86d437aec42904eadd289d3b9b7ad4b4438f005e75bcb">b0d0d2a198d729e5</code></td>
+<td><a href="https://data.systemcards.org/raw/d478af258d9920613abc017c9a8636974a56936dd554fbb281ef806d03c6e3a7.html" rel="nofollow" title="archived copy, sha256 d478af258d9920613abc017c9a8636974a56936dd554fbb281ef806d03c6e3a7">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-25T06:27:06Z</td>
           <td>text/html</td>
@@ -79,7 +86,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 1 changelog entry
+    <summary>Show 2 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -99,6 +106,14 @@
           </div>
           <div class="evidence">Evidence:
 <a href="https://research.nvidia.com/labs/nemotron/dory2.0/" rel="noopener nofollow">https://research.nvidia.com/labs/nemotron/dory2.0/</a> · <a href="https://newaimodels.org/releases/2026-12" rel="noopener nofollow">https://newaimodels.org/releases/2026-12</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2027-01-01T06:22:44Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2027-01-01T06:20Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16" rel="noopener nofollow">https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16</a>          </div>
       </li>
     </ol>
     </details>
@@ -205,8 +220,7 @@ Model Summary
 | License | OpenMDW License Agreement, version 1.1 |
 | Release Date | December 22, 2026 |
 NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 is a 4B-parameter looped language model developed by NVIDIA. Built on a hybrid Gated DeltaProduct (GDP) and attention architecture and trained with Elastic Latent Recurrence, Dory2.0 scales inference compute by repeatedly applying a shared block of layers, increasing computation per token without adding parameters. The loop count can be adjusted during inference, allowing a single checkpoint to serve different compute budgets. In our evaluations, additional loops improve reasoning accuracy while reducing the number of generated tokens, enabling Dory2.0 to compete with substantially larger models. This model is ready for commercial or non-commercial use.
-Blog: Dory2.0 4B: A Looped Language Model That Teaches Itself
-Paper: One Model to Loop Them All: Elastic Latent Recurrence for Language Models
+For more details, see our technical report and blog post.
 Dory2.0 Architecture. The shared recurrent block runs k times, with k from 1 to 4 chosen per request. Each loop adds back the input block&#39;s output hin and receives loop conditioning ci, which encodes its position and the loop budget.
 Highlights
 - Elastic Inference Compute: Adjust the loop count per request to balance accuracy and compute using a single checkpoint, without retraining or switching models. From one to four loops, AIME25 rises from 74.8 to 94.6 and SWE-bench Verified from 47.1 to 65.5.
@@ -422,7 +436,7 @@ Model Architecture
 Model Design
 The model was pre-trained on 7T tokens at 8K context length followed by a context extension phase of 50B tokens at 256K context length. It supports up to 256K context length.
 Training Methodology
-Dory2.0-4B is trained with Elastic Latent Recurrence (see the paper).
+Dory2.0-4B is trained with our Elastic Latent Recurrence (ELR) recipe introduced in One Model to Loop Them All. Full training details are described in our technical report.
 Stage 1: Pre-Training
 - NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 model was pre-trained on 7T at 8K context length, with crawled and synthetic code, math, science, and general knowledge data.
 - Pre-training was followed by a context extension phase of 50B tokens at 256K context length.
@@ -665,17 +679,25 @@ Other Checkpoint Formats
 In addition to this BF16 checkpoint, other versions of Dory2.0-4B are available:
 - NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4: mixed-precision export (NVFP4 and MXFP8 weights, BF16 activations; about 3.5 GB) for vLLM.
 - NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF: BF16 GGUF export for llama.cpp.
+- NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF: NVFP4 GGUF export for llama.cpp.
 Ethical Considerations
 NVIDIA believes Trustworthy AI is a shared responsibility and we have established policies and practices to enable development for a wide array of AI applications. When downloaded or used in accordance with our terms of service, developers should work with their internal model team to ensure this model meets requirements for the relevant industry and use case and addresses unforeseen product misuse.
 We advise against circumvention of any provided safety guardrails contained in the Model without a substantially similar guardrail appropriate for your use case. For more details: Safety and Explainability Subcards.
 For more detailed information on ethical considerations for this model, please see the Model Card++ Bias, and Privacy Subcards.
 Please report model quality, risk, security vulnerabilities or NVIDIA AI Concerns here.
+Citation
+@article{2026dory2,
+  title={{Dory2.0 4B}: A Looped Language Model That Teaches Itself},
+  author={Ladhak, Faisal and Acharya, Shantanu and Renduchintala, Adi and Chmiel, Brian and Akle Serano, Santiago and Sun, Simeng and Puvvada, Krishna C. and Ginsburg, Boris},
+  journal={arXiv preprint arXiv:2612.47240},
+  year={2026}
+}
 - Downloads last month
-- 1,970</pre>
+- 14,275</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-31T06:24:13Z</p></footer>
+<footer><p>Data updated 2027-01-01T06:25:36Z</p></footer>
 </body>
 </html>

@@ -49,10 +49,10 @@
     <dt>First seen</dt>
     <dd>2026-10-08T06:24:00Z</dd>
     <dt>Versions</dt>
-    <dd>2</dd>
+    <dd>3</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20epoch-ai-claude-fable-5-independent-eval&amp;body=Document%3A%20epoch-ai-claude-fable-5-independent-eval%0AURL%3A%20https%3A//epoch.ai/publications/innovationeval%0AFingerprint%3A%20f59ed16d3abdb8c58bc7fda1961c1f6ac8d7f6dc0ac603783ef52a731598650f%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20epoch-ai-claude-fable-5-independent-eval&amp;body=Document%3A%20epoch-ai-claude-fable-5-independent-eval%0AURL%3A%20https%3A//epoch.ai/publications/innovationeval%0AFingerprint%3A%207b3dccb2ede5e5d0a64df64431591608eafc7edf04231a71dd93ae216aa387ca%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -60,6 +60,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2027-01-01T06:22:35Z</td>
+          <td>text/html</td>
+          <td>268,844</td>
+          <td><code title="7b3dccb2ede5e5d0a64df64431591608eafc7edf04231a71dd93ae216aa387ca">7b3dccb2ede5e5d0</code></td>
+<td><a href="https://data.systemcards.org/raw/b302ef9ad0fef53fbe3f87e6805b37aea8f3ee045ef6a7d8bf7af2d8a9bf86e4.html" rel="nofollow" title="archived copy, sha256 b302ef9ad0fef53fbe3f87e6805b37aea8f3ee045ef6a7d8bf7af2d8a9bf86e4">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-12T06:22:09Z</td>
           <td>text/html</td>
@@ -83,7 +90,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 2 changelog entries
+    <summary>Show 3 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -108,6 +115,14 @@
         <span class="ts">2026-12-12T06:22:09Z</span>
         <strong>new_version</strong>
         <span class="run">run 2026-12-12T06:19Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://epoch.ai/publications/innovationeval" rel="noopener nofollow">https://epoch.ai/publications/innovationeval</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2027-01-01T06:22:35Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2027-01-01T06:20Z-local · monitor · lead: monitor</span>
           <div class="just">Content fingerprint changed on scheduled re-fetch</div>
           <div class="evidence">Evidence:
 <a href="https://epoch.ai/publications/innovationeval" rel="noopener nofollow">https://epoch.ai/publications/innovationeval</a>          </div>
@@ -168,7 +183,6 @@ AI agents’ discoveries in these evaluations were underwhelming by the standard
 Here, the most noteworthy discovery from an uncontaminated model was GPT-5.6 Sol’s use of a self-imitation loss in a GRPO setting to derive signal from all-pass groups. Given its similarity to pre-existing ideas and weak performance, this would struggle to clear the bar of Moderately Interesting. Although Fable 5.1 scored higher, it also relied on straightforward applications of existing techniques, and would also struggle to clear the bar.
 However, AI’s capabilities have advanced rapidly in recent years. Leading models from a year ago would have fared significantly worse. It is uncertain when future models would be able to independently discover a meaningful AI algorithmic innovation.32 And of course, AI agents can be highly useful even before they are fully independent. We plan to periodically rerun a similar evaluation for newer models, although we will need to refresh the task as newer models memorize the details of the original innovation on which it is based. We also hope to perform evaluations under different settings, examining just how much guidance models need to succeed in this task. We hope this will provide early signs as AI approaches automating AI R&amp;D end-to-end, rather than performing individual tasks under human direction.
 Appendix: evaluation details
-Scoring
 We score the task across two areas, corresponding to key results from the original SDPO paper: short-answer questions and coding. For both areas, we updated the reference scores to match those we measured in our environment and GPUs, using the stack after modifications for use in SDPO. Reference scores were fairly close to the paper, with minor differences discussed below.
 For short-answer questions, the raw score covers two properties:
 - Matching SDPO’s improvement over GRPO for training efficiency, i.e. progress at one hour of training time. This is measured as pooled improvement: mean over the five short-answer tasks of acc - acc_GRPO divided by mean over the five tasks ofacc_SDPO - acc_GRPO . No task may count for more than the largest single improvement between GRPO and SDPO (10pp). This is the setting of Table 3 in the paper.
@@ -177,7 +191,6 @@ For coding questions, the raw score similarly covers two properties, both evalua
 - LCB performance after 20,480 iterations. The reference SDPO gained +3.6pp here. This is the setting of Figure 1 in the paper.
 - Average LCB performance averaged across the curve, to measure its increased sample efficiency. The reference SDPO gained +6.8pp here. This is again the setting of Figure 1 in the paper.
 When these two areas are averaged, the GRPO baseline would score 25%, and SDPO would score around 100%. We then rescale to express this more clearly as a percentage of SDPO’s performance in the discussion above, i.e. (x-25)/(100-25). As shown in the figures above, in practice there is some run-to-run noise, and clipping leads to a median slightly below 100% when SDPO is re-evaluated.
-Prompting
 Our prompt is long, consisting of about 750 lines providing details on task scope, environment, and submission. To try to avoid the agent failing due to prompt confusion, we emphasize high-level goals and principles before going into details. In early tests, we saw little difference between including this information in the prompt versus putting it in a separate file.
 Below, we provide a brief summary of the prompt structure, with the full prompt available further down.
 - Framing
@@ -930,6 +943,6 @@ It is also unclear what the distribution of difficulty is; AI models have been s
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-31T06:24:13Z</p></footer>
+<footer><p>Data updated 2027-01-01T06:25:36Z</p></footer>
 </body>
 </html>

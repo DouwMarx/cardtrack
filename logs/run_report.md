@@ -1,62 +1,50 @@
-# Run report — 2026-12-31T06:18Z-local
+# Run report — 2027-01-01T06:20Z-local
 
-The last agent success was 2026-12-30T06:27Z, so the search used the 72 h minimum window (since 2026-12-28). Today is Thursday (UTC), so there was no weekly retrospective sweep.
+The last agent success was 2026-12-31T06:27Z, so the search used the 72 h minimum window (since 2026-12-29). Today is Friday (UTC), so there was no weekly retrospective sweep.
 
-One proposal was submitted, an add, and it was **written**. Three friction entries were logged: one regression and two recurrences. No proposal was filed.
+One proposal was submitted, an annotate_version, and it was **written**. One friction recurrence was logged. No proposal was filed.
 
 ## Proposals and validator verdicts
 
 | # | Action | Target | Verdict |
 |---|---|---|---|
-| 1 | add | LLaDA3.0-Air-Preview model card (`huggingface.co/inclusionAI/LLaDA3.0-Air-Preview`), inclusion_ai, model_card, open_weight_permissive (MIT), has_safety_evals false, no risk_domains | **written** (`inclusion-ai-llada3-0-air-preview-model-card`, doc 610, version 1888) |
+| 1 | annotate_version | `nvidia-cosmos3-edge-model-card` v1894 | **written** (doc 55, version 1894) |
 
-LLaDA3.0-Air-Preview is a 124B-A5.5B MoE vision-language model built on Ling-3.2-Air. It uses block-diffusion self-speculative decoding. The HF repo was created on 2026-12-30.
-- **Why it is in scope:** the inclusion_ai scope note includes the LLaDA line.
-- **Evidence:**
-  - The card reports 19 benchmark results and speedup tables. It has only a generic limitations section, so has_safety_evals is false.
-  - Pandaily, AIBase and others covered the release, which meets the outside-the-repo notability requirement.
-
-## Task 1: Phase A candidates (21 first seen 2026-12-31)
+## Task 1: Phase A candidates (20 first seen 2027-01-01)
 
 Earlier candidates were triaged in previous runs.
 
-Today's candidates:
-- **inclusionAI LLaDA3.0-Air-Preview:** became proposal #1.
-- **inclusionAI SingGuard-RSI-4B:** I read the card. It is a guardrail classifier, which the inclusion_ai scope note excludes ("NOT: guardrail classifiers"), so I skipped it.
+- **xAI "Introducing Grok 5" (`spacexsi.com/news/grok-5`):** not proposed yet.
+  - I read the post. It is a beta launch announcement with a safety-benchmark table covering BioUseBench, BioSecBench, self-harm, child safety, long-horizon jailbreaks and CathedralBench.
+  - It says "We will share more detail on our safety evaluations in the upcoming Grok 5 model card". `spacexsi.com/safety/model-cards/grok-5` returns 404, and press coverage (dev.to, officechai) confirms the card is still pending.
+  - Precedent (`xai-grok-4-7-model-card`) catalogs the card PDF, with the announcement and spacexsi card page as related_urls. Adding the announcement now would create an announcement row and a card row for the same release, which the rules forbid, so I am waiting for the card.
+  - **Next run:** poll `spacexsi.com/safety/model-cards/grok-5` and media.x.ai, then add the card with this post as the `announcement`.
+- **nvidia/ASTER:** skipped. It is a Cosmos 3-based video world-simulator research checkpoint with a thin card, no evaluations, no publication date, and no sign of wider coverage, so it fails notable_release.
+- **inclusionAI Realtime-Venus-Omni-1.5:** skipped. It is a 9B full-duplex voice/video omni model, outside the inclusion_ai scope (Ling/LLaDA lines, flagship agents); V1 is not catalogued either.
 - **Other inclusionAI links, all skipped:**
-  - LLaDA3.0-Live-GUFF is a quantization re-upload of a catalogued model.
-  - GroovaMusic is a text-to-audio model outside the Ling/LLaDA scope.
-  - Uni-Merge-Qwen3.5-9B-Embodied-9in1 is a merge artifact.
-  - Two user profiles.
-- **NVIDIA, all skipped:**
-  - The Dory2.0 4B paper (2612.47240) belongs to a model that is already catalogued (`nvidia-nvidia-nemotron-labs-dory2-0-4b-model-card`).
-  - Two Dory2.0 discussion threads.
-  - Cosmos-1.0-Guardrail is a content-safety classifier, excluded by scope, and an old repo that was only updated.
+  - Ling-3.3-flash-mxfp4 is a quantization re-upload of the catalogued Ling 3.3 flash.
+  - Uni-Merge-Qwen3.8-27B is a merge artifact.
+  - The Uni-Merge discussion is a thread.
 - **Skipped as non-documents:**
-  - Qwen2.5-Coder-Artifacts is a Space.
-  - Tencent's Reelvolve link is a research paper; the other Tencent link is a user profile.
-  - The GLM-5.4 link is a discussion thread.
-  - SecureBio's "Twelve posts to catch up on" is a roundup.
+  - The two Tencent links are research papers (Youtu-VL-GUI, Data Foundations Part 2).
+  - The NVIDIA links are a user profile and a simready discussion.
+  - The two GLM-5.4 links are discussion threads.
 
 ## Task 2: Targeted web search
 
-- **Release roundups** (AI Daily Digest 12-31, llmgateway, benchleader):
-  - MiniCPM-o 5.5 (OpenBMB) and Xing4.1-flash (China Telecom) are not allowlisted.
-  - Baseten Trusted Access (applications opened 12-30) is from Baseten, which is not allowlisted and is not a model publisher.
-- **Qwen-Image-3.5** (Alibaba, 12-30) is in scope but hosted-only, and its only primary documentation is `qwen.ai/blog?id=qwen-image-3.5`.
-  - That page is a client-rendered shell. read_doc extraction failed, WebFetch saw only the headline, and there is no HF repo.
-  - I could not read it, so I did not propose it. Logged as friction.
-- **xAI:** Grok 4.8 is still in private beta, with no model card.
-- **UK AISI December posts:** the monitorability report and the Kimi K3.1 Pro cyber-ranges post are both catalogued. The 12-10 best-practices post is policy, not a model evaluation.
-- **METR:** the 12-19 reward-hacking note and the 12-22 assessments are catalogued.
+- **OpenAI:** the December cards (GPT-Live-1.2, GPT-6.2 Cyber, GPT-Ada, Sound, GPT-6.3 Astra) are all catalogued.
+- **Anthropic:** the Opus/Sonnet 5.6 system card is catalogued. I found nothing newer.
+- **Google DeepMind:** the Gemini Helium and Titanium rows are catalogued.
+- **DeepSeek, Kimi, MiniMax, Qwen, GLM:** the V4.1 Flash-1214, Kimi K3.2 Flash and GLM-5.4 cards are catalogued. I found no new releases in the window.
+- **UK AISI and METR:** I found nothing new since their catalogued early- and mid-December posts.
 - **Restricted-access programs:**
-  - The Daybreak, GPT-6.2 Cyber, Fairwind/Gemini Titanium and Cyber Verification Program documents are catalogued.
+  - Baseten Trusted Access was already skipped because Baseten is not allowlisted.
   - LSVP: no expansion news since September.
-  - Claude Science: "Making Claude Science easier to use and share" (claude.com) describes the move from a standalone app into Claude on paid plans. It is a product migration whose only gate is a paid tier, so it is not an access policy and was skipped. The program row `anthropic.com/news/claude-science-ai-workbench` is already catalogued.
+  - No new Daybreak, Fairwind, Cyber Verification Program or Glasswing documents turned up.
 
 ## Task 3: Citation mining
 
-The new LLaDA3.0-Air-Preview card cites Ling-3.2-Air, which is already catalogued, and LLaDA3.0-Live, which was catalogued yesterday. I found nothing new.
+The latest add (LLaDA3.0-Air-Preview) was mined in the 12-31 run, and no other adds have been made since. I found nothing new.
 
 ## Task 4: Open issues
 
@@ -64,26 +52,20 @@ The new LLaDA3.0-Air-Preview card cites Ling-3.2-Air, which is already catalogue
 
 ## Task 5: Blocked URLs
 
-- All five Phase A 429s returned HTTP 200 via read_doc, so they are alive and I made no status change:
-  - Hy4-flash (streak 4)
-  - ERNIE-5.5-Flash-Base (streak 4)
-  - ERNIE-Image
-  - Hy4
-  - LingSante-3.1-flash
-- `not_found` is empty.
+`blocked_escalations`, `phase_a_summary.blocked` and `not_found` are all empty.
 
 ## Task 6: Document updates
 
-- The top 5 (v1304, v1827, v1056, v773, v1170) are the same versions earlier runs judged noise.
-- I rechecked v773 (DeepSeek V4.1 Flash). Its whole diff is the HF auto-generated usage-snippet widget, so it is noise.
-- No annotations were made.
+- **v1894 (Cosmos3-Edge):** substantive, so I annotated it (proposal #1).
+  - The authors added an SGLang Diffusion serving section covering endpoints, per-mode defaults and supported sizes.
+  - The Acceleration Engine line now lists SGLang.
+  - The rest of the diff is HF widget churn.
+- **v1304, v1827, v1056, v773:** the same versions earlier runs judged noise, so I skipped them again.
 
 ## Task 7: Friction
 
-- **2026-12-31T06:26:31Z** (`regression` of the RESOLVED.md "Page furniture … HF widgets" row, a4706386): v773 is pure HF widget churn but sits in the updated_docs queue, and the queue is still at its 20-entry cap.
-- **2026-12-31T06:26:32Z** (`recurrence` of 2026-12-30T06:26:55Z): HF 429 false alarms.
-- **2026-12-31T06:26:34Z** (`recurrence` of 2026-09-24T07:06:00Z): the qwen.ai client-rendered blog blocks Qwen-Image-3.5.
+- **2027-01-01T06:25:42Z** (`recurrence` of 2026-12-31T06:26:31Z): noise-only versions still sit at the top of the updated_docs queue.
 
 ## Task 8: Proposals
 
-None filed. The relevant entries already exist in PROPOSALS.md: 2026-09-07 (HF widget churn), 2026-10-28 (dismissing noise versions) and 2026-12-05 (HF Jobs block as furniture). The qwen.ai unfetchability is also already discussed there.
+None filed. The queue-noise problem is already covered in PROPOSALS.md (2026-09-07, 2026-10-28, 2026-12-05).

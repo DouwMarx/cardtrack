@@ -45,10 +45,10 @@
     <dt>First seen</dt>
     <dd>2026-08-09T20:34:04Z</dd>
     <dt>Versions</dt>
-    <dd>5</dd>
+    <dd>6</dd>
   </dl>
 
-  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-cosmos3-super-model-card&amp;body=Document%3A%20nvidia-cosmos3-super-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/Cosmos3-Super%0AFingerprint%3A%208cef7c83ec3a607f44512edd7418ce3788392198bdf65ce8a72156e75150a8e2%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
+  <p><a class="button" href="https://github.com/DouwMarx/cardtrack/issues/new?labels=data-error&amp;title=%5Bdata-error%5D%20nvidia-cosmos3-super-model-card&amp;body=Document%3A%20nvidia-cosmos3-super-model-card%0AURL%3A%20https%3A//huggingface.co/nvidia/Cosmos3-Super%0AFingerprint%3A%20c0f5cd8aa34d50350d0efa417cf5fbef99e44dda56b0a81da13fc0624d4114c0%0A%0AWhat%20is%20wrong%20%28wrong%20metadata%2C%20dead%20link%2C%20wrong%20version%2C%20should%20not%20be%20listed%2C%20...%29%3F%0A" rel="noopener">Report an issue with this entry</a></p>
 
   <section>
     <h3>Version history</h3>
@@ -56,6 +56,13 @@
     <table>
       <thead><tr><th>Fetched</th><th>Content type</th><th>Size</th><th>Fingerprint</th><th>Original</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr>
+          <td>2027-01-01T06:22:34Z</td>
+          <td>text/html</td>
+          <td>338,313</td>
+          <td><code title="c0f5cd8aa34d50350d0efa417cf5fbef99e44dda56b0a81da13fc0624d4114c0">c0f5cd8aa34d5035</code></td>
+<td><a href="https://data.systemcards.org/raw/1d969c0217a8a0444b72bce8c428d612f7f3a74dac9c60e276d5739e3b530fd0.html" rel="nofollow" title="archived copy, sha256 1d969c0217a8a0444b72bce8c428d612f7f3a74dac9c60e276d5739e3b530fd0">archived copy</a></td>          <td class="change-summary"><span class="muted">—</span></td>
+        </tr>
         <tr>
           <td>2026-12-06T06:22:31Z</td>
           <td>text/html</td>
@@ -102,7 +109,7 @@
   <section>
     <h3>Provenance</h3>
     <details>
-    <summary>Show 9 changelog entries
+    <summary>Show 10 changelog entries
       (when, how, and why this entry changed)</summary>
     <ol class="provenance">
       <li>
@@ -185,6 +192,14 @@
         <span class="ts">2026-12-06T06:22:31Z</span>
         <strong>new_version</strong>
         <span class="run">run 2026-12-06T06:20Z-local · monitor · lead: monitor</span>
+          <div class="just">Content fingerprint changed on scheduled re-fetch</div>
+          <div class="evidence">Evidence:
+<a href="https://huggingface.co/nvidia/Cosmos3-Super" rel="noopener nofollow">https://huggingface.co/nvidia/Cosmos3-Super</a>          </div>
+      </li>
+      <li>
+        <span class="ts">2027-01-01T06:22:34Z</span>
+        <strong>new_version</strong>
+        <span class="run">run 2027-01-01T06:20Z-local · monitor · lead: monitor</span>
           <div class="just">Content fingerprint changed on scheduled re-fetch</div>
           <div class="evidence">Evidence:
 <a href="https://huggingface.co/nvidia/Cosmos3-Super" rel="noopener nofollow">https://huggingface.co/nvidia/Cosmos3-Super</a>          </div>
@@ -870,6 +885,7 @@ Supported SGLang endpoints:
 | Text to image | POST /v1/images/generations | Returns base64 image data by default |
 | Text to video | POST /v1/videos | Creates an async job; poll GET /v1/videos/{id} and download/content |
 | Image to video | POST /v1/videos | Upload the conditioning image with input_reference |
+| Video to video | POST /v1/videos | Upload the source video with video_reference |
 Example text-to-video request:
 job_id=$(curl -sS -X POST http://localhost:30000/v1/videos \
   --form-string &#34;prompt=A small warehouse robot moves a blue box across a clean floor.&#34; \
@@ -892,7 +908,27 @@ while true; do
 done
 curl -sS -L &#34;http://localhost:30000/v1/videos/${job_id}/content&#34; \
   -o cosmos3_super_t2v_output.mp4
-Video-to-video, video-with-sound, and action generation are not supported by SGLang yet.
+Example video-to-video request. Upload a source video with video_reference. By default Cosmos 3 keeps latent frames [0, 1] of the source video and generates the remaining frames. Use condition_frame_indexes to select different latent frames, and condition_video_keep (first or last) to take the conditioning frames from the start or end of the source video:
+job_id=$(curl -sS -X POST http://localhost:30000/v1/videos \
+  --form-string &#34;prompt=A robotic arm pours liquid into a glass on a white tabletop.&#34; \
+  --form &#34;video_reference=@input.mp4;type=video/mp4&#34; \
+  --form-string &#34;size=1280x704&#34; \
+  --form-string &#34;num_frames=45&#34; \
+  --form-string &#34;fps=24&#34; \
+  --form-string &#34;num_inference_steps=35&#34; \
+  --form-string &#34;guidance_scale=6.0&#34; \
+  --form-string &#39;condition_frame_indexes=[0,1]&#39; \
+  --form-string &#34;condition_video_keep=first&#34; \
+  | python -c &#39;import json, sys; print(json.load(sys.stdin)[&#34;id&#34;])&#39;)
+while true; do
+  status=$(curl -sS &#34;http://localhost:30000/v1/videos/${job_id}&#34; \
+    | python -c &#39;import json, sys; print(json.load(sys.stdin)[&#34;status&#34;])&#39;)
+  [ &#34;$status&#34; = &#34;completed&#34; ] &amp;&amp; break
+  [ &#34;$status&#34; = &#34;failed&#34; ] &amp;&amp; exit 1
+  sleep 1
+done
+curl -sS -L &#34;http://localhost:30000/v1/videos/${job_id}/content&#34; \
+  -o cosmos3_super_v2v_output.mp4
 For complete serving instructions and request examples, see the Cosmos3 SGLang cookbook.
 Limitations
 Cosmos3 may produce imperfect outputs in challenging scenarios. Generation artifacts include temporal inconsistency, unstable camera or object motion, imprecise physical interactions, inaccurate audio-video synchronization, and action-state drift — especially in long-horizon or high-resolution outputs. Reasoning may also be incorrect: object states, causal relationships, spatial geometry, temporal ordering, agent intent, and future outcomes can be misinferred, and complex or long-context inputs may yield hallucinated entities, inconsistent interpretations, or implausible predictions. Because the model lacks an explicit physics simulator, 3D geometry, 4D space-time evolution, object permanence, contact dynamics, and physical laws are only approximated — producing artifacts such as disappearing or morphing objects, unrealistic collisions, and physically implausible motions. Quality further degrades in out-of-distribution environments, safety-critical edge cases, and domains underrepresented in training.
@@ -906,11 +942,11 @@ Please make sure you have proper rights and permissions for all input image and 
 Users are responsible for model inputs and outputs. Users are responsible for ensuring safe integration of this model, including implementing guardrails as well as other safety mechanisms, prior to deployment.
 For more detailed information on ethical considerations for this model, please see the Model Card++ Explainability, Bias, Safety &amp; Security, and Privacy subcards. Please report model quality, risk, security vulnerabilities or NVIDIA AI Concerns here.
 - Downloads last month
-- 48,582</pre>
+- 26,482</pre>
     </details>
   </section>
 </article>
 
-<footer><p>Data updated 2026-12-31T06:24:13Z</p></footer>
+<footer><p>Data updated 2027-01-01T06:25:36Z</p></footer>
 </body>
 </html>
